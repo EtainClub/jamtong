@@ -65,6 +65,14 @@ const ICONS: Partial<Record<string, string>> = {
   "working-hours": "⏰",
   "local-currency": "🎟️",
   "yellow-envelope": "✉️",
+  "ai-strategy": "🤖",
+  "rnd-budget": "🔬",
+  "growth-fund": "💹",
+  "climate-energy": "🌱",
+  "martial-law-control": "🛡️",
+  "public-broadcasting": "📺",
+  "truth-commission": "🕯️",
+  "apec-diplomacy": "🌏",
 };
 
 const TEXT_LIMIT = 120;

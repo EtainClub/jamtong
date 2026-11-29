@@ -19,6 +19,7 @@ import { SPEECH_PARTS } from "@/content/study/speech";
 import { isQuestion, VERDICT_LABEL, VERDICTS, type Verdict, type VerdictValue } from "@/content/policies/verdicts";
 import { ACHIEVEMENT_OX } from "@/content/study/ox";
 import { POLICY_OX } from "@/content/study/policyOx";
+import ARRIVALS from "@/features/garden/arrivals.json";
 import type { Claim } from "@/content/schema";
 
 import { ACHIEVEMENT_ERA, ERAS, eraKey, eraRank } from "./eras";
@@ -74,8 +75,16 @@ export function buildStudyBank(): StudyBank {
   // 문항이 있는데 시기를 정하지 않은 업적 — 길의 어디에 둘지 모른다. 빌드를 세운다.
   if (missing.length) throw new Error(`잼공: 시기를 정하지 않은 업적 — src/features/study/eras.ts에 적는다: ${missing.join(", ")}`);
   units.sort((a, b) => keys.get(a.id)!.localeCompare(keys.get(b.id)!));
-  // 정부 정책 팩트의 알기(O/X) — 업적의 길 뒤, 정책 목록 순서대로. 이재명 정부부터 걷는 사람이 업적 14건 뒤에도 이어 간다.
-  for (const p of POLICIES) {
+  // 정부 정책 팩트의 알기(O/X) — 업적의 길 뒤. 이재명 정부부터 걷는 사람이 업적 뒤에도 이어 간다.
+  // 순서: 생활에 닿는 정책부터 — 민생·복지 → 경제 → 지역 → 재난 → 외교 → 제도·행정(논란·해명이 많은 쪽)은 뒤로.
+  // 같은 분야 안에서는 정책 목록 순서를 지킨다.
+  const FIELD_ORDER = ["welfare", "economy", "region", "disaster", "diplomacy", "institution"];
+  const fieldRank = (p: (typeof POLICIES)[number]) => {
+    const r = FIELD_ORDER.indexOf(p.categories?.[0] ?? "institution");
+    return r < 0 ? FIELD_ORDER.length : r;
+  };
+  const orderedPolicies = POLICIES.map((p, i) => ({ p, i })).sort((a, b) => fieldRank(a.p) - fieldRank(b.p) || a.i - b.i).map((x) => x.p);
+  for (const p of orderedPolicies) {
     const ox = POLICY_OX[p.slug];
     if (!ox?.length) continue;
     const unit = `p:${p.slug}`;
@@ -107,8 +116,19 @@ export function buildStudyBank(): StudyBank {
   const rumors = rumorItems(VERDICTS, [...units, ...level2.units, ...level3.units, ...level4.units]);
   const before = [...units, ...level2.units, ...level3.units, ...level4.units, ...rumors.units];
   const level5 = levelFiveItems([...level4.items, ...rumors.items], before);
+  // 분야와 들어온 날 — 분야 지도·알림장이 쓴다.
+  const achievementCats = new Map(getPublishedAchievements().map((a) => [`a:${a.slug}`, a.categories as string[]]));
+  const policyCats = new Map(POLICIES.map((p) => [`p:${p.slug}`, (p.categories ?? []) as string[]]));
+  const arrivals = ARRIVALS as Record<string, string>;
+  const decorate = (u: StudyUnit): StudyUnit => {
+    const categories = achievementCats.get(u.id) ?? policyCats.get(u.id);
+    const arrived = /^\d{4}-\d{2}-\d{2}$/.test(arrivals[u.id] ?? "") ? arrivals[u.id] : undefined;
+    return { ...u, ...(categories?.length ? { categories } : {}), ...(arrived ? { arrived } : {}) };
+  };
+  const terms = STATEMENTS.flatMap((w) => (w.glossary ?? []).map((g) => ({ term: g.term, explain: g.explain, slug: w.slug, title: w.title })));
   return {
-    units: [...before, ...level5.units],
+    terms,
+    units: [...before, ...level5.units].map(decorate),
     items: [...items, ...level2.items, ...level3.items, ...level4.items, ...rumors.items, ...level5.items],
     // 첫 3분 문제는 업적에서 — 첫 화면 은행(entryBank)에 실리는 것이 업적 알기뿐이다.
     starter: starterOf(items.filter((i) => i.unit.startsWith("a:"))),
@@ -125,7 +145,7 @@ export function entryBank(bank: StudyBank): StudyBank {
   const achievementUnits = new Set(bank.units.filter((u) => u.course === "achievement").map((u) => u.id));
   const items = bank.items.filter((i) => LEVEL_OF[i.step] === 1 && achievementUnits.has(i.unit));
   const units = new Set(items.map((i) => i.unit));
-  return { units: bank.units.filter((u) => units.has(u.id)), items, starter: bank.starter };
+  return { units: bank.units.filter((u) => units.has(u.id)), items, starter: bank.starter };  // terms는 싣지 않는다
 }
 
 /** 사실·주장 가리기의 네 보기. 늘 같은 순서 — 갈래를 익히게 한다. */

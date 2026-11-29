@@ -36,6 +36,9 @@ raw source 한 건 = 페이지 한 장. 업적과 대통령 언행만 들어온�
 - [[source/judicial-reform]] — 사법개혁 3법. 법왜곡죄·재판소원·대법관 증원.
 - [[source/stock-market]] — 주식시장 개선. 상법 두 건은 시행, 지수는 되밀렸다.
 - [[source/rail-merger]] — KTX·SRT 통합. 2026-09-01 통합 운행.
+- [[source/integrated-care]] — 통합돌봄 전국 시행. 2026-03-27 229개 시군구, 법 제정은 이전 정부.
+- [[source/regional-doctors]] — 지역의사제·비대면진료 법제화. 비대면진료는 2026-12-24 시행 예정.
+- [[source/working-hours]] — 실노동시간 단축과 주 4.5일제 지원. 2030년 연 1,700시간대 목표.
 
 ### 국정 — 외교·산업
 
@@ -46,6 +49,8 @@ raw source 한 건 = 페이지 한 장. 업적과 대통령 언행만 들어온�
 - [[source/inbound-tourism]] — 외국인 관광객 역대 최다. 10월에 작년 1년치를 넘음, 2,300만 명은 전망.
 - [[source/birth-rebound]] — 출생아 26개월 연속 증가. 반등은 정부 출범 전 시작, 원인 미확정.
 - [[source/arctic-route]] — 북극항로. 거의 전부가 계획이다.
+- [[source/housing-stabilization]] — 부동산 안정화 대책. 공급·대출·세제 조치와 그 한계.
+- [[source/mexico-visit]] — 멕시코 국빈방문. 투자보장협정 타결과 문건들.
 
 ### 경기도지사
 
@@ -75,6 +80,16 @@ raw source 한 건 = 페이지 한 장. 업적과 대통령 언행만 들어온�
 - [[source/words-sports-reform]] — 「인사가 만사임이…」 2026-06-28.
 - [[source/words-reform-is-hard]] — 「개혁은 혁명보다 어렵습니다」 2026-09-12.
 - [[source/words-president-friend]] — 「대통령의 친구」 2026-09-19.
+- [[source/words-words-and-deeds]] — 정치적 올바름·이중잣대·실천에 관한 견해.
+- [[source/words-back-alley]] — 뒷골목·익명 커뮤니티·SNS 직접 소통의 책무.
+- [[source/words-beyond-camps]] — 지지 여부를 넘은 시정과 공직자의 공정 대우 원칙.
+- [[source/words-irresponsible-extremism]] — 검찰개혁을 둘러싼 극단주의 표현의 의미 해명.
+- [[source/words-keep-democracy]] — 민주화의 희생을 돌아보며 일상적 관심과 실천 촉구.
+- [[source/words-block-abuse]] — 악성 계정 차단 원칙과 반대 의견·비판의 구분.
+- [[source/words-real-win]] — SNS에서 사실과 예의로 설득해 달라는 지지자 대상 요청.
+- [[source/words-why-politics]] — 가장 어려운 사람의 삶을 챙기는 정치와 권력의 책임.
+- [[source/words-first-servant]] — 낮은 곳을 향하는 권력과 현장·SNS 소통 지속 약속.
+- [[source/words-pure-radicalism]] — 대통령의 내부 공격 비판과 옮겨 붙인 기사 구분.
 
 ### 언행 — 제도와 사건
 
@@ -88,6 +103,18 @@ raw source 한 건 = 페이지 한 장. 업적과 대통령 언행만 들어온�
 - [[source/words-developmental-care]] — 「별이 된 '피터팬' 아빠…」 2026-09-10.
 - [[source/words-oil-price]] — 「국민 여러분, 걱정 마십시오」 2026-09-12.
 - [[source/words-youth-day]] — 「청년의 목소리를…」 2026-09-19.
+- [[source/words-comics-day]] — 만화의 날 축하와 창작·해외 진출 지원 약속.
+- [[source/words-housing-myth]] — 주택 매입 대비책과 2028년 공급 전망의 구분.
+- [[source/words-spending-restructure]] — 지출 구조조정 수치와 개혁 반발에 대한 설명.
+- [[source/words-budget-post-2027]] — 예산안 시정연설 뒤 밝힌 방향과 집행 책임 약속.
+- [[source/words-bean-is-bean]] — 다문화가정 지원 검토와 사실·공정 원칙에 대한 설명.
+- [[source/words-local-corruption]] — 토착비리 1차 단속 소개와 2차 단속 계획.
+- [[source/words-itaewon-4th]] — 이태원 참사 4주기 추모와 진실 규명·재발 방지 다짐.
+- [[source/words-farmland-survey]] — 전국 농지조사 지시 경위와 책임전가 보도에 대한 반박.
+- [[source/words-hybrid-policy]] — 첨단 시제품 선도구매 취지와 감사면책 준비 약속.
+- [[source/words-regulation-rationalization]] — 지역 특구·창업 규제 개선 방향과 성과 약속.
+- [[source/words-rice-first]] — 체납관리단의 복지 연계 사례와 생계형·고의 체납 구분.
+- [[source/words-firefighter-sacrifice]] — 부천 순직 소방대원 추모와 안전·처우 점검 약속.
 
 ## 인물·기관 (entity)
 

@@ -56,6 +56,174 @@ type LayoutConfig = {
 };
 
 const LAYOUTS: Record<string, LayoutConfig> = {
+  "ai-strategy": {
+    Layout: (props) => (
+      <NarrativeLayout
+        {...props}
+        copy={{
+          timelineHeading: "전략위에서 GPU·독자 모델까지",
+          timelineLede: "위원회 출범, GPU 도입 구상, 독자 모델 단계평가, 반입 현황을 순서대로 봅니다.",
+          numbersHeading: "숫자로 보면",
+          numbersLede: "계획·확보·반입을 구분해 적었습니다.",
+          relationsHeading: "",
+          relationsLede: "",
+          shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
+        }}
+      />
+    ),
+    heroHighlights: [
+      { claimId: "ai-committee", label: "대통령이 위원장" },
+      { claimId: "ai-supply", label: "GPU 26만 장 이상 구상" },
+    ],
+    askSuggestions: ["GPU 26만 장은 다 들어왔나요?", "독자 AI 모델은 어떻게 뽑나요?", "AI 예산은 얼마인가요?"],
+  },
+  "rnd-budget": {
+    Layout: (props) => (
+      <NarrativeLayout
+        {...props}
+        copy={{
+          timelineHeading: "삭감에서 회복까지",
+          timelineLede: "2024년 예산 확정부터 2027년 예산안까지의 경과입니다.",
+          numbersHeading: "숫자로 보면",
+          numbersLede: "확정 예산과 정부안을 구분했습니다.",
+          relationsHeading: "",
+          relationsLede: "",
+          shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
+        }}
+      />
+    ),
+    heroHighlights: [
+      { claimId: "rnd-total", label: "2026년 35.5조 원 확정" },
+      { claimId: "rnd-cut", label: "2024년은 26.5조 원" },
+    ],
+    askSuggestions: ["R&D 예산은 얼마나 늘었나요?", "2024년 삭감은 회복됐나요?", "기초연구는 어떻게 되나요?"],
+  },
+  "growth-fund": {
+    Layout: (props) => (
+      <NarrativeLayout
+        {...props}
+        copy={{
+          timelineHeading: "발표에서 집행까지",
+          timelineLede: "기본방안 발표, 출범, 확대 계획과 승인·집행 실적을 순서대로 봅니다.",
+          numbersHeading: "숫자로 보면",
+          numbersLede: "계획·승인·집행을 구분해 적었습니다.",
+          relationsHeading: "",
+          relationsLede: "",
+          shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
+        }}
+      />
+    ),
+    heroHighlights: [
+      { claimId: "gf-financing", label: "5년 150조 원 계획" },
+      { claimId: "gf-approval", label: "10월 말 승인 22.3조 원" },
+    ],
+    askSuggestions: ["돈은 어디서 마련하나요?", "실제로 얼마나 집행됐나요?", "손실이 나면 누가 부담하나요?"],
+  },
+  "climate-energy": {
+    Layout: (props) => (
+      <NarrativeLayout
+        {...props}
+        copy={{
+          timelineHeading: "목표와 법 시행",
+          timelineLede: "감축목표 확정, 탈석탄동맹 가입, 두 특별법 시행의 경과입니다.",
+          numbersHeading: "숫자로 보면",
+          numbersLede: "목표와 계획은 달성 실적이 아닙니다.",
+          relationsHeading: "",
+          relationsLede: "",
+          shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
+        }}
+      />
+    ),
+    heroHighlights: [
+      { claimId: "ce-ndc", label: "2035 감축목표 53~61%" },
+      { claimId: "ce-ppca", label: "탈석탄동맹 가입" },
+    ],
+    askSuggestions: ["2035 감축목표는 무엇인가요?", "석탄발전소는 언제 닫나요?", "산업계 부담은 없나요?"],
+  },
+  "martial-law-control": {
+    Layout: (props) => (
+      <NarrativeLayout
+        {...props}
+        copy={{
+          timelineHeading: "계엄법에서 방첩사 해체까지",
+          timelineLede: "계엄법 개정, 경찰국 폐지, 방첩사 해체와 후속 조직 창설의 경과입니다.",
+          numbersHeading: "숫자로 보면",
+          numbersLede: "법 조문과 국방부 발표 기준입니다.",
+          relationsHeading: "",
+          relationsLede: "",
+          shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
+        }}
+      />
+    ),
+    heroHighlights: [
+      { claimId: "ml-penalty", label: "국회 방해 처벌 규정" },
+      { claimId: "ml-police", label: "경찰국 폐지" },
+    ],
+    askSuggestions: ["계엄법은 무엇이 바뀌었나요?", "방첩사를 없애면 안보 공백은 없나요?", "경찰국은 왜 없앴나요?"],
+  },
+  "public-broadcasting": {
+    Layout: (props) => (
+      <NarrativeLayout
+        {...props}
+        copy={{
+          timelineHeading: "법 시행에서 사장 인선까지",
+          timelineLede: "방송법 시행, 방미통위 출범, KBS 이사·사장 인선과 분쟁의 경과입니다.",
+          numbersHeading: "숫자로 보면",
+          numbersLede: "법률상 정원·기준입니다. 실제 선임 인원과 다릅니다.",
+          relationsHeading: "",
+          relationsLede: "",
+          shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
+        }}
+      />
+    ),
+    heroHighlights: [
+      { claimId: "pb-board-rule", label: "KBS 이사 11→15명" },
+      { claimId: "pb-regulator", label: "방미통위 출범" },
+    ],
+    askSuggestions: ["KBS 이사는 누가 추천하나요?", "새 사장은 임명됐나요?", "방송장악이라는 비판은 무엇인가요?"],
+  },
+  "truth-commission": {
+    Layout: (props) => (
+      <NarrativeLayout
+        {...props}
+        copy={{
+          timelineHeading: "출범에서 조사 개시까지",
+          timelineLede: "출범, 위원 구성, 첫 조사 개시와 신청 현황의 경과입니다.",
+          numbersHeading: "숫자로 보면",
+          numbersLede: "접수·조사 개시 건수이며 진실규명 결정 건수가 아닙니다.",
+          relationsHeading: "",
+          relationsLede: "",
+          shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
+        }}
+      />
+    ),
+    heroHighlights: [
+      { claimId: "tc-scope", label: "조사 시기 2001년 11월까지" },
+      { claimId: "tc-investigation", label: "중단 사건 조사 재개" },
+    ],
+    askSuggestions: ["지금도 신청할 수 있나요?", "2기와 무엇이 다른가요?", "신청 1만 건은 무슨 뜻인가요?"],
+  },
+  "apec-diplomacy": {
+    Layout: (props) => (
+      <NarrativeLayout
+        {...props}
+        copy={{
+          timelineHeading: "한일 회담에서 경주까지",
+          timelineLede: "한일 상호 방문, 경주 APEC과 한미·한중 정상회담의 합의를 순서대로 봅니다.",
+          numbersHeading: "숫자로 보면",
+          numbersLede: "합의·체결 당시의 규모이며 이행 실적이 아닙니다.",
+          relationsHeading: "",
+          relationsLede: "",
+          shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
+        }}
+      />
+    ),
+    heroHighlights: [
+      { claimId: "apec-declaration", label: "경주선언 등 3건 채택" },
+      { claimId: "apec-swap", label: "한중 통화스왑 70조 원 갱신" },
+    ],
+    askSuggestions: ["경주선언에는 무엇이 담겼나요?", "대미 투자 부담은 얼마나 되나요?", "통화스왑은 새 돈인가요?"],
+  },
   "integrated-care": {
     Layout: (props) => (
       <NarrativeLayout

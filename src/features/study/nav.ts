@@ -61,11 +61,7 @@ export function navForLevel(nav: StudyNav | null, level: Level): StudyNav {
  * 아직 만들지 않은 칸과 그 칸이 무엇이 될지. 눌리는데 아무 일도 없는 칸이 가장 나쁘다 —
  * 칸은 보이되 "준비 중"과 할 일을 글로 적는다(BottomNav와 같은 원칙). 다 만들면 여기서 뺀다.
  */
-export const SOON: Partial<Record<StudySegment, string>> = {
-  notice: "새 단원이 열리거나, 내가 익힌 근거가 고쳐지면 여기에 알려 드려요.",
-  fields: "분야(외교·안보, 민생·복지 …)마다 내가 아는 단원이 꽃밭으로 피어요.",
-  terms: "언행의 용어 풀이와 레슨에서 만난 낱말이 모여요.",
-};
+export const SOON: Partial<Record<StudySegment, string>> = {};
 
 /** 자리 → 탭과 칸. 모르는 값이면 null. */
 export function studyNavOf(place: string | null | undefined): StudyNav | null {

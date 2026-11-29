@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import { isBookLocale } from "@/content/books/i18n";
 import { getLocalizedChapter, translatedChapters } from "@/content/books/translations";
 import { BOOK_UI } from "@/features/books/ui";
-import { C, OG_CONTENT_TYPE, OG_SIZE, dataUri, ogFonts, ogFontsJa } from "@/lib/og/card";
+import { C, OG_CONTENT_TYPE, OG_SIZE, dataUri, ogFonts, ogFontsJa, ogFontsZh } from "@/lib/og/card";
 
 export const alt = "Jamtong";
 export const size = OG_SIZE;
@@ -29,7 +29,7 @@ function clip(text: string, max: number): string {
  *
  * 한국어 카드는 첫 할 일을 건다. 여기서는 걸지 않는다 — 할 일은 한국에 사는 사람을 위한 것이라
  * 이 카드를 받는 사람에게는 맞지 않는다. 대신 번역이라는 밝힘을 바닥줄에 둔다.
- * 일본어는 글자 수당 폭이 넓어 자르는 길이를 줄인다.
+ * 일본어·중국어는 글자 수당 폭이 넓어 자르는 길이를 줄인다.
  */
 export default async function Image({
   params,
@@ -39,9 +39,11 @@ export default async function Image({
   const { locale, slug, chapter } = await params;
   const found = isBookLocale(locale) ? getLocalizedChapter(locale, slug, chapter) : undefined;
   const mark = await dataUri("public/images/jamtong-icon-192.png");
-  const ja = locale === "ja";
-  const fonts = ja ? await ogFontsJa() : ogFonts;
-  const family = ja ? "Noto Sans JP" : "Pretendard";
+  const zh = locale === "zh";
+  /** 한자·가나처럼 글자 폭이 넓은 언어. 자르는 길이가 짧다. */
+  const ja = locale === "ja" || zh;
+  const fonts = zh ? await ogFontsZh() : locale === "ja" ? await ogFontsJa() : ogFonts;
+  const family = zh ? "Noto Sans SC" : locale === "ja" ? "Noto Sans JP" : "Pretendard";
 
   if (!found || !isBookLocale(locale)) {
     return new ImageResponse(
@@ -69,7 +71,11 @@ export default async function Image({
 
   const { localized, chapter: ch } = found;
   const t = BOOK_UI[locale];
-  const tail = ja ? "韓国語の要約からの翻訳" : "Translated from our Korean summary";
+  const tail = zh
+    ? "译自我们的韩文摘要"
+    : locale === "ja"
+      ? "韓国語の要約からの翻訳"
+      : "Translated from our Korean summary";
   const titleMax = ja ? 30 : 60;
   const summaryMax = ja ? 70 : 140;
 

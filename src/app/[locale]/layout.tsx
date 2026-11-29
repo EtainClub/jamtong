@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { BOOK_LOCALES, isBookLocale } from "@/content/books/i18n";
 
 /**
- * 옮긴 자서전의 언어 갈래 — /ja/…, /en/… (docs/book-i18n.md §3).
+ * 옮긴 자서전의 언어 갈래 — /ja/…, /en/…, /zh/… (docs/book-i18n.md §3).
  *
  * 사이트 전체를 옮기지 않으므로 루트 레이아웃(`<html lang="ko">`)은 그대로 두고,
  * 이 갈래 안의 화면만 그 언어로 표시한다. 글꼴 고르기(globals.css의 :lang)와 화면 낭독기는

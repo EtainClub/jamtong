@@ -69,7 +69,13 @@ export const AUTOBIOGRAPHY_EN: BookTranslation = {
           linkLabel: "Bokjiro (Korean welfare portal, in Korean)",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a1-en-s1",
+          title: "How a School Micro Economy Explains Cooperative Welfare",
+          youtubeId: "WnMvL-7fi6E",
+        },
+      ],
       body: body(1),
     },
     {
@@ -117,7 +123,13 @@ export const AUTOBIOGRAPHY_EN: BookTranslation = {
           linkLabel: "Ministry of Employment and Labor helpline 1350 (in Korea)",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a2-en-s1",
+          title: "How Hierarchies Delegate Violence",
+          youtubeId: "Loe4ckPYafk",
+        },
+      ],
       body: body(2),
     },
     {
@@ -165,7 +177,13 @@ export const AUTOBIOGRAPHY_EN: BookTranslation = {
           detail: "The author never forgot the director who waived his fees. If you had someone like that, send them a word of greeting and thanks this week.",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a3-en-s1",
+          title: "How a Crushed Wrist Bends an Arm",
+          youtubeId: "WYODOytz-cc",
+        },
+      ],
       body: body(3),
     },
     {
@@ -212,7 +230,13 @@ export const AUTOBIOGRAPHY_EN: BookTranslation = {
           detail: "The author writes that failing by 0.34 points was what made him let go of his arrogance. Think of one recent failure of your own and write down in one line what you learned.",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a4-en-s1",
+          title: "How a 0.34-Point Deficit Fails an Exam",
+          youtubeId: "owMvsRv_GKQ",
+        },
+      ],
       body: body(4),
     },
     {
@@ -258,7 +282,13 @@ export const AUTOBIOGRAPHY_EN: BookTranslation = {
           detail: "The author writes with regret that he never told his father he loved him. This week, say the thanks or apology you have been putting off.",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a5-en-s1",
+          title: "Why Social Mobility Cannot Fix Structural Inequality",
+          youtubeId: "hezAfh5Lb3c",
+        },
+      ],
       body: body(5),
     },
     {
@@ -305,7 +335,13 @@ export const AUTOBIOGRAPHY_EN: BookTranslation = {
           detail: "The author began his civic activism with the Seongnam Citizens' Association. Whatever its leanings, find one civic group active where you live and see what it does.",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a6-en-s1",
+          title: "The Brutal Reality of Grassroots Human Rights Law",
+          youtubeId: "ZecSikC7fqg",
+        },
+      ],
       body: body(6),
     },
     {
@@ -359,7 +395,13 @@ export const AUTOBIOGRAPHY_EN: BookTranslation = {
           linkLabel: "Seongnam Medical Center (in Korean)",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a7-en-s1",
+          title: "How Fixed Profit Urban Development Works",
+          youtubeId: "5_tDyFmaFIU",
+        },
+      ],
       body: body(7),
     },
     {
@@ -406,7 +448,13 @@ export const AUTOBIOGRAPHY_EN: BookTranslation = {
           detail: "Sometimes a person's life reaches people before any argument does. Pick the scene from this book that stayed with you most and send it to someone you know, with a link to that chapter.",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a8-en-s1",
+          title: "How Personal Trauma Drives Systemic Reform",
+          youtubeId: "eeb467wdPV0",
+        },
+      ],
       body: body(8),
     },
   ],

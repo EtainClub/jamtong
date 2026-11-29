@@ -46,6 +46,25 @@ export function ogFontsJa(): Promise<typeof ogFonts> {
   return jaFonts;
 }
 
+/**
+ * 중국어(간체) 카드용 서체 — 옮긴 자서전 장(/zh/books/…)만 쓴다.
+ *
+ * 일본어와 같은 까닭이다. Noto Sans SC를 GB 2312(한자 6,763자와 기호)와 전각 기호·ASCII로 줄여 둔 파일이다
+ * (assets/fonts/README.md).
+ */
+let zhFonts: Promise<typeof ogFonts> | undefined;
+export function ogFontsZh(): Promise<typeof ogFonts> {
+  zhFonts ??= Promise.all([
+    readFile(join(FONT_DIR, "NotoSansSC-Light.otf")),
+    readFile(join(FONT_DIR, "NotoSansSC-Medium.otf")),
+  ]).then(([zhLight, zhMedium]) => [
+    { name: "Noto Sans SC", data: zhLight, weight: 300 as const, style: "normal" as const },
+    { name: "Noto Sans SC", data: zhMedium, weight: 600 as const, style: "normal" as const },
+    ...ogFonts,
+  ]);
+  return zhFonts;
+}
+
 /** 디자인 토큰. globals.css의 값을 그대로 옮긴다 — 한 곳에서 갈라지면 안 된다. */
 export const C = {
   eggshell: "#fdfcfc",

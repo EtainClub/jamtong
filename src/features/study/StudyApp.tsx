@@ -11,6 +11,7 @@ import { Lesson } from "./Lesson";
 import { Say } from "./Jamtongi";
 import { Debates } from "./Debates";
 import { Explain } from "./Explain";
+import { Fields, Notice, Terms } from "./Extras";
 import { Rumors } from "./Rumors";
 import { setStudyFlusher } from "./flush";
 import { assessReady, assessSession, pickLevelSession, skipSession, skipTargets } from "./levels";
@@ -392,6 +393,12 @@ function Panel({
       return <Rumors bank={bank} boxes={data.boxes} onItems={onItems} />;
     case "explain":
       return <Explain bank={bank} boxes={data.boxes} />;
+    case "notice":
+      return <Notice bank={bank} today={today} onUnit={onUnit} />;
+    case "fields":
+      return <Fields bank={bank} boxes={data.boxes} level={data.level ?? 1} onUnit={onUnit} />;
+    case "terms":
+      return <Terms bank={bank} />;
     default:
       return null;
   }

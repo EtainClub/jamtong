@@ -225,6 +225,54 @@ export const ACHIEVEMENT_OX: Record<string, OxItem[]> = {
     { id: "ox3", answer: false, statement: "노란봉투법은 불법 파업을 포함한 모든 쟁의행위의 손해배상 책임을 없앴다.", explain: "법에 따른 노조 활동의 청구를 제한한 것이에요. 배상책임이 인정되면 근로자별 책임비율을 정하고 감면을 심사해요.", claimIds: ["ye-damages"] },
     { id: "ox4", answer: false, statement: "10월 1일 기준 교섭 요구를 받은 원청 대부분에서 원·하청 교섭이 완전 타결됐다.", explain: "10월 1일 기준 교섭 요구를 받은 원청 460곳 가운데 완전 타결은 3곳이었어요.", claimIds: ["ye-october"] },
   ],
+  "ai-strategy": [
+    { id: "ox1", answer: true, statement: "국가인공지능전략위원회는 대통령이 위원장을 맡는다.", explain: "2025년 9월 8일 출범한 국가인공지능전략위원회의 위원장은 이재명 대통령이에요.", claimIds: ["ai-committee"] },
+    { id: "ox2", answer: true, statement: "과학기술정보통신부의 GPU 도입 구상에서 대부분은 민간 기업 물량이다.", explain: "정부 5만 장 이상을 뺀 약 81%(21만 장)가 삼성·SK·현대차·네이버 등 민간 기업 물량이에요.", claimIds: ["ai-supply"] },
+    { id: "ox3", answer: false, statement: "APEC 계기에 발표된 GPU 26만 장은 이미 모두 국내에 들어와 가동 중이다.", explain: "26만 장은 도입 구상이에요. 10월 초 기준 올해 추가 구매분의 반입률은 3분의 1에도 못 미쳤어요.", claimIds: ["ai-supply", "ai-arrival"] },
+    { id: "ox4", answer: false, statement: "독자 AI 파운데이션 모델 프로젝트는 처음 뽑힌 팀이 끝까지 모두 지원받는다.", explain: "단계평가로 팀을 걸러요. 1차 평가 뒤 3팀이 진출했고 추가 공모로 한 팀을 더 뽑았어요.", claimIds: ["ai-first", "ai-add"] },
+  ],
+  "rnd-budget": [
+    { id: "ox1", answer: true, statement: "2026년 정부 R&D 예산은 전년 본예산보다 늘었다.", explain: "2026년 정부 R&D 예산은 국회에서 35.5조 원으로 확정돼 2025년 본예산 29.6조 원보다 19.9% 늘었어요.", claimIds: ["rnd-total"] },
+    { id: "ox2", answer: true, statement: "2024년 정부 R&D 예산은 이전 정부 시기에 전년보다 줄어든 채 확정됐다.", explain: "윤석열 정부 시기인 2023년 12월 국회 의결로 2024년 R&D 예산이 26.5조 원으로 확정됐고, 전년보다 줄었다고 보도됐어요.", claimIds: ["rnd-cut"] },
+    { id: "ox3", answer: false, statement: "정부가 편성한 R&D 예산안 39.5조 원은 이미 국회에서 확정됐다.", explain: "39.5조 원은 정부가 편성한 예산안이에요. 국회 확정 예산과 구분해야 해요.", claimIds: ["rnd-next"] },
+    { id: "ox4", answer: false, statement: "총 R&D 예산이 늘었으니 2024년 삭감 피해는 모두 회복된 것으로 확인됐다.", explain: "전체 예산 증가와 개별 과제·연구인력의 회복은 같은 지표가 아니에요. 회복 여부는 집행·성과 자료로 따로 봐야 해요.", claimIds: ["rnd-limits"] },
+  ],
+  "growth-fund": [
+    { id: "ox1", answer: true, statement: "금융위원회는 국민성장펀드에 정부보증채권과 민간 자금을 함께 쓰겠다고 밝혔다.", explain: "금융위원회는 출범 때 5년간 정부보증채권과 민간자금을 절반씩 활용하는 계획을 제시했어요.", claimIds: ["gf-financing"] },
+    { id: "ox2", answer: true, statement: "국민성장펀드의 승인액과 실제 집행액은 서로 다른 숫자다.", explain: "10월 말 누적 승인액은 간접투자펀드 결성액을 포함한 실적이고, 실제 집행액은 그보다 훨씬 적었어요.", claimIds: ["gf-approval", "gf-july-execution"] },
+    { id: "ox3", answer: false, statement: "국민성장펀드 150조 원은 출범과 함께 모두 기업에 지급됐다.", explain: "150조 원은 5년간의 공급 계획이에요. 실제 집행은 자금 수요와 프로젝트 진행에 맞춰 이뤄져요.", claimIds: ["gf-methods", "gf-july-execution"] },
+    { id: "ox4", answer: false, statement: "국민참여형 국민성장펀드는 원금이 보장되는 상품이다.", explain: "재정이 후순위로 손실을 먼저 부담하는 구조지만, 원금 손실 가능성이 있는 금융투자상품이에요.", claimIds: ["gf-loss-risk"] },
+  ],
+  "climate-energy": [
+    { id: "ox1", answer: true, statement: "정부는 2035년 온실가스 감축목표를 확정했다.", explain: "2025년 11월 11일 국무회의에서 2018년 순배출량 대비 53~61% 감축을 2035 목표로 확정했어요.", claimIds: ["ce-ndc"] },
+    { id: "ox2", answer: true, statement: "한국은 COP30에서 탈석탄동맹 가입을 발표했다.", explain: "2025년 11월 브라질 벨렝 COP30에서 정부대표단이 탈석탄동맹(PPCA) 가입을 공식 발표했어요.", claimIds: ["ce-ppca"] },
+    { id: "ox3", answer: false, statement: "2035 감축목표 확정으로 그 감축률은 이미 달성됐다.", explain: "감축목표는 앞으로 이룰 목표를 의결한 것이에요. 해당 비율을 이미 달성했다는 뜻이 아니에요.", claimIds: ["ce-ndc"] },
+    { id: "ox4", answer: false, statement: "전력망 확충 특별법과 해상풍력특별법은 현 정부 출범 뒤에 처음 만들어졌다.", explain: "두 특별법은 이전 정부 시기인 2025년 3월에 제정·공포됐어요. 현 정부 임기 중에 시행됐어요.", claimIds: ["ce-grid-law", "ce-wind-law"] },
+  ],
+  "martial-law-control": [
+    { id: "ox1", answer: true, statement: "개정 계엄법은 계엄 때 국회의원의 국회 출입과 회의를 방해하면 처벌하도록 했다.", explain: "계엄 선포 뒤 국회의원·국회 소속 공무원의 국회 출입과 회의를 방해하면 징역이나 금고에 처해요.", claimIds: ["ml-penalty"] },
+    { id: "ox2", answer: true, statement: "행정안전부 경찰국은 2025년 8월 폐지됐다.", explain: "직제와 시행규칙 개정으로 행정안전부 경찰국이 2025년 8월 26일 폐지됐어요.", claimIds: ["ml-police"] },
+    { id: "ox3", answer: false, statement: "방첩사 해체 뒤 방첩·보안·안보수사 기능은 모두 없어졌다.", explain: "세 기능은 국방방첩본부·국방보안지원단·국방부조사본부 안보수사단으로 이관됐어요.", claimIds: ["ml-launch"] },
+    { id: "ox4", answer: false, statement: "개정 계엄법에서 계엄 관련 국무회의 회의록은 국회에 내지 않아도 된다.", explain: "계엄 선포를 국회에 통고할 때 그 국무회의 회의록을 함께 제출하도록 했어요.", claimIds: ["ml-records"] },
+  ],
+  "public-broadcasting": [
+    { id: "ox1", answer: true, statement: "개정 방송법은 KBS 이사회 정원을 늘리고 이사 추천 주체를 넓혔다.", explain: "KBS 이사 정원이 11명에서 15명이 됐고, 국회 외에 임직원·시청자위원회·학회·변호사 단체도 추천해요.", claimIds: ["pb-board-rule"] },
+    { id: "ox2", answer: true, statement: "방송통신위원회는 폐지되고 방송미디어통신위원회가 출범했다.", explain: "설치법이 2025년 10월 1일 시행되면서 방통위가 폐지되고 대통령 소속 방미통위가 출범했어요.", claimIds: ["pb-regulator"] },
+    { id: "ox3", answer: false, statement: "KBS 사장 최종 후보자 선출로 새 사장의 임명·취임까지 끝났다.", explain: "10월 최종 후보자가 선출됐고 11월 인사청문회가 열렸지만, 최종 임명·취임은 확인되지 않았어요.", claimIds: ["pb-final-candidate", "pb-hearing-status"] },
+    { id: "ox4", answer: false, statement: "개정 방송법이 정한 KBS 이사 15명은 시행 직후 모두 채워졌다.", explain: "2026년 10월에도 시청자위원회와 임직원 추천 이사의 추천이 지연되고 있었어요.", claimIds: ["pb-board-pending"] },
+  ],
+  "truth-commission": [
+    { id: "ox1", answer: true, statement: "3기 진실화해위원회는 인권침해 조사 시기를 국가인권위원회 설립 전까지 넓혔다.", explain: "국가인권위원회 설립 전인 2001년 11월까지로 넓혔고, 국가가 감독한 입양·수용시설 사건도 명시했어요.", claimIds: ["tc-scope"] },
+    { id: "ox2", answer: true, statement: "3기 진실화해위원회는 2기에서 끝내지 못한 사건의 조사를 다시 시작했다.", explain: "2026년 7월 첫 조사 개시를 결정하며 2기에서 매듭짓지 못한 사건의 절차를 재개했어요.", claimIds: ["tc-investigation"] },
+    { id: "ox3", answer: false, statement: "해외입양 인권침해 조사는 3기 진실화해위원회에서 처음 시작됐다.", explain: "2기도 해외입양 사건을 조사했고, 2025년 3월 신청자 56명에 대해 진실규명을 결정했어요.", claimIds: ["tc-predecessor"] },
+    { id: "ox4", answer: false, statement: "진실규명 신청 1만 건은 모두 피해가 인정된 건수다.", explain: "1만 건은 접수 건수예요. 진실규명 결정이나 배상 완료 건수가 아니에요.", claimIds: ["tc-applications"] },
+  ],
+  "apec-diplomacy": [
+    { id: "ox1", answer: true, statement: "2025년 경주 APEC 정상회의에서는 경주선언 등 문서 3건이 채택됐다.", explain: "11월 1일 경주선언, AI 이니셔티브, 인구구조 변화 대응 공동 프레임워크가 채택됐어요.", claimIds: ["apec-declaration"] },
+    { id: "ox2", answer: true, statement: "한일 정상은 공통 사회문제에 대응할 당국 간 협의체 출범에 합의했다.", explain: "2025년 8월 회담에서 저출산·고령화 등 공통 사회문제 협의체 출범에 합의했어요.", claimIds: ["apec-japan-aug"] },
+    { id: "ox3", answer: false, statement: "경주의 APEC 개최지 선정은 이재명 정부 출범 뒤에 이뤄졌다.", explain: "경주는 2024년 6월 개최도시로 선정됐어요. 이전 정부 시기의 일이에요.", claimIds: ["apec-selection"] },
+    { id: "ox4", answer: false, statement: "한중 통화스왑 70조 원은 중국에서 새로 들어온 투자금이다.", explain: "70조 원은 기존 원-위안 통화스왑 계약을 갱신한 규모예요. 신규 투자금이 아니에요.", claimIds: ["apec-swap"] },
+  ],
 };
 
 for (const items of Object.values(ACHIEVEMENT_OX)) for (const item of items) oxItemSchema.parse(item);

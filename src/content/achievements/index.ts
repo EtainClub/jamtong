@@ -32,6 +32,14 @@ import { regionalDoctors } from "./regional-doctors/achievement";
 import { workingHours } from "./working-hours/achievement";
 import { localCurrency } from "./local-currency/achievement";
 import { yellowEnvelope } from "./yellow-envelope/achievement";
+import { aiStrategy } from "./ai-strategy/achievement";
+import { rndBudget } from "./rnd-budget/achievement";
+import { growthFund } from "./growth-fund/achievement";
+import { climateEnergy } from "./climate-energy/achievement";
+import { martialLawControl } from "./martial-law-control/achievement";
+import { publicBroadcasting } from "./public-broadcasting/achievement";
+import { truthCommission } from "./truth-commission/achievement";
+import { apecDiplomacy } from "./apec-diplomacy/achievement";
 
 /**
  * 업적 레지스트리.
@@ -73,6 +81,14 @@ export const ACHIEVEMENTS: Achievement[] = [
   workingHours,
   localCurrency,
   yellowEnvelope,
+  aiStrategy,
+  rndBudget,
+  growthFund,
+  climateEnergy,
+  martialLawControl,
+  publicBroadcasting,
+  truthCommission,
+  apecDiplomacy,
 ];
 
 export function getAchievement(slug: string): Achievement | undefined {
