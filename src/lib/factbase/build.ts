@@ -3,6 +3,7 @@ import packageJson from "../../../package.json";
 import { getPublishedAchievements } from "@/content/achievements";
 import { COLLECTIONS } from "@/content/milestones";
 import { POLICIES } from "@/content/policies";
+import { approvedVerdict, VERDICT_LABEL, type VerdictValue } from "@/content/policies/verdicts";
 import type { Claim, Source } from "@/content/schema";
 import { withArchive } from "@/content/source-archive";
 import { STATEMENTS } from "@/content/words";
@@ -58,10 +59,32 @@ export interface FactEntry {
   categories: string[];
 }
 
+/**
+ * 도는 말 판정 — 사람이 승인한 것만(src/content/policies/verdicts.ts). 2026-11-29 더함.
+ *
+ * ★ entries와 따로 둔다. 판정은 claim이 아니라 "이어진 claim들로 내린 결론"이라 앵커 형식이 없다.
+ *   받는 쪽은 판정을 인용할 때 claimAnchors(실재하는 entries 앵커)를 함께 보여 준다.
+ * ★ 기존 받는 쪽은 이 칸을 몰라도 된다 — 칸을 더했을 뿐 entries는 그대로다.
+ */
+export interface FactVerdict {
+  /** `<정책 slug>#<도는 말 id>`. */
+  key: string;
+  /** 도는 말(요약). */
+  rumor: string;
+  value: VerdictValue;
+  label: string;
+  note: string;
+  /** 판정의 근거 — entries에 있는 `policy:<slug>#<claimId>` 앵커. */
+  claimAnchors: string[];
+  approved: string;
+  path: string;
+}
+
 export interface Factbase {
   version: string;
   builtAt: string;
   entries: FactEntry[];
+  verdicts: FactVerdict[];
 }
 
 function toFactSource(raw: Source): FactSource {
@@ -230,9 +253,30 @@ export function buildFactbase(): Factbase {
     seen.add(entry.anchor);
   }
 
+  const verdicts: FactVerdict[] = [];
+  for (const policy of POLICIES) {
+    for (const rumor of policy.rumors) {
+      const v = approvedVerdict(policy.slug, rumor.id);
+      if (!v?.approved) continue;
+      const claimAnchors = rumor.claimIds.map((id) => `policy:${policy.slug}#${id}`).filter((a) => seen.has(a));
+      if (claimAnchors.length === 0) continue;
+      verdicts.push({
+        key: `${policy.slug}#${rumor.id}`,
+        rumor: rumor.text,
+        value: v.value,
+        label: VERDICT_LABEL[v.value],
+        note: v.note,
+        claimAnchors,
+        approved: v.approved,
+        path: `/wiki/policy/${policy.slug}`,
+      });
+    }
+  }
+
   return {
     version: packageJson.version,
     builtAt: new Date().toISOString(),
     entries,
+    verdicts,
   };
 }

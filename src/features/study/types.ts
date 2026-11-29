@@ -60,6 +60,10 @@ export interface StudyUnit {
   kicker: string;
   /** 원본 페이지. */
   href: string;
+  /** 분야(업적·정책의 categories). 분야 지도가 쓴다. 언행 단원은 없다. */
+  categories?: string[];
+  /** 위키에 들어온 날(정원 품종 장부 arrivals.json). 처음부터 있던 것은 없다. 알림장이 쓴다. */
+  arrived?: string;
 }
 
 export interface StudyItem {
@@ -130,4 +134,6 @@ export interface StudyBank {
    * 처음 온 사람이 가볍게 맞히고 근거 카드를 받게 한다.
    */
   starter: string[];
+  /** 용어장 — 언행의 말풀이(원문에 나오는 말과 뜻). 전체 은행에만 실린다. */
+  terms?: Array<{ term: string; explain: string; slug: string; title: string }>;
 }

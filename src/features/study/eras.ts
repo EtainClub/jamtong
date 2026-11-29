@@ -54,6 +54,14 @@ export const ACHIEVEMENT_ERA: Readonly<Record<string, EraId>> = {
   "working-hours": "government",
   "local-currency": "government",
   "yellow-envelope": "government",
+  "ai-strategy": "government",
+  "rnd-budget": "government",
+  "growth-fund": "government",
+  "climate-energy": "government",
+  "martial-law-control": "government",
+  "public-broadcasting": "government",
+  "truth-commission": "government",
+  "apec-diplomacy": "government",
 };
 
 const ORDER = new Map(ERAS.map((e, i) => [e.id, i]));

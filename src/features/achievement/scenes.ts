@@ -69,6 +69,46 @@ export const SCENES_BY_ACHIEVEMENT: Record<string, SceneNavItem[]> = {
     { id: "counterpoint", label: "쟁점" },
     { id: "share", label: "공유" },
   ],
+  "ai-strategy": [
+    { id: "timeline", label: "경과" },
+    { id: "counterpoint", label: "쟁점" },
+    { id: "share", label: "공유" },
+  ],
+  "rnd-budget": [
+    { id: "timeline", label: "경과" },
+    { id: "counterpoint", label: "쟁점" },
+    { id: "share", label: "공유" },
+  ],
+  "growth-fund": [
+    { id: "timeline", label: "경과" },
+    { id: "counterpoint", label: "쟁점" },
+    { id: "share", label: "공유" },
+  ],
+  "climate-energy": [
+    { id: "timeline", label: "경과" },
+    { id: "counterpoint", label: "쟁점" },
+    { id: "share", label: "공유" },
+  ],
+  "martial-law-control": [
+    { id: "timeline", label: "경과" },
+    { id: "counterpoint", label: "쟁점" },
+    { id: "share", label: "공유" },
+  ],
+  "public-broadcasting": [
+    { id: "timeline", label: "경과" },
+    { id: "counterpoint", label: "쟁점" },
+    { id: "share", label: "공유" },
+  ],
+  "truth-commission": [
+    { id: "timeline", label: "경과" },
+    { id: "counterpoint", label: "쟁점" },
+    { id: "share", label: "공유" },
+  ],
+  "apec-diplomacy": [
+    { id: "timeline", label: "경과" },
+    { id: "counterpoint", label: "쟁점" },
+    { id: "share", label: "공유" },
+  ],
   "youth-future-savings": [
     { id: "motion", label: "모집 절차" },
     { id: "timeline", label: "경과" },
