@@ -35,9 +35,9 @@ import {
  *   저자의 문장(excerpt)인 장은 옮기지 않는다 — 검사가 막는다.
  */
 
-export const BOOK_LOCALES = ["ja", "en"] as const;
+export const BOOK_LOCALES = ["ja", "en", "zh"] as const;
 export type BookLocale = (typeof BOOK_LOCALES)[number];
-/** 한국어까지 넣은 화면 언어. 화면 글자(ui.ts)가 이 셋을 안다. */
+/** 한국어까지 넣은 화면 언어. 화면 글자(ui.ts)가 이 넷을 안다. zh는 간체다. */
 export type ReadLocale = "ko" | BookLocale;
 
 export function isBookLocale(value: string): value is BookLocale {
@@ -48,6 +48,7 @@ export const LOCALE_INFO: Record<ReadLocale, { label: string; og: string }> = {
   ko: { label: "한국어", og: "ko_KR" },
   ja: { label: "日本語", og: "ja_JP" },
   en: { label: "English", og: "en_US" },
+  zh: { label: "中文", og: "zh_CN" },
 };
 
 /** 한 장의 번역이 어떻게 만들어졌는가. 검수 전이면 화면이 그렇게 적는다. */

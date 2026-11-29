@@ -1,9 +1,10 @@
 # 자서전 일본어·영어 제공
 
 > 상태: **1~8장 구현 (2026-11-20).** 『이재명 자서전』 여덟 장 전부를 일본어·영어로 옮겼다(`/ja/books/autobiography`, `/en/books/autobiography`).
+> **중국어(간체) 1~8장 (2026-11-29).** 간체 숏츠 여덟 편이 먼저 만들어져 `/zh/books/autobiography`를 열었다. 일본어·영어 숏츠 여덟 편씩도 이날 이었다.
 > 기계 번역이고 원어민 검수 전이다.
-> 결정: 중국어(간체)는 미룬다. 본토에서 유튜브·구글·Firebase가 막혀 이 사이트로는 전달할 수 없다(§5).
-> 일본어와 영어부터 한다. 사이트 구조는 지금대로 둔다(`docs/garden-first-redesign.md` 결정).
+> 중국어는 간체로 정했다(숏츠가 간체). 본토에서는 유튜브·구글·Firebase가 막혀 영상이 재생되지 않는다(§5) — 대만·홍콩·해외 화교에게는 된다.
+> 사이트 구조는 지금대로 둔다(`docs/garden-first-redesign.md` 결정).
 
 ## 0. 구현된 것과 다음 장 넣는 법
 
@@ -11,10 +12,11 @@
 |---|---|
 | 번역 스키마·맞대기·지문 | `src/content/books/i18n.ts` |
 | 번역 목록·주소·hreflang | `src/content/books/translations.ts` |
-| 1~8장 번역 | `src/content/books/auto_2025/i18n/{ja,en}.ts`, `i18n/{ja,en}/NN.md` |
-| 화면 글자(한·일·영) | `src/features/books/ui.ts` — 한국어 값은 원래 글자 그대로 |
-| 옮긴 장·목차·카드 | `src/app/[locale]/books/[slug]/…` (`ja`·`en` 밖은 404) |
+| 1~8장 번역 | `src/content/books/auto_2025/i18n/{ja,en,zh}.ts`, `i18n/{ja,en,zh}/NN.md` |
+| 화면 글자(한·일·영·중) | `src/features/books/ui.ts` — 한국어 값은 원래 글자 그대로 |
+| 옮긴 장·목차·카드 | `src/app/[locale]/books/[slug]/…` (`ja`·`en`·`zh` 밖은 404) |
 | 일본어 카드 서체 | `assets/fonts/NotoSansJP-{Light,Medium}.otf` (JIS X 0208로 줄임) |
+| 중국어 카드 서체 | `assets/fonts/NotoSansSC-{Light,Medium}.otf` (GB 2312로 줄임) |
 | 언어 링크·hreflang | 한국어 장 페이지, 옮긴 장 페이지, `sitemap.ts` |
 | 검사 | `pnpm validate` — 원본과 id·도형이 맞는가, 옮긴 인용이 옮긴 본문에 있는가(실패). 원문 변경·검수 전(경고) |
 
@@ -37,9 +39,11 @@
   — 거르면 빈 목록이 되어 프로덕션에서 카드가 모두 404가 된다(dev 서버에서는 드러나지 않는다).
 - 옮긴 장에는 사이트 하단 탭과 카카오톡 공유를 두지 않는다. 할 일 블록에는 "링크는 한국 제도, 한국어 페이지"라고 밝힌다.
 - 영상: 이 언어의 영상이 없으면 "준비 중"으로 둔다. 한국어 영상을 그대로 걸지 않는다. 언어별 영상은 번역 파일의 `shorts`에 id만 넣는다.
+- 중국어의 locale 값은 `zh`다(주소 `/zh/…`, `lang="zh"`, hreflang `zh`). 간체뿐이라 `zh-Hans`로 가르지 않았다. 번체를 더하면 그때 나눈다.
+- 중국어 고유명사는 중국어권에서 통용되는 한자 표기가 있으면 한자(李在明, 城南, 金惠景, 赵英来…), 확인하지 못한 이름은 로마자로 적었다.
 - `<html lang="ko">`는 그대로다. `[locale]` 레이아웃이 `display: contents` 감싸개에 `lang`을 달고, `globals.css`가 `[lang="ja"]`에 일본어 글꼴을 준다.
 
-**남은 것:** 원어민 검수(일·영), 일본어·영어 영상, 공식 일본어·영어판 존재 여부 확인(있으면 책 제목을 그 번역서 제목으로).
+**남은 것:** 원어민 검수(일·영·중), 공식 일본어·영어판 존재 여부 확인(있으면 책 제목을 그 번역서 제목으로).
 
 ## 1. 지금 구조에서 확인한 것
 

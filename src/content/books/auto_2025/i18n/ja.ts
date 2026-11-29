@@ -71,7 +71,13 @@ export const AUTOBIOGRAPHY_JA: BookTranslation = {
           linkLabel: "福祉路（韓国の福祉ポータル・韓国語）",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a1-ja-s1",
+          title: "貧困と理不尽が鍛え上げた野心",
+          youtubeId: "6BpfTAhu3As",
+        },
+      ],
       body: body(1),
     },
     {
@@ -119,7 +125,13 @@ export const AUTOBIOGRAPHY_JA: BookTranslation = {
           linkLabel: "雇用労働部 相談センター 1350（韓国国内）",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a2-ja-s1",
+          title: "権力者は手を汚さない：構造的暴力の仕組み",
+          youtubeId: "9Gp3zmR0Z74",
+        },
+      ],
       body: body(2),
     },
     {
@@ -167,7 +179,13 @@ export const AUTOBIOGRAPHY_JA: BookTranslation = {
           detail: "著者は月謝を取らなかった院長を生涯忘れません。自分にもそんな人がいたなら、今週、近況とお礼を伝えてみます。",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a3-ja-s1",
+          title: "命を削る極限の時間捻出法",
+          youtubeId: "sjcb-31t8Ek",
+        },
+      ],
       body: body(3),
     },
     {
@@ -214,7 +232,13 @@ export const AUTOBIOGRAPHY_JA: BookTranslation = {
           detail: "著者は0.34点差の不合格を、傲慢さを捨てたきっかけとして書いています。自分の最近の失敗を一つ思い出し、何を学んだかを一行で書いてみます。",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a4-ja-s1",
+          title: "代償的コミットメント：人はなぜ未来に極端な約束をするのか",
+          youtubeId: "3XakqRUyPUw",
+        },
+      ],
       body: body(4),
     },
     {
@@ -260,7 +284,13 @@ export const AUTOBIOGRAPHY_JA: BookTranslation = {
           detail: "著者は父に「愛している」と最後まで言えなかったことを悔恨として書いています。先延ばしにしていた感謝や謝罪の一言を、今週伝えてみます。",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a5-ja-s1",
+          title: "貧困を抜け出した者が直面する「2つの道」",
+          youtubeId: "Hn8MxlyTE5Y",
+        },
+      ],
       body: body(5),
     },
     {
@@ -307,7 +337,13 @@ export const AUTOBIOGRAPHY_JA: BookTranslation = {
           detail: "著者は城南市民の会で市民運動を始めました。立場を問わず、自分の住む地域で活動する市民団体を一つ探し、どんなことをしているのか見てみます。",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a6-ja-s1",
+          title: "土地の用途変更が生む巨大な闇",
+          youtubeId: "FdL4qqBKJZk",
+        },
+      ],
       body: body(6),
     },
     {
@@ -361,7 +397,13 @@ export const AUTOBIOGRAPHY_JA: BookTranslation = {
           linkLabel: "城南市医療院（韓国語）",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a7-ja-s1",
+          title: "税金ゼロで開発利益を取り戻す仕組み",
+          youtubeId: "BmhRzSEm3xc",
+        },
+      ],
       body: body(7),
     },
     {
@@ -408,7 +450,13 @@ export const AUTOBIOGRAPHY_JA: BookTranslation = {
           detail: "主張より一人の人生が先に届くことがあります。この本で最も心に残った場面を一つ選び、その章のリンクと一緒に知人に送ってみます。",
         },
       },
-      shorts: [],
+      shorts: [
+        {
+          id: "a8-ja-s1",
+          title: "傷はいかにして社会を照らす光となるのか",
+          youtubeId: "ItaXePjUlt4",
+        },
+      ],
       body: body(8),
     },
   ],

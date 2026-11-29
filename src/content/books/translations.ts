@@ -1,6 +1,7 @@
 import { getBook } from "./index";
 import { AUTOBIOGRAPHY_EN } from "./auto_2025/i18n/en";
 import { AUTOBIOGRAPHY_JA } from "./auto_2025/i18n/ja";
+import { AUTOBIOGRAPHY_ZH } from "./auto_2025/i18n/zh";
 import {
   BOOK_LOCALES,
   bookTranslationSchema,
@@ -14,10 +15,10 @@ import {
 /**
  * 옮긴 책 목록 (docs/book-i18n.md).
  *
- * 지금은 『이재명 자서전』 1장의 일본어·영어뿐이다. 새 언어나 새 장은
+ * 지금은 『이재명 자서전』 여덟 장의 일본어·영어·중국어(간체)뿐이다. 새 언어나 새 장은
  * 그 책 폴더의 `i18n/`에 더하고 여기에 등록한다.
  */
-const RAW: BookTranslation[] = [AUTOBIOGRAPHY_JA, AUTOBIOGRAPHY_EN];
+const RAW: BookTranslation[] = [AUTOBIOGRAPHY_JA, AUTOBIOGRAPHY_EN, AUTOBIOGRAPHY_ZH];
 
 interface Built {
   localized: LocalizedBook;

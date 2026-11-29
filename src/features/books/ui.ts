@@ -2,7 +2,7 @@ import type { ActionHorizon } from "@/content/books/schema";
 import type { ReadLocale } from "@/content/books/i18n";
 
 /**
- * 자서전 화면의 글자 — 한국어·일본어·영어.
+ * 자서전 화면의 글자 — 한국어·일본어·영어·중국어(간체).
  *
  * 사이트 전체를 옮기지 않으므로 사전 라이브러리를 들이지 않는다. 장 화면이 쓰는
  * 글자만 여기 모은다. 한국어 값은 원래 화면의 글자 그대로다 — 한국어 화면은
@@ -157,6 +157,46 @@ export const BOOK_UI: Record<ReadLocale, BookUi> = {
       done: "Link copied",
       ask: "Copy this link",
       prompt: "If someone needs this chapter, send them the link.",
+    },
+  },
+  zh: {
+    viewMode: "阅读方式",
+    easyTab: "轻松读",
+    bodyTab: "摘要全文",
+    easyKicker: "轻松读 · 看大图景",
+    scenes: (n) => `共${n}个场景。可用左右方向键切换。`,
+    scene: (i) => `第${i + 1}个场景`,
+    prevScene: "上一个场景",
+    nextScene: "下一个场景",
+    pickScene: "选择场景",
+    quoteToggle: "摘要全文中的这一段",
+    readBody: "阅读摘要全文",
+    noBody: "本章没有收录摘要全文。上面的卡片就是全部内容，详情请阅读原书。",
+    truncated: "本章的摘要中途中断，缺少最后一部分。",
+    bodyNote: {
+      summary: "这是我们读完这本书后用韩文写的摘要的中文译本，不是作者本人的文字",
+      excerpt: "引用范围内的节选，并非全文",
+    },
+    shortsTitle: "本章短视频",
+    chapterN: (n) => `第${n}章`,
+    shortsPending: "准备中",
+    shortsPendingNote: "本章还没有中文视频。发布后会连同标题显示在这里。",
+    shortsNote: (title) =>
+      `这是根据《${title}》的摘要制作的视频。视频越短，丢失的语境越多，请不要只凭视频下判断，也读一读上面的摘要全文。`,
+    actionsTitle: "读完这一章，你可以做的事",
+    actionsNote:
+      "为了让阅读不止于阅读。这些都只取自本章所述的范围，没有加入其他主张。标有“韩文”的链接指向韩文页面。",
+    horizon: { today: "今天", week: "本周", always: "随时" },
+    minutes: (n) => `${n}分钟`,
+    chapterOf: (n, total) => `第${n}章 / 共${total}章`,
+    nextChapter: "下一章",
+    share: {
+      text: "分享",
+      aria: "分享本章",
+      copied: "已复制本章链接。",
+      done: "链接已复制",
+      ask: "请复制这个链接",
+      prompt: "如果有人需要这一章，请把链接发给他。",
     },
   },
 };

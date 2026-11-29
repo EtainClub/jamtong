@@ -62,6 +62,18 @@ const COPY: Record<
     original: "Read the Korean original",
     book: "Contents",
   },
+  zh: {
+    notice: "本章是我们读完这本书后用韩文写的摘要的中文译本。既不是作者本人的文字，也不是官方译本。",
+    review: (r) =>
+      r.reviewed
+        ? `已由母语者对照原文核对${r.reviewedAt ? `（${r.reviewedAt}）` : ""}。`
+        : r.method === "machine"
+          ? "机器翻译，尚未经母语者核对。"
+          : "尚未经母语者核对。",
+    stale: "本译文完成后，韩文原文有所更新，译文尚未跟进。",
+    original: "阅读韩文原文",
+    book: "目录",
+  },
 };
 
 export async function generateMetadata({

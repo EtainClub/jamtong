@@ -36,3 +36,17 @@ pyftsubset NotoSansJP-Light.otf --unicodes-file=unicodes.txt \
 U+3000–30FF, U+FF00–FFEF와 EUC-JP로 읽히는 두 바이트 글자 전부다.
 
 출처: https://github.com/notofonts/noto-cjk `Sans/SubsetOTF/JP` (SIL OFL 1.1)
+
+## 중국어 간체 (옮긴 자서전 장의 카드)
+
+| 파일 | 쓰는 곳 |
+| --- | --- |
+| `NotoSansSC-Light.otf` | 중국어 카드 제목(300) |
+| `NotoSansSC-Medium.otf` | 중국어 카드 키커·라벨. 600을 청하면 이 파일(실제 무게 500)이 쓰인다 |
+
+일본어와 같은 방식이다. 원본은 8.3MB씩이라 GB 2312 전체(한자 6,763자와 기호), 전각 기호, ASCII만 남겼다(약 1.6MB씩).
+
+`unicodes.txt`는 U+0020–007E, U+00A0–00FF, U+2010–206F, U+2190–21FF, U+2460–24FF, U+25A0–25FF,
+U+3000–303F, U+FF00–FFEF와 GB 2312로 읽히는 두 바이트 글자 전부다.
+
+출처: https://github.com/notofonts/noto-cjk `Sans/SubsetOTF/SC` (SIL OFL 1.1)

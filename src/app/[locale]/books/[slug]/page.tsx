@@ -25,6 +25,11 @@ const COPY: Record<BookLocale, { translated: (n: number, total: number) => strin
     original: "Read the Korean original",
     notice: "Our translation of a summary we wrote in Korean after reading the book. Neither the author's own words nor an official translation.",
   },
+  zh: {
+    translated: (n, total) => `全书${total}章中已有${n}章译成中文。`,
+    original: "阅读韩文原文",
+    notice: "这是我们读完这本书后用韩文写的摘要的中文译本。既不是作者本人的文字，也不是官方译本。",
+  },
 };
 
 export async function generateMetadata({
