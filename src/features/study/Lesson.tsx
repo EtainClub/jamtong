@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
+import { addRound, crowdAnswer, joinDuo, type StudyDay } from "@/lib/firebase/studyTogether";
 
 import Link from "next/link";
 
@@ -15,6 +16,8 @@ import { kstDay, PAN_MIN, stepDone } from "./rules";
 import { useStudy } from "./store";
 import { SKIP_PASS } from "./levels";
 import { savedSay, saveSay } from "./sayStore";
+import { crowdLine, pickNumber } from "./together";
+import { DuoResult, DuoShare } from "./StudyTogether";
 import { SPEECH_ROLE_LABEL, STEPS, type Level, type SpeechRole, type StudyBank, type StudyItem } from "./types";
 
 /** 3단계부터: 답과 함께 확신도를 고르고, 모르면 「잘 모르겠어요」(docs/jamgong-roadmap.md §5.2). */
@@ -105,13 +108,19 @@ export function Lesson({
   ids,
   mode,
   target,
+  uid = null,
+  duo,
   onClose,
 }: {
   bank: StudyBank;
   ids: string[];
-  mode: "daily" | "unit" | "intro" | "check" | "assess";
+  mode: "daily" | "unit" | "intro" | "check" | "assess" | "duo";
   /** 건너뛰기 점검이면 열 단계. */
   target?: Level;
+  /** 계정 — 같이 공부하기(함께 푼 답·오늘 함께)에 보탤 때 쓴다. 없으면 보태지 않고 읽기만 한다. */
+  uid?: string | null;
+  /** 친구가 보낸 한 판(mode "duo") — 코드와 보낸 사람의 답. */
+  duo?: { code: string; host: number[] };
   onClose: () => void;
 }) {
   const byId = useMemo(() => new Map(bank.items.map((i) => [i.id, i])), [bank]);
@@ -139,6 +148,13 @@ export function Lesson({
   const [doneToday, setDoneToday] = useState<number | null>(null);
   const goal = useStudy((s) => s.data?.goal ?? 1);
   const walletBefore = useRef(new Set(useStudy.getState().data?.wallet ?? []));
+  /** 같이 공부하기 — 첫 답(문항 → 고른 답 번호), 지금 문항을 함께 푼 사람들, 판 끝의 오늘 함께, 같이 푼 결과. */
+  const picks = useRef<Record<string, number>>({});
+  const [crowd, setCrowd] = useState<{ id: string; text: string } | null>(null);
+  const [togetherDay, setTogetherDay] = useState<StudyDay | null>(null);
+  const [duoMates, setDuoMates] = useState<{ mine: number[] } | null>(null);
+  /** 판 끝에 굳힌 첫 답 — 「같이 풀기」에 싣는다(렌더 중에 ref를 읽지 않게). */
+  const [finalPicks, setFinalPicks] = useState<Record<string, number>>({});
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -180,6 +196,17 @@ export function Lesson({
       if (correct) setRight((n) => n + 1);
       return;
     }
+    if (!turn.retry && (item.kind === "ox" || item.kind === "choice")) {
+      const p = pickNumber(picked);
+      if (p !== null) picks.current[item.id] = p;
+      // 함께 푼 사람들의 첫 답 — 처음 보는 문항이면 내 답을 보태고, 복습이면 읽기만 한다. 「잘 모르겠어요」는 보태지 않는다.
+      const first = !useStudy.getState().data?.boxes[item.id] && picked !== -1;
+      const itemId = item.id;
+      void crowdAnswer(uid, itemId, correct, first).then((c) => {
+        const line = c ? crowdLine(c.n, c.r) : null;
+        if (line) setCrowd({ id: itemId, text: line.text });
+      });
+    }
     if (item.kind === "say") saveSay(item.id, text, dayNow);
     if (!correct && conf === "sure" && picked !== -1) useStudy.getState().markSure(item.id);
     if (!turn.retry) {
@@ -201,6 +228,14 @@ export function Lesson({
       setDoneToday(0);
     } else if (at + 1 >= queue.length && doneToday === null) {
       setDoneToday(counts ? useStudy.getState().finish() : (useStudy.getState().data?.days[dayNow] ?? 0));
+      if (counts && uid) void addRound(uid, dayNow).then((d) => d && setTogetherDay(d));
+      setFinalPicks({ ...picks.current });
+      if (mode === "duo" && duo) {
+        const mine = duo.host.map((_, k) => picks.current[ids[k]] ?? -1);
+        setDuoMates({ mine });
+        if (uid) void joinDuo(uid, duo.code, mine);
+        track("study_duo_finish", { size: mine.length });
+      }
       if (mode === "check" && target && right >= SKIP_PASS) useStudy.getState().levelUp(target);
       track("study_finish", { size: firstTurns, right, mode });
     }
@@ -213,6 +248,7 @@ export function Lesson({
     setSaid(false);
     setTicks([false, false, false, false]);
     setChecked(false);
+    setCrowd(null);
   };
 
   // 판 끝 「좋아요」 — 오늘 목표를 채웠는데 정원 선물을 받으러 가지 않았으면 한 번 묻는다.
@@ -282,6 +318,16 @@ export function Lesson({
               )}
               </>
               )}
+              {togetherDay && togetherDay.learners > 1 && (
+                <p className="st-small">👥 오늘 나까지 {togetherDay.learners.toLocaleString("ko-KR")}명이 함께 공부했어요.</p>
+              )}
+              {mode === "duo" && duo && duoMates && (
+                <div className="w-full text-left">
+                  <DuoResult bank={bank} ids={ids} host={duo.host} mine={duoMates.mine} others={[]} role="mate" />
+                  <p className="st-small pt-2">다른 사람들이 더 풀면 「교실 › 오늘」의 「같이 푼 결과 보기」에서 함께 볼 수 있어요.</p>
+                </div>
+              )}
+              {(mode === "daily" || mode === "unit") && <DuoShare bank={bank} picks={finalPicks} />}
               {earned.length > 0 && (
                 <div className="grid w-full gap-2 text-left">
                   <p className="st-eyebrow">근거노트에 새로 들어간 카드</p>
@@ -422,6 +468,7 @@ export function Lesson({
                   ) : (
                     <p className="text-[13.5px] leading-relaxed">{item.explain}</p>
                   )}
+                  {crowd && crowd.id === item.id && <p className="st-small">👥 {crowd.text}</p>}
                   <a className="st-link w-fit" href={item.debate?.href ?? item.say?.href ?? item.parts?.href ?? unitOf.get(item.unit)?.href} target="_blank" rel="noopener">
                     원문 보기 — {unitOf.get(item.unit)?.title}
                   </a>

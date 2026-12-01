@@ -223,6 +223,10 @@ export type AnalyticsEvent =
   | "study_open"
   /** 잼공 한 판을 마쳤다. size=문항 수, right=바로 맞힌 수, mode: daily | unit. 사람이 쓴 글은 보내지 않는다. */
   | "study_finish"
+  /** 같이 풀기(docs/study-together.md) — 한 판을 보냈다(size), 받은 한 판을 시작했다(size), 받은 한 판을 마쳤다(size). 점수·코드는 보내지 않는다. */
+  | "study_duo_create"
+  | "study_duo_start"
+  | "study_duo_finish"
   /**
    * 원본 페이지 끝의 확인 문제(study/PageQuiz.tsx) — 풀었다(where, slug, correct), 정원 선물로 갔다, 잼공으로 갔다.
    * 정원에서 그 선물을 받았다(garden_quiz_prize), 잼공 하루 목표의 잼을 받았다(garden_study_jam).

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { useAuth } from "@/lib/firebase/auth";
 import { loadStudy, saveStudy } from "@/lib/firebase/study";
+import { loadDuo, loadMates, type Duo } from "@/lib/firebase/studyTogether";
 
 import { Lesson } from "./Lesson";
 import { Say } from "./Jamtongi";
@@ -24,6 +25,8 @@ import { useStudy, type StudyData } from "./store";
 import { sameStudy } from "./sync";
 import styles from "./study.module.css";
 import { Today } from "./Today";
+import { DUO_CODE } from "./together";
+import { DuoInvite, SentDuos, TogetherCard } from "./StudyTogether";
 import type { Level, StudyBank } from "./types";
 
 /**
@@ -39,6 +42,14 @@ const FULL_BANK_IDLE_MS = 3_000;
 
 export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVersion: string }) {
   const data = useStudy((s) => s.data);
+  /** 친구가 보낸 한 판(?with=코드, docs/study-together.md). 읽는 중 null, 없으면 "missing". */
+  const [withCode] = useState<string | null>(() => {
+    if (typeof window === "undefined") return null;
+    const c = new URL(window.location.href).searchParams.get("with");
+    return c && DUO_CODE.test(c) ? c : null;
+  });
+  const [duo, setDuo] = useState<Duo | null | "missing">(null);
+  const [duoSolved, setDuoSolved] = useState(false);
   /*
    * 은행 — 첫 화면에는 1단계 문항만 실려 온다(build.ts entryBank). 전체는 /study/bank.json에서 받는다.
    * 2단계부터는 곧바로 받고 그동안 "여는 중"을 그린다. 1단계는 첫 화면을 먼저 그리고 조용히 받는다.
@@ -47,7 +58,9 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
   const [fullError, setFullError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const bank = full ?? entry;
-  const needFull = (data?.level ?? 1) >= 2;
+  // 받은 한 판에 1단계 밖의 문항이 있으면 전체 은행이 있어야 한다.
+  const duoNeedsFull = duo !== null && duo !== "missing" && duo.ids.some((id) => !entry.items.some((i) => i.id === id));
+  const needFull = (data?.level ?? 1) >= 2 || duoNeedsFull;
   /*
    * 주소(?tab=, ?unit=)로 왔으면 그 자리부터. 첫 렌더는 기록(data)이 없어 "여는 중"만 그리므로
    * 여기서 주소창을 읽어도 서버 렌더와 어긋나지 않는다(정원 GardenApp과 같은 방식).
@@ -63,7 +76,13 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
     if (unit) return { tab: "road", seg: "path" };
     return studyNavOf(new URL(window.location.href).searchParams.get("tab")) ?? STUDY_HOME;
   });
-  const [lesson, setLesson] = useState<{ ids: string[]; mode: "daily" | "unit" | "intro" | "check" | "assess"; target?: Level; key: number } | null>(null);
+  const [lesson, setLesson] = useState<{
+    ids: string[];
+    mode: "daily" | "unit" | "intro" | "check" | "assess" | "duo";
+    target?: Level;
+    duo?: { code: string; host: number[] };
+    key: number;
+  } | null>(null);
   const [today, setToday] = useState(() => (typeof window === "undefined" ? "" : kstDay(Date.now())));
   const opened = useRef(false);
 
@@ -160,6 +179,24 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
     };
   }, [hasData, full, needFull, attempt, bankVersion]);
 
+  // 받은 한 판을 읽는다. 이미 풀었는지는 계정이 생긴 뒤에 본다.
+  useEffect(() => {
+    if (!withCode) return;
+    let alive = true;
+    void loadDuo(withCode).then((d) => alive && setDuo(d ?? "missing"));
+    return () => {
+      alive = false;
+    };
+  }, [withCode]);
+  useEffect(() => {
+    if (!withCode || !uid) return;
+    let alive = true;
+    void loadMates(withCode, uid).then((m) => alive && m?.mine && setDuoSolved(true));
+    return () => {
+      alive = false;
+    };
+  }, [withCode, uid]);
+
   // 자정을 넘겨 켜 둔 화면도 날짜를 바꾼다.
   useEffect(() => {
     const timer = setInterval(() => setToday(kstDay(Date.now())), 60_000);
@@ -183,7 +220,10 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
   }, []);
 
   const closeLesson = useCallback(() => {
-    setLesson(null);
+    setLesson((l) => {
+      if (l?.mode === "duo") setDuoSolved(true);
+      return null;
+    });
     const d = useStudy.getState().data;
     if (d && !d.intro && Object.keys(d.days).length > 0) useStudy.getState().endIntro();
   }, []);
@@ -232,6 +272,11 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
     setUnit(null);
     setLesson({ ids, mode: "unit", key: Date.now() });
   };
+  const startDuo = () => {
+    if (!withCode || !duo || duo === "missing") return;
+    track("study_duo_start", { size: duo.ids.length });
+    setLesson({ ids: duo.ids, mode: "duo", duo: { code: withCode, host: duo.picks }, key: Date.now() });
+  };
   const goalLeft = streak.today < data.goal;
 
   return (
@@ -265,8 +310,14 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
       </header>
 
       <section id={`study-panel-${shown.tab}`} role="tabpanel" aria-labelledby={`study-tab-${shown.tab}`} className="pt-4">
+        {withCode && shown.seg === "today" && (
+          <div className="pb-3">
+            <DuoInvite bank={bank} code={withCode} duo={duo} uid={uid} solved={duoSolved} onStart={startDuo} />
+          </div>
+        )}
         <Panel
           seg={shown.seg}
+          uid={uid}
           bank={bank}
           scoped={scoped}
           today={today}
@@ -316,13 +367,14 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
       </nav>
 
       {unit && <UnitSheet bank={bank} boxes={data.boxes} unitId={unit} level={level} onStart={() => startUnit(unit)} onClose={closeUnit} />}
-      {lesson && <Lesson key={lesson.key} bank={bank} ids={lesson.ids} mode={lesson.mode} target={lesson.target} onClose={closeLesson} />}
+      {lesson && <Lesson key={lesson.key} bank={bank} ids={lesson.ids} mode={lesson.mode} target={lesson.target} uid={uid} duo={lesson.duo} onClose={closeLesson} />}
     </div>
   );
 }
 
 function Panel({
   seg,
+  uid,
   bank,
   scoped,
   today,
@@ -335,6 +387,7 @@ function Panel({
   onUnit,
 }: {
   seg: StudySegment;
+  uid: string | null;
   /** 전체 은행 — 길·근거노트·다시 볼 것. */
   bank: StudyBank;
   /** 건너뛴 시기를 뺀 은행 — 오늘·초대·점검. */
@@ -364,7 +417,23 @@ function Panel({
   }
   switch (seg) {
     case "today":
-      return <Today bank={scoped} data={data} streak={streak} today={today} onDaily={onDaily} onIntro={onIntro} onUnit={onUnit} />;
+      return (
+        <Today
+          bank={scoped}
+          data={data}
+          streak={streak}
+          today={today}
+          onDaily={onDaily}
+          onIntro={onIntro}
+          onUnit={onUnit}
+          together={
+            <>
+              <TogetherCard today={today} uid={uid} />
+              <SentDuos bank={bank} uid={uid} />
+            </>
+          }
+        />
+      );
     case "path":
       return <Road bank={bank} boxes={data.boxes} level={data.level ?? 1} skip={data.skipEras ?? []} onUnit={onUnit} />;
     case "cards":
