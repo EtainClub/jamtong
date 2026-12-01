@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { track } from "@/lib/analytics";
 
@@ -30,6 +30,7 @@ export function Today({
   onDaily,
   onIntro,
   onUnit,
+  together,
 }: {
   bank: StudyBank;
   data: StudyData;
@@ -38,6 +39,8 @@ export function Today({
   onDaily: () => void;
   onIntro: (ids: string[]) => void;
   onUnit: (unitId: string) => void;
+  /** 같이 공부하기(오늘 함께·보낸 한 판) — 오늘의 한 판 바로 아래에 둔다(docs/study-together.md). */
+  together?: ReactNode;
 }) {
   const setGoal = useStudy((s) => s.setGoal);
   const level = data.level ?? 1;
@@ -142,6 +145,8 @@ export function Today({
           {goalMet ? "한 판 더" : "시작하기"}
         </button>
       </div>
+
+      {together}
 
       {curUnit && (
         <button type="button" className="st-card grid gap-2 text-left" onClick={() => onUnit(curUnit.id)}>

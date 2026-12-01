@@ -11,8 +11,9 @@ rules_version = '2';
  *
  * 익명 계정도 uid를 가지므로 같은 규칙이 그대로 적용된다.
  *
- * ★ 예외가 여럿 있다: feedback, cheerVideos, cheerNotes, infographics, 정원의 공유 상태(plaza*·blooms·leafChecks).
- *   앞의 셋과 정원의 공유 상태는 누구나 읽고, 인포그래픽은 승인된 것만 누구나 읽는다.
+ * ★ 예외가 여럿 있다: feedback, cheerVideos, cheerNotes, infographics, 정원의 공유 상태(plaza*·blooms·leafChecks),
+ *   잼공의 함께 기록(studyItems·studyDays·studyDuos).
+ *   앞의 셋과 정원·잼공의 공유 상태는 누구나 읽고, 인포그래픽은 승인된 것만 누구나 읽는다.
  *   공개인 것이 기능이기 때문이다 — 남이 무엇을 남겼는지 보이지 않으면
  *   같은 말이 계속 쌓이고, 응원판은 아예 성립하지 않는다. 그래서 여기만
  *   경로로 가르지 못하고 필드와 모양을 일일이 검사한다. 예외를 하나 두면
@@ -1338,6 +1339,105 @@ service cloud.firestore {
       }
     }
 
+
+    /*
+     * 잼공 같이 공부하기 (docs/study-together.md, src/lib/firebase/studyTogether.ts).
+     *
+     * ★ 경쟁은 없다. 순위나 개인 점수는 어디에도 쌓지 않고, "다 같이 한 것"만 센다. 사람 이름·보낸 사람 uid도 적지 않는다.
+     *
+     * studyItems/{문항}      함께 푼 사람의 첫 답 수. 누구나 읽는다. 표식(voters)이 이 커밋에서 처음 생길 때만,
+     *                        그 답 쪽으로 n은 하나, r은 맞혔을 때만 하나 오른다(leafChecks와 같은 모양).
+     * studyDays/{날}          그날 공부한 사람·판. 판은 한 번에 하나, 내 표식(learners)의 n이 같은 커밋에서 하나 오를 때만.
+     *                        사람 수는 표식이 이 커밋에서 처음 생길 때만 오른다. 한 사람 하루 12판까지(together.ts DAY_ROUNDS_MAX).
+     * studyDuos/{코드}        같이 풀기 한 판. 코드를 아는 사람만 닿는다(목록은 막는다). 한 번 쓰면 고치지 않는다.
+     *   └ mates/{uid}        같이 푼 답. 본인이 한 번만 쓴다. 문항 수가 그 판과 같아야 한다. 코드를 아는 사람은 읽는다.
+     * 정직성은 덤의 문제다 — 답이 맞았는지는 화면이 말한 대로 믿는다. 규칙은 한 사람이 숫자를 부풀리지 못하게만 막는다.
+     */
+    match /studyItems/{key} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && key.matches('^[apwc]:[a-z0-9-]{1,60}~[a-z0-9-]{1,40}$')
+        && request.resource.data.keys().hasOnly(['n', 'r', 'at'])
+        && request.resource.data.at == request.time
+        && !exists(/databases/$(database)/documents/studyItems/$(key)/voters/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/studyItems/$(key)/voters/$(request.auth.uid))
+        && crowdDelta(getAfter(/databases/$(database)/documents/studyItems/$(key)/voters/$(request.auth.uid)).data.ok);
+      allow delete: if false;
+
+      match /voters/{uid} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow create: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['ok', 'at'])
+          && request.resource.data.ok is bool
+          && request.resource.data.at == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    function crowdDelta(ok) {
+      let n = resource == null ? 0 : resource.data.n;
+      let r = resource == null ? 0 : resource.data.r;
+      return request.resource.data.n == n + 1
+        && request.resource.data.r == r + (ok ? 1 : 0);
+    }
+
+    match /studyDays/{day} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['learners', 'rounds'])
+        && request.resource.data.rounds == (resource == null ? 0 : resource.data.rounds) + 1
+        && getAfter(/databases/$(database)/documents/studyDays/$(day)/learners/$(request.auth.uid)).data.n
+          == (exists(/databases/$(database)/documents/studyDays/$(day)/learners/$(request.auth.uid))
+            ? get(/databases/$(database)/documents/studyDays/$(day)/learners/$(request.auth.uid)).data.n + 1
+            : 1)
+        && request.resource.data.learners == (resource == null ? 0 : resource.data.learners)
+          + (exists(/databases/$(database)/documents/studyDays/$(day)/learners/$(request.auth.uid)) ? 0 : 1);
+      allow delete: if false;
+
+      match /learners/{uid} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow create: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['n', 'at'])
+          && request.resource.data.n == 1
+          && request.resource.data.at == request.time;
+        allow update: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['n', 'at'])
+          && request.resource.data.n == resource.data.n + 1
+          && request.resource.data.n <= 12
+          && request.resource.data.at == request.time;
+        allow delete: if false;
+      }
+    }
+
+    match /studyDuos/{code} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.auth != null
+        && code.matches('^[a-z0-9]{10}$')
+        && request.resource.data.keys().hasOnly(['ids', 'picks', 'at'])
+        && request.resource.data.ids is list
+        && request.resource.data.ids.size() >= 3
+        && request.resource.data.ids.size() <= 8
+        && request.resource.data.picks is list
+        && request.resource.data.picks.size() == request.resource.data.ids.size()
+        && request.resource.data.at == request.time;
+      allow update, delete: if false;
+
+      match /mates/{uid} {
+        allow read: if true;
+        allow create: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['picks', 'at'])
+          && request.resource.data.picks is list
+          && request.resource.data.picks.size() == get(/databases/$(database)/documents/studyDuos/$(code)).data.ids.size()
+          && request.resource.data.at == request.time;
+        allow update, delete: if false;
+      }
+    }
 
     /*
      * 피드백 — 이 저장소에서 **공개로 읽는 유일한 것**이다.

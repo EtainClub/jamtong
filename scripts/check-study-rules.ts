@@ -4,9 +4,22 @@
  *   firebase emulators:exec --only firestore --project demo-jamtong "pnpm check:study-rules"
  *
  * users/{uid}/study/state — 본인만 읽고 쓰고, 모양과 크기만 본다.
+ * studyItems·studyDays·studyDuos — 같이 공부하기(docs/study-together.md). 한 사람이 숫자를 부풀리지 못하는지 본다.
  */
 import { initializeApp } from "firebase/app";
-import { connectFirestoreEmulator, deleteDoc, doc, getDoc, getFirestore, setDoc, type Firestore } from "firebase/firestore";
+import {
+  collection,
+  connectFirestoreEmulator,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  getFirestore,
+  serverTimestamp,
+  setDoc,
+  writeBatch,
+  type Firestore,
+} from "firebase/firestore";
 
 const EMU = process.env.FIRESTORE_EMULATOR_HOST;
 const PROJECT = process.env.GCLOUD_PROJECT ?? "demo-jamtong";
@@ -68,6 +81,58 @@ const rec = (over: Record<string, unknown> = {}) => ({
   await expect(false, "상자가 목록", () => setDoc(mine(me), rec({ boxes: [] })));
   await expect(false, "안내 여부가 글자", () => setDoc(mine(me), rec({ intro: "yes" })));
   await expect(true, "내 기록 지우기", () => deleteDoc(mine(me)));
+
+
+  console.log("\n함께 푼 첫 답 — studyItems");
+  const KEY = "a:daejangdong~ox1";
+  const vote = (db: Firestore, uid: string, ok: boolean, n: number, r: number, key = KEY) => {
+    const b = writeBatch(db);
+    b.set(doc(db, "studyItems", key, "voters", uid), { ok, at: serverTimestamp() });
+    b.set(doc(db, "studyItems", key), { n, r, at: serverTimestamp() });
+    return b.commit();
+  };
+  await expect(true, "첫 답(맞힘) — n 1, r 1", () => vote(me, ME, true, 1, 1));
+  await expect(false, "같은 사람이 또", () => vote(me, ME, true, 2, 2));
+  await expect(false, "남이 틀렸는데 r을 올림", () => vote(other, OTHER, false, 2, 2));
+  await expect(false, "n을 둘 올림", () => vote(other, OTHER, false, 3, 1));
+  await expect(true, "남의 첫 답(틀림) — n 2, r 1", () => vote(other, OTHER, false, 2, 1));
+  await expect(false, "표식 없이 숫자만", () => setDoc(doc(other, "studyItems", KEY), { n: 3, r: 1, at: serverTimestamp() }));
+  await expect(false, "문항 id 모양이 아님", () => vote(me, ME, true, 1, 1, "x:bad~ox1"));
+  await expect(true, "숫자는 누구나 읽는다", () => getDoc(doc(client("uAnon"), "studyItems", KEY)));
+  await expect(false, "남의 답 표식 읽기", () => getDoc(doc(other, "studyItems", KEY, "voters", ME)));
+
+  console.log("\n오늘 함께 — studyDays");
+  const DAY = "2026-12-01";
+  const round = (db: Firestore, uid: string, n: number, learners: number, rounds: number) => {
+    const b = writeBatch(db);
+    b.set(doc(db, "studyDays", DAY, "learners", uid), { n, at: serverTimestamp() });
+    b.set(doc(db, "studyDays", DAY), { learners, rounds });
+    return b.commit();
+  };
+  await expect(true, "첫 판 — 사람 1, 판 1", () => round(me, ME, 1, 1, 1));
+  await expect(false, "두 번째 판인데 사람도 올림", () => round(me, ME, 2, 2, 2));
+  await expect(true, "두 번째 판 — 사람 1, 판 2", () => round(me, ME, 2, 1, 2));
+  await expect(false, "판을 둘 올림", () => round(me, ME, 3, 1, 4));
+  await expect(false, "표식 없이 판만", () => setDoc(doc(other, "studyDays", DAY), { learners: 1, rounds: 3 }));
+  await expect(true, "남의 첫 판 — 사람 2, 판 3", () => round(other, OTHER, 1, 2, 3));
+  for (let k = 3; k <= 12; k++) await round(me, ME, k, 2, k + 1);
+  await expect(false, "하루 13번째 판", () => round(me, ME, 13, 2, 14));
+
+  console.log("\n같이 풀기 — studyDuos");
+  const CODE = "abcde23456";
+  const duo = (over: Record<string, unknown> = {}) => ({ ids: ["a:x/ox1", "a:x/ox2", "a:x/ox3"], picks: [1, 0, 1], at: serverTimestamp(), ...over });
+  await expect(true, "한 판 열기", () => setDoc(doc(me, "studyDuos", CODE), duo()));
+  await expect(false, "다시 쓰기(고치기)", () => setDoc(doc(me, "studyDuos", CODE), duo({ picks: [0, 0, 0] })));
+  await expect(false, "문항 둘", () => setDoc(doc(me, "studyDuos", "zzzzz23456"), duo({ ids: ["a", "b"], picks: [1, 0] })));
+  await expect(false, "답 수가 다름", () => setDoc(doc(me, "studyDuos", "yyyyy23456"), duo({ picks: [1] })));
+  await expect(false, "보낸 사람 칸", () => setDoc(doc(me, "studyDuos", "xxxxx23456"), duo({ uid: ME })));
+  await expect(true, "코드로 읽기", () => getDoc(doc(client("uAnon2"), "studyDuos", CODE)));
+  await expect(false, "목록 읽기", () => getDocs(collection(other, "studyDuos")));
+  await expect(true, "같이 푼 답", () => setDoc(doc(other, "studyDuos", CODE, "mates", OTHER), { picks: [1, 1, 1], at: serverTimestamp() }));
+  await expect(false, "같이 푼 답 고치기", () => setDoc(doc(other, "studyDuos", CODE, "mates", OTHER), { picks: [0, 0, 0], at: serverTimestamp() }));
+  await expect(false, "남 이름으로", () => setDoc(doc(me, "studyDuos", CODE, "mates", "uThird"), { picks: [1, 1, 1], at: serverTimestamp() }));
+  await expect(false, "답 수가 다름", () => setDoc(doc(client("uFour"), "studyDuos", CODE, "mates", "uFour"), { picks: [1], at: serverTimestamp() }));
+  await expect(true, "같이 푼 답 읽기", () => getDocs(collection(me, "studyDuos", CODE, "mates")));
 
   console.log(failed ? `\n✗ ${failed}개 어긋남` : "\n✓ 모두 맞다");
   process.exit(failed ? 1 : 0);

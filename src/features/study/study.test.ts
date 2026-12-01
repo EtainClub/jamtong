@@ -718,3 +718,77 @@ test("정책 팩트 알기: 이재명 정부부터 걸으면 업적 14건을 다
   assert.ok(ids.length > 0 && ids.every((id) => id.startsWith("p:")), "다음은 정책 단원");
   assert.ok(courseUnits(bank, "policy", 1).length >= 150, "1단계에서도 정책 팩트의 길이 열린다");
 });
+
+// ── 같이 공부하기(docs/study-together.md) ──────────────────────────
+import {
+  crowdLine,
+  CROWD_MIN,
+  duoable,
+  duoCode,
+  DUO_CODE,
+  duoRows,
+  itemKey,
+  pickLabel,
+  pickNumber,
+  rightPick,
+  rowAgreed,
+  weekGoal,
+  weekTotals,
+  WEEK_GOAL_MIN,
+} from "./together";
+
+test("같이 공부하기 — 문항 키는 Firestore 문서 id가 되고 규칙의 모양과 맞다", () => {
+  const rule = /^[apwc]:[a-z0-9-]{1,60}~[a-z0-9-]{1,40}$/;
+  for (const i of buildStudyBank().items) {
+    const key = itemKey(i.id);
+    assert.ok(!key.includes("/"), key);
+    assert.ok(rule.test(key), `firestore.rules studyItems 모양: ${key}`);
+  }
+});
+
+test("같이 공부하기 — 함께 푼 사람이 적으면 비율을 보이지 않는다", () => {
+  assert.equal(crowdLine(CROWD_MIN - 1, 2), null);
+  assert.equal(crowdLine(NaN, 0), null);
+  const easy = crowdLine(20, 17)!;
+  assert.equal(easy.pct, 85);
+  assert.equal(easy.tricky, false);
+  const hard = crowdLine(10, 4)!;
+  assert.equal(hard.tricky, true);
+  assert.match(hard.text, /헷갈리는/);
+  assert.equal(crowdLine(5, 9)!.pct, 100, "r이 n보다 커도 100%를 넘지 않는다");
+});
+
+test("같이 공부하기 — 이번 주 함께 목표는 지난주보다 조금 더, 바닥이 있다", () => {
+  // 2026-12-01은 화요일. 이번 주 월요일 11-30, 지난주 월요일 11-23.
+  const t = weekTotals({ "2026-11-22": 99, "2026-11-23": 10, "2026-11-29": 30, "2026-11-30": 5, "2026-12-01": 7, "2026-12-02": 100 }, "2026-12-01");
+  assert.deepEqual(t, { thisWeek: 12, lastWeek: 40 });
+  assert.equal(weekGoal(0), WEEK_GOAL_MIN);
+  assert.equal(weekGoal(200), 220);
+  assert.equal(weekGoal(201), 230);
+});
+
+test("같이 공부하기 — 같이 풀기는 답을 견줄 수 있는 문항만, 답은 숫자 하나로", () => {
+  const bank = buildStudyBank();
+  for (const i of bank.items) assert.equal(duoable(i), i.kind === "ox" || i.kind === "choice", i.id);
+  assert.equal(pickNumber(true), 1);
+  assert.equal(pickNumber(false), 0);
+  assert.equal(pickNumber(2), 2);
+  assert.equal(pickNumber(-1), -1);
+  assert.equal(pickNumber(null), null);
+  const ox = bank.items.find((i) => i.kind === "ox")!;
+  assert.equal(pickLabel(ox, rightPick(ox)), ox.answer ? "⭕" : "❌");
+  assert.equal(pickLabel(ox, -1), "잘 모르겠어요");
+  const choice = bank.items.find((i) => i.kind === "choice")!;
+  assert.equal(pickLabel(choice, rightPick(choice)), choice.choice!.options[choice.choice!.correct].label);
+});
+
+test("같이 공부하기 — 코드 모양, 답이 갈린 문제", () => {
+  let k = 0;
+  const code = duoCode(() => (k++ % 7) / 7);
+  assert.ok(DUO_CODE.test(code), code);
+  assert.ok(DUO_CODE.test(duoCode()));
+  const rows = duoRows(["a", "b", "c"], [1, 0, 1], [1, 1, 1], [[1, 0, 0]]);
+  assert.deepEqual(rows.map(rowAgreed), [true, false, false]);
+  assert.deepEqual(rows[1], { id: "b", mine: 1, host: 0, others: [0] });
+  assert.equal(rowAgreed(duoRows(["a"], [1], null, [])[0]), true, "혼자면 갈린 것이 없다");
+});
