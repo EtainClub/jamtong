@@ -142,6 +142,8 @@ export interface GardenData {
   studyJam?: string;
   /** 잼공 스페셜 배움길(src/content/study/dec3.ts)을 마치고 받은 가구 id. 가구마다 한 번. 옛 장부에는 없다. */
   specialRewards?: string[];
+  /** 12월 3일 기념 선물을 받은 열쇠(dec3.ts specialDayKey — 해마다·단원마다 한 번). 옛 장부에는 없다. */
+  specialDays?: string[];
   /**
    * 내가 업적마다 준 가꿈과 오늘 준 양. 화면용 사본이다 — 정원지기를 가리는
    * 진짜 값은 Firestore의 blooms/{id}/keepers/{uid}에 있고 규칙이 지킨다.
@@ -674,6 +676,11 @@ interface GardenState {
    * 가구마다 한 번. 품목표에 아직 없는 id는 건너뛰고 표시하지 않는다(그 가구가 들어온 뒤에 받는다). 새로 받은 가구를 돌려준다.
    */
   claimSpecialRewards: (ids: readonly string[]) => Furniture[];
+  /**
+   * 12월 3일 기념 선물 — 그날 마친 단원마다 그 단원 가구를 한 개씩 더, 그리고 잼(jamEach). 열쇠마다 한 번.
+   * 새로 받은 가구·잼과 단원 수를 돌려준다. 받을 것이 없으면 units 0.
+   */
+  claimSpecialDay: (grants: ReadonlyArray<{ key: string; items: readonly string[] }>, jamEach: number) => { items: Furniture[]; jam: number; units: number };
   /**
    * 업적 기념관 — 문제를 맞힌 업적의 기념품을 방에 들인다(docs/garden-achievement-strategy.md §3).
    * 잼으로 사지 않는다. 업적 품종이 품종표에 있고 아직 받지 않았을 때만. 놓인 칸(빈 칸이 없으면 null) 또는 받지 못하면 false.
@@ -1797,6 +1804,30 @@ export const useGarden = create<GardenState>((set, get) => {
       if (marked.length === 0) return [];
       commit({ ...d, room: nextRoom, specialRewards: [...had, ...marked] });
       return got;
+    },
+
+    claimSpecialDay: (grants, jamEach) => {
+      const d = get().data;
+      const none = { items: [] as Furniture[], jam: 0, units: 0 };
+      if (!d) return none;
+      const had = new Set(d.specialDays ?? []);
+      const fresh = grants.filter((g) => !had.has(g.key));
+      if (fresh.length === 0) return none;
+      let nextRoom = d.room;
+      const items: Furniture[] = [];
+      for (const g of fresh) {
+        for (const id of g.items) {
+          const f = FURNITURE_BY_ID.get(id);
+          const placed = f ? room.giftItem(nextRoom, id) : null;
+          if (f && placed) {
+            nextRoom = placed;
+            items.push(f);
+          }
+        }
+      }
+      const jam = jamEach * fresh.length;
+      commit({ ...d, room: nextRoom, jam: d.jam + jam, specialDays: [...had, ...fresh.map((g) => g.key)].slice(-100) });
+      return { items, jam, units: fresh.length };
     },
 
     claimStudyJam: (day, machine) => {

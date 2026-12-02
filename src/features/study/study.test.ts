@@ -794,7 +794,8 @@ test("같이 공부하기 — 코드 모양, 답이 갈린 문제", () => {
 });
 
 // ── 스페셜 배움길 「12·3 국민주권의 날」(docs/study-dec3.md) ─────────────
-import { DEC3_PATH, specialEarned, specialItemId, specialRewardHref, specialRewards, specialUnitId } from "../../content/study/dec3";
+import { DEC3_PATH, isSpecialDay, specialDayKey, specialDayUnits, specialEarned, specialItemId, specialRewardHref, specialRewards, specialUnitId } from "../../content/study/dec3";
+import { BOX_DAYS } from "./rules";
 import { FURNITURE_BY_ID } from "../garden/room/catalog";
 
 test("스페셜 배움길 — 모든 문항이 은행에 실리고, 1단계 첫 화면 은행에도 실린다", () => {
@@ -815,9 +816,10 @@ test("스페셜 배움길 — 단원을 마친 만큼 보상을 셈한다", () =
   const box = (n: number) => [n, "2099-01-01"] as [number, string];
   assert.deepEqual(specialEarned(DEC3_PATH, {}), []);
   const first = DEC3_PATH.units[0];
-  const half: Record<string, [number, string]> = Object.fromEntries(first.items.map((q, k) => [specialItemId(first, q), box(k === 0 ? 1 : 2)]));
-  assert.deepEqual(specialEarned(DEC3_PATH, half), [], "한 문항이라도 덜 익혔으면 없다");
-  const done = Object.fromEntries(first.items.map((q) => [specialItemId(first, q), box(2)]));
+  const half: Record<string, [number, string]> = Object.fromEntries(first.items.slice(1).map((q) => [specialItemId(first, q), box(2)]));
+  assert.deepEqual(specialEarned(DEC3_PATH, half), [], "한 문항이라도 안 풀었으면 없다");
+  // 틀린 문항(1칸)이 있어도 모두 풀었으면 마친 것이다 — 복습에서 맞힐 때까지 가구를 미루지 않는다.
+  const done = Object.fromEntries(first.items.map((q, k) => [specialItemId(first, q), box(k === 0 ? 1 : 2)]));
   assert.deepEqual(specialEarned(DEC3_PATH, done), first.rewards);
   const all = Object.fromEntries(DEC3_PATH.units.flatMap((u) => u.items.map((q) => [specialItemId(u, q), box(3)])));
   assert.deepEqual(specialEarned(DEC3_PATH, all), specialRewards(DEC3_PATH));
@@ -838,4 +840,21 @@ test("스페셜 배움길 — 가구마다 그 가구를 주는 단원으로 가
   assert.equal(specialRewardHref("n1203-tractor"), "/study?unit=s%3Adec3-square");
   assert.equal(specialRewardHref("n1203-clock"), "/study?unit=s%3Adec3-justice");
   assert.equal(specialRewardHref("없는-가구"), "/study?tab=path");
+});
+
+test("스페셜 배움길 — 12월 3일에 그날 모든 문항을 푼 단원은 기념 선물(해마다·단원마다 한 번)", () => {
+  assert.equal(isSpecialDay("2026-12-03"), true);
+  assert.equal(isSpecialDay("2026-12-02"), false);
+  const [u1, u2] = DEC3_PATH.units;
+  // 12월 3일에 푼 문항: 맞힌 것(2칸)과 틀린 것(1칸) — 둘 다 그날 푼 것이다.
+  const on3 = (k: number) => grade(undefined, k !== 0, "2026-12-03");
+  const boxes: Record<string, [number, string]> = Object.fromEntries(u1.items.map((q, k) => [specialItemId(u1, q), on3(k)]));
+  // 단원 2는 전날 풀었다 — 기념 선물은 아니다(가구는 이미 받을 수 있다).
+  for (const q of u2.items) boxes[specialItemId(u2, q)] = grade(undefined, true, "2026-12-02");
+  assert.deepEqual(specialDayUnits(DEC3_PATH, boxes, "2026-12-03", BOX_DAYS).map((u) => u.slug), [u1.slug]);
+  assert.deepEqual(specialDayUnits(DEC3_PATH, boxes, "2026-12-04", BOX_DAYS), [], "12월 3일이 아니면 없다");
+  // 전날 푼 단원도 12월 3일에 다시 풀면 받는다.
+  for (const q of u2.items) boxes[specialItemId(u2, q)] = grade(boxes[specialItemId(u2, q)], true, "2026-12-03");
+  assert.deepEqual(specialDayUnits(DEC3_PATH, boxes, "2026-12-03", BOX_DAYS).map((u) => u.slug), [u1.slug, u2.slug]);
+  assert.equal(specialDayKey(DEC3_PATH, u1, "2026-12-03"), "dec3:2026:dec3-night");
 });
