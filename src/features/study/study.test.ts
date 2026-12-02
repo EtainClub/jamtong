@@ -823,12 +823,15 @@ test("스페셜 배움길 — 단원을 마친 만큼 보상을 셈한다", () =
   assert.deepEqual(specialEarned(DEC3_PATH, all), specialRewards(DEC3_PATH));
 });
 
-test("스페셜 배움길 — 보상 가구는 정원 품목표의 12·3 한정 가구다", () => {
-  for (const id of specialRewards(DEC3_PATH)) {
+test("스페셜 배움길 — 보상은 정원 품목표의 12·3 한정 가구와 빛의 혁명 응원봉이고, 모두 이 길에서만 받는다", () => {
+  const ids = specialRewards(DEC3_PATH);
+  for (const id of ids) {
     const f = FURNITURE_BY_ID.get(id);
-    assert.ok(f, `정원 품목표에 없는 가구: ${id} (src/features/garden/room/night1203.ts)`);
-    assert.equal((f as { collection?: string }).collection, "night1203", id);
+    assert.ok(f, `정원 품목표에 없는 가구: ${id} (room/night1203.ts·room/lightsticks.ts)`);
+    assert.ok(["night1203", "lights"].includes((f as { collection?: string }).collection ?? ""), `${id}: 12·3 가구나 응원봉이 아니다`);
   }
+  // 응원봉 여섯은 모두 이 길의 보상이다 — 잼으로 팔지 않으므로 빠지면 받을 길이 없다.
+  for (const id of ["led-blue", "led-heart", "led-star", "led-rainbow", "led-flower", "led-wave"]) assert.ok(ids.includes(id), `보상에 없는 응원봉: ${id}`);
 });
 
 test("스페셜 배움길 — 가구마다 그 가구를 주는 단원으로 가는 주소", () => {

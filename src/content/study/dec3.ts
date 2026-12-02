@@ -3,7 +3,8 @@
  *
  * 2024년 12월 3일 밤의 비상계엄을 시민과 국회가 막아 낸 일, 그 뒤의 탄핵·파면·재판, 그리고 2026년 11월 24일
  * 매년 12월 3일이 「12·3 국민주권의 날」로 지정되기까지를 다섯 단원으로 걷는다. 단원을 마치면 정원에
- * 12·3 한정 가구(src/features/garden/room/night1203.ts의 NIGHT1203_FURNITURE)가 들어온다.
+ * 12·3 한정 가구(src/features/garden/room/night1203.ts의 NIGHT1203_FURNITURE)와 빛의 혁명 LED 응원봉
+ * (room/lightsticks.ts)이 들어온다. 둘 다 잼으로 팔지 않는다 — 이 길이 받는 유일한 길이다.
  *
  * ★ 문항 규칙은 정책 O/X(policyOx.ts)와 같다. 근거는 앵커(`policy:<slug>#<claimId>`·`<업적slug>#<claimId>`)로 적고,
  *   모두 확인된 claim이다. O 문항의 근거가 주장(CLAIM)이면 주장한 쪽을 문장에 넣는다. 숫자는 근거 claim에 있는 그대로.
@@ -29,7 +30,7 @@ export interface SpecialUnit {
   /** 원본 — 근거가 모인 위키 페이지. */
   href: string;
   items: SpecialOx[];
-  /** 이 단원의 알기를 마치면 정원에 들어오는 가구 id(NIGHT1203_FURNITURE). */
+  /** 이 단원의 알기를 마치면 정원에 들어오는 가구 id(NIGHT1203_FURNITURE·LIGHTSTICK_FURNITURE). */
   rewards: string[];
 }
 
@@ -58,7 +59,7 @@ export const DEC3_PATH: SpecialPath = {
       title: "내란의 밤",
       kicker: "비상계엄 선포와 포고령",
       href: DAY_HREF,
-      rewards: ["n1203-assembly"],
+      rewards: ["n1203-assembly", "led-blue"],
       items: [
         {
           id: "ox1",
@@ -95,7 +96,7 @@ export const DEC3_PATH: SpecialPath = {
       title: "국회가 막은 밤",
       kicker: "190명 전원 찬성과 헌법 제77조",
       href: DAY_HREF,
-      rewards: ["n1203-light-tray"],
+      rewards: ["n1203-light-tray", "led-heart"],
       items: [
         {
           id: "ox1",
@@ -132,7 +133,7 @@ export const DEC3_PATH: SpecialPath = {
       title: "광장의 시민들",
       kicker: "국회 앞·선결제·남태령·은박 담요",
       href: DAY_HREF,
-      rewards: ["n1203-prepaid", "n1203-tractor", "n1203-kisses"],
+      rewards: ["n1203-prepaid", "n1203-tractor", "n1203-kisses", "led-flower", "led-wave"],
       items: [
         {
           id: "ox1",
@@ -169,7 +170,7 @@ export const DEC3_PATH: SpecialPath = {
       title: "탄핵과 파면, 그리고 재판",
       kicker: "헌법재판소와 내란 재판, 계엄법 개정",
       href: DAY_HREF,
-      rewards: ["n1203-candle", "n1203-clock"],
+      rewards: ["n1203-candle", "n1203-clock", "led-star"],
       items: [
         {
           id: "ox1",
@@ -213,7 +214,7 @@ export const DEC3_PATH: SpecialPath = {
       title: "12·3 국민주권의 날",
       kicker: "국가기념일이 된 날",
       href: DAY_HREF,
-      rewards: ["n1203-flag"],
+      rewards: ["n1203-flag", "led-rainbow"],
       items: [
         {
           id: "ox1",
