@@ -43,3 +43,4 @@ next-env.d.ts
 
 # 아이소 방 가구 그림을 만드는 작업 폴더(scripts/room-iso-gen.ts)
 .room-iso-work/
+.night1203-work/

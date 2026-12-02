@@ -8,8 +8,10 @@ import { track } from "@/lib/analytics";
 import { gardenFeedback } from "../feedback";
 import { formatLeft, josa, kstDay } from "../rules";
 import { FURNITURE, FURNITURE_BY_ID, type Furniture } from "../room/catalog";
+import { isStudyReward, NIGHT1203_FURNITURE, NIGHT1203_STUDY_HREF } from "../room/night1203";
+import { LIGHTSTICK_FURNITURE } from "../room/lightsticks";
 import { FurnitureStory } from "../room/FurnitureStory";
-import { STORY_COLLECTIONS, STORY_LABEL, type StoryCollection } from "../room/stories";
+import { STORY_COLLECTIONS, STORY_LABEL, STORY_SOURCES, type StoryCollection } from "../room/stories";
 import { activityOf } from "../room/activities";
 import { FurnitureIcon, RoomScene } from "../room/RoomArt";
 import { firstOpenSpot, hasSurface, nextRoomSize, OWN_MAX, ROOM_SIZES, onSale, stowedCount, weekLeft, weeklyPicks, type BuyRefusal } from "../room/rules";
@@ -46,7 +48,7 @@ export function RoomShop({
   now,
   say,
 }: {
-  cat: "furniture" | "walls";
+  cat: "furniture" | "walls" | "light";
   data: GardenData;
   byId: Map<string, Species>;
   now: number;
@@ -95,11 +97,31 @@ export function RoomShop({
 
   // 🏆 전리품(뿌리 조각)과 보상은 잼 진열에 두지 않는다 — TrophyShop.tsx.
   const items = FURNITURE.filter((f) => !f.weekly && !f.cur && f.price > 0);
-  const stories = items.filter((f) => f.story);
+  // 12·3 기념 소품은 「빛의 혁명」 칸에만 둔다.
+  const stories = items.filter((f) => f.story && f.collection !== "night1203");
+  // 12·3 기념 소품과 응원봉은 잼으로 사지 못한다(cur reward) — 잼공 스페셜 배움길을 마치면 들어온다.
+  const night = NIGHT1203_FURNITURE;
+  const rewardCard = (f: Furniture) => {
+    const have = room.owned[f.id] ?? 0;
+    return (
+      <ShopCard
+        key={f.id}
+        art={<FurnitureIcon id={f.id} size={56} />}
+        title={f.label}
+        rare
+        sub={have > 0 ? `받았어요 · ${have}개` : "📚 잼공에서 받아요"}
+        buyLabel={have > 0 ? "가짐" : "받는 법"}
+        buyDisabled={have > 0}
+        onOpen={() => { gardenFeedback("tap"); setOpen(f.id); }}
+        onBuy={() => { gardenFeedback("tap"); setOpen(f.id); }}
+      />
+    );
+  };
+  const lights = LIGHTSTICK_FURNITURE;
   const opened = open ? FURNITURE_BY_ID.get(open) : undefined;
 
   return (
-    <section aria-label={cat === "furniture" ? "가구" : "벽·바닥"}>
+    <section aria-label={cat === "furniture" ? "가구" : cat === "light" ? "빛의 혁명" : "벽·바닥"}>
       {cat === "furniture" && next && (
         <ExpandBanner
           icon="🏠"
@@ -141,7 +163,7 @@ export function RoomShop({
             <p className="mt-1 text-[12px] leading-relaxed text-smoke">이재명 대통령의 반려견·취미·옛 블로그·선물 기록에서 만난 소품이에요. 눌러서 이야기와 출처를 읽어 보세요.</p>
             <div role="group" aria-label="소품 이야기 고르기" className="garden-chips my-2">
               <button type="button" className="garden-chip-btn" aria-pressed={collection === "all"} onClick={() => setCollection("all")}>전체</button>
-              {STORY_COLLECTIONS.map((c) => <button key={c.id} type="button" className="garden-chip-btn" aria-pressed={collection === c.id} onClick={() => setCollection(c.id)}>{c.label}</button>)}
+              {STORY_COLLECTIONS.filter((c) => c.id !== "night1203" && c.id !== "lights").map((c) => <button key={c.id} type="button" className="garden-chip-btn" aria-pressed={collection === c.id} onClick={() => setCollection(c.id)}>{c.label}</button>)}
             </div>
             <ul className="garden-shop-grid">{stories.filter((f) => collection === "all" || f.collection === collection).map(card)}</ul>
           </section>
@@ -153,6 +175,46 @@ export function RoomShop({
               <ul className="garden-shop-grid">{items.filter((f) => !f.story && !f.reading && !activityOf(f.id) && g.kinds.includes(f.kind)).map(card)}</ul>
             </div>
           ))}
+        </>
+      )}
+
+      {cat === "light" && (
+        <>
+          <div className="garden-shop-notice garden-light-banner">
+            <p className="text-[13px] font-bold">🕯 {today.endsWith("-12-03") ? "오늘은 12·3 — 그날 밤을 기억해요" : "2024년 12월 3일, 그날 밤을 기억해요"}</p>
+            <p className="mt-1 text-[12px] leading-relaxed">
+              비상계엄이 선포된 밤, 시민들은 국회 앞으로 모였고 국회는 새벽에 해제 요구 결의안을 통과시켰어요. 촛불과 응원봉, 남태령의 밤샘,
+              눈 속의 은박담요, 서로를 위한 선결제를 지나 2025년 4월 4일 파면 선고까지 — 그 장면들을 방에 두는 기념 소품이에요.
+            </p>
+          </div>
+          <section aria-label="12·3 기념 소품" className="mt-3 mb-4">
+            <h3 className="garden-diary-title">🕯 12·3 기념 소품 · {night.length}종</h3>
+            <p className="mt-1 text-[12px] leading-relaxed text-smoke">
+              기념 소품과 응원봉은 잼으로 살 수 없어요. 잼공의 스페셜 배움길 「12·3 국민주권의 날」에서 그날의 일을 공부하고 단원을 마치면 정원 보관함에 들어와요.
+              받은 것 {[...night, ...lights].filter((f) => (room.owned[f.id] ?? 0) > 0).length}/{night.length + lights.length}
+            </p>
+            <Link href={NIGHT1203_STUDY_HREF} className="garden-diary-btn mt-2 inline-flex min-h-[44px] items-center">📚 잼공에서 공부하고 받기 →</Link>
+            <ul className="garden-shop-grid">{night.map(rewardCard)}</ul>
+          </section>
+          <section aria-label="빛의 혁명 응원봉" className="mb-4">
+            <h3 className="garden-diary-title">✨ 빛의 혁명 응원봉 · {lights.length}종</h3>
+            <p className="mt-1 text-[12px] leading-relaxed text-smoke">응원봉도 잼공 배움길에서 받아요. 누르면 빛을 두르며 흔들리고, 받기 전에도 눌러 볼 수 있어요.</p>
+            <ul className="garden-shop-grid">{lights.map(rewardCard)}</ul>
+          </section>
+          <details className="garden-odds">
+            <summary>이야기의 출처</summary>
+            <ul className="mt-1.5 space-y-1">
+              {[...new Set(night.map((f) => f.story!.source))].map((k) => {
+                const s = STORY_SOURCES[k];
+                return (
+                  <li key={k}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{s.title}</a> · {s.date}
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-1.5">그림은 모두 잼통 창작이에요. 실제 사진·상품·특정 단체의 깃발을 재현하지 않았어요.</p>
+          </details>
         </>
       )}
 
@@ -177,7 +239,11 @@ export function RoomShop({
           price={opened.price}
           wallet={data.jam}
           blocked={
-            opened.cur
+            isStudyReward(opened)
+              ? (room.owned[opened.id] ?? 0) > 0
+                ? "잼공에서 받았어요"
+                : "잼공 「12·3 국민주권의 날」 배움길에서 받아요"
+              : opened.cur
               ? opened.cur === "root"
                 ? "🏆 전리품 칸에서 뿌리 조각으로 바꿔요"
                 : "여섯 악초의 박제를 다 모으면 받아요"
@@ -197,6 +263,9 @@ export function RoomShop({
           <p>{opened.hint}</p>
           {opened.id === "piano" && <PianoPreview />}
           {opened.reading && <Link href={opened.reading.href} className="mt-2 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2">{opened.reading.label} →</Link>}
+          {isStudyReward(opened) && (room.owned[opened.id] ?? 0) === 0 && (
+            <Link href={NIGHT1203_STUDY_HREF} className="mt-2 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2">📚 잼공에서 공부하고 받기 →</Link>
+          )}
           {opened.story && <FurnitureStory story={opened.story} />}
           <div className="mt-3">
             <p className="text-[12px] font-semibold text-smoke">방에 놓아 보기</p>

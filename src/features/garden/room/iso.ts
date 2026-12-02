@@ -69,6 +69,8 @@ export const ISO: Readonly<Record<string, IsoSpec>> = {
   "tennis-racket": wall(1, 40),
   "blog-baseball": wall(1, 28),
   "play-chime": wall(1, 40),
+  "n1203-flag": wall(1, 44),
+  "n1203-clock": wall(1, 30),
 
   // ── 깔개
   rug: { layer: "rug", w: 3, d: 2, h: 0 },
@@ -105,6 +107,8 @@ export const ISO: Readonly<Record<string, IsoSpec>> = {
   "rare-jar": small(30),
   "voice-mic": furn(0.5, 0.5, 48),
   "speech-screen": furn(2, 1, 52),
+  "n1203-assembly": furn(1, 1, 44),
+  "n1203-tractor": furn(1, 1, 32),
 
   // ── 올려 두는 것
   radio: small(13),
@@ -122,6 +126,10 @@ export const ISO: Readonly<Record<string, IsoSpec>> = {
   "soccer-ball": small(14),
   "blog-diary": small(8),
   "play-musicbox": small(20),
+  "n1203-light-tray": small(18),
+  "n1203-candle": small(20),
+  "n1203-kisses": small(26),
+  "n1203-prepaid": small(16),
   ...Object.fromEntries(LIGHTSTICK_FURNITURE.map((f) => [f.id, small(34)])),
 
   // ── 특별한 책 — 금빛 독서대째로 바닥에 선다

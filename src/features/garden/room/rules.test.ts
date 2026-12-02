@@ -1,6 +1,7 @@
 import { MUSIC_SHOP, canUseTrack, ownedMusic } from "../musicTracks";
 import { buyMusic } from "./rules";
 import { LIGHTSTICKS, LIGHTSTICK_FURNITURE } from "./lightsticks";
+import { NIGHT1203_FURNITURE } from "./night1203";
 import { BOOKS, hasChapters } from "@/content/books";
 import { BOOK_FURNITURE, BOOK_PALETTES } from "./books";
 import { CARTELS } from "@/content/cartels";
@@ -422,7 +423,8 @@ test("이야기 소품: 창작·경험·선물을 개인적 선호와 구별한�
 test("반응 소품도 구매·보관·공유 후 같은 id로 동작하며 공개 데이터에 외부 주소를 저장하지 않는다", () => {
   for (const f of PLAY_FURNITURE) {
     assert.ok(activityOf(f.id));
-    const bought = buyItem(freshRoom(), 10000, f.id, MONDAY);
+    // 응원봉은 잼공 보상(cur reward) — 사지 못하고 받는다.
+    const bought = f.cur === "reward" ? { room: R.giftItem(freshRoom(), f.id)! } : buyItem(freshRoom(), 10000, f.id, MONDAY);
     assert.ok(typeof bought !== "string");
     const at = f.kind === "wall" ? "w0" : "b0";
     const placed = place(bought.room, f.id, at)!;
@@ -526,6 +528,31 @@ test("피아노 곡: 놓인 피아노의 곡만 공유하고 잘못된 공개 �
 });
 
 
+test("12·3 빛의 혁명 기념 소품: 잼으로 못 사고(잼공 보상), 출처 연결·받으면 방에 놓기, 슬롯·되팔기에 없음", async () => {
+  const { sellPrice } = await import("../slot/gift");
+  const { roomPool } = await import("../slot/roomPool");
+  assert.equal(new Set(NIGHT1203_FURNITURE.map((f) => f.id)).size, NIGHT1203_FURNITURE.length);
+  for (const f of NIGHT1203_FURNITURE) {
+    assert.equal(FURNITURE_BY_ID.get(f.id), f);
+    assert.ok(f.id.length <= PUBLIC_ID_MAX);
+    assert.equal(f.art, f.id);
+    assert.equal(f.collection, "night1203");
+    assert.equal(f.story?.kind, "memorial");
+    assert.equal(new URL(STORY_SOURCES[f.story!.source].url).protocol, "https:");
+    assert.ok(FURNITURE_SPRITES[f.art] && ISO[f.id], f.id);
+    assert.equal(f.cur, "reward");
+    assert.equal(f.price, 0);
+    assert.equal(onSale(f, MONDAY), false);
+    assert.equal(buyItem(freshRoom(), 100000, f.id, MONDAY), "off-sale");
+    assert.equal(sellPrice(f.id), null);
+    assert.ok(!roomPool(freshRoom()).some((p) => p.id === f.id), f.id);
+    const got = R.giftItem(freshRoom(), f.id)!;
+    const at = f.kind === "wall" ? "w0" : "b0";
+    assert.ok(validRoom(place(got, f.id, at)!), f.id);
+  }
+  assert.ok(!STORY_FURNITURE.some((f) => f.collection === "night1203"));
+});
+
 test("LED 응원봉 6종은 서로 다른 창작 그림·소리를 가진 상시 체험 소품", () => {
   assert.equal(LIGHTSTICK_FURNITURE.length, 6);
   assert.equal(new Set(LIGHTSTICKS.map((l) => l.shape)).size, 6);
@@ -536,7 +563,9 @@ test("LED 응원봉 6종은 서로 다른 창작 그림·소리를 가진 상시
     assert.equal(f.story?.kind, "inspired");
     assert.equal(f.story?.source, "lights");
     assert.equal(f.collection, "lights");
-    assert.ok(f.price > 0 && f.price <= 2000);
+    assert.equal(f.cur, "reward", "잼공 보상으로만");
+    assert.equal(f.price, 0);
+    assert.equal(onSale(f, MONDAY), false);
     assert.equal(activityOf(f.id)?.sound, f.id);
     assert.equal(activityOf(f.id)?.motion, "wave");
   }

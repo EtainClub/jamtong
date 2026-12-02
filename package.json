@@ -39,7 +39,8 @@
     "cartoon:gen": "tsx scripts/cartoon-gen.ts",
     "cartoon:render": "tsx scripts/cartoon-render.tsx",
     "cartoon:upload": "tsx --env-file=.env.local scripts/cartoon-upload.ts",
-    "room:iso-gen": "tsx scripts/room-iso-gen.ts"
+    "room:iso-gen": "tsx scripts/room-iso-gen.ts",
+    "night1203:gen": "tsx scripts/night1203-gen.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.126.0",

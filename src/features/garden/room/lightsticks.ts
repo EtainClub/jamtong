@@ -12,8 +12,12 @@ export const LIGHTSTICKS = [
 export type LightstickSound = (typeof LIGHTSTICKS)[number]["sound"];
 export const lightstickOf = (id: string) => LIGHTSTICKS.find((l) => l.id === id);
 
+/**
+ * 잼으로 사지 못한다(cur reward) — 12·3 기념 소품(night1203.ts)과 함께 잼공 스페셜 배움길 「12·3 국민주권의 날」의 보상이다.
+ * LIGHTSTICKS의 price는 예전 잼 값으로 남겨 둔다(가구표의 값은 0). 이미 잼으로 산 사람의 응원봉은 그대로 가진다.
+ */
 export const LIGHTSTICK_FURNITURE: Furniture[] = LIGHTSTICKS.map((l) => ({
-  id: l.id, label: l.label, art: l.id, kind: "floor", size: 1, price: l.price,
+  id: l.id, label: l.label, art: l.id, kind: "floor", size: 1, price: 0, cur: "reward",
   collection: "lights", newUntil: "2026-12-15",
   hint: `누르면 빛을 두르며 흔들리고 ${l.voice} 소리가 나요. 구매 전에도 눌러 볼 수 있어요.`,
   story: { kind: "inspired", source: "lights", text: "이재명 대통령은 2025년 광복절 경축사에서 ‘빛의 혁명’을 여러 색의 응원봉 불빛과 연결해 설명했어요. 그 기록에서 착안한 잼통 창작 LED 응원봉이에요. 실제 사용 제품이나 특정 팬덤의 응원봉을 재현한 것은 아니에요." },

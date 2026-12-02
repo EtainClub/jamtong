@@ -19,10 +19,11 @@ export const CURRENCY: Record<Currency, { icon: string; label: string }> = {
   root: { icon: "🌰", label: "뿌리 조각" },
 };
 
-export type ShopCat = "seeds" | "tools" | "furniture" | "walls" | "wear" | "trophy" | "music";
+export type ShopCat = "seeds" | "tools" | "furniture" | "walls" | "wear" | "trophy" | "music" | "light";
 
 export const SHOP_CATS: Array<{ id: ShopCat; icon: string; label: string; currency: Currency }> = [
   { id: "seeds", icon: "🌱", label: "씨앗", currency: "jam" },
+  { id: "light", icon: "🕯", label: "빛의 혁명", currency: "jam" },
   { id: "tools", icon: "🧪", label: "도구", currency: "jam" },
   { id: "furniture", icon: "🛋", label: "가구", currency: "jam" },
   { id: "walls", icon: "🎨", label: "벽·바닥", currency: "jam" },

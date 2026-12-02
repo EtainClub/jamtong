@@ -131,6 +131,36 @@
     "back": "voice-mic",
     "front": "voice-mic"
   },
+  "n1203-assembly": {
+    "back": "n1203-assembly",
+    "front": "n1203-assembly"
+  },
+  "n1203-light-tray": {
+    "back": "n1203-light-tray",
+    "front": "n1203-light-tray"
+  },
+  "n1203-candle": {
+    "back": "n1203-candle",
+    "front": "n1203-candle"
+  },
+  "n1203-tractor": {
+    "back": "n1203-tractor",
+    "front": "n1203-tractor"
+  },
+  "n1203-kisses": {
+    "back": "n1203-kisses",
+    "front": "n1203-kisses"
+  },
+  "n1203-prepaid": {
+    "back": "n1203-prepaid",
+    "front": "n1203-prepaid"
+  },
+  "n1203-flag": {
+    "wall": "n1203-flag-wall"
+  },
+  "n1203-clock": {
+    "wall": "n1203-clock-wall"
+  },
   "clock": {
     "wall": "clock-wall"
   },

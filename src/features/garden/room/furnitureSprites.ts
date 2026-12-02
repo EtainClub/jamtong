@@ -74,6 +74,13 @@ export const FURNITURE_SPRITES: Readonly<Record<string, FurnitureSprite>> = {
   "rare-jar": { h: 30 },
   "voice-mic": { h: 40 },
   "speech-screen": { h: 44 },
+  // 12·3 빛의 혁명 기념 소품(night1203.ts) — 바닥
+  "n1203-assembly": { h: 40 },
+  "n1203-light-tray": { h: 24 },
+  "n1203-candle": { h: 24 },
+  "n1203-tractor": { h: 32 },
+  "n1203-kisses": { h: 28 },
+  "n1203-prepaid": { h: 22 },
   // 이야기 소품·놀이 가구 — 벽
   "babi-paw": { h: 30, wall: true },
   "babi-leash": { h: 34, wall: true },
@@ -87,6 +94,8 @@ export const FURNITURE_SPRITES: Readonly<Record<string, FurnitureSprite>> = {
   "tennis-racket": { h: 40, wall: true },
   "blog-baseball": { h: 28, wall: true },
   "play-chime": { h: 40, y: 0, wall: true },
+  "n1203-flag": { h: 44, wall: true },
+  "n1203-clock": { h: 30, wall: true },
   // 벽
   clock: { h: 30, wall: true },
   shelf: { h: 28, wall: true },
