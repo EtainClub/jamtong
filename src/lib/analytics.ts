@@ -236,6 +236,8 @@ export type AnalyticsEvent =
   | "page_quiz_study"
   | "garden_quiz_prize"
   | "garden_study_jam"
+  /** 잼공 스페셜 배움길을 마치고 정원에서 한정 가구를 받았다(n=받은 수). */
+  | "garden_special_reward"
   /** 잼공 판 끝의 정원 선물 링크를 눌렀다(kind jam|seed). */
   | "study_perk"
   /** 잼공 첫 3분의 첫 문제에 답했다. correct. 첫 화면에서 떠나는지 본다(docs/jamgong-roadmap.md §4). */

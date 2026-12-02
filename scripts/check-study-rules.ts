@@ -98,6 +98,7 @@ const rec = (over: Record<string, unknown> = {}) => ({
   await expect(true, "남의 첫 답(틀림) — n 2, r 1", () => vote(other, OTHER, false, 2, 1));
   await expect(false, "표식 없이 숫자만", () => setDoc(doc(other, "studyItems", KEY), { n: 3, r: 1, at: serverTimestamp() }));
   await expect(false, "문항 id 모양이 아님", () => vote(me, ME, true, 1, 1, "x:bad~ox1"));
+  await expect(true, "스페셜 배움길 문항(s:)", () => vote(me, ME, true, 1, 1, "s:dec3-night~ox1"));
   await expect(true, "숫자는 누구나 읽는다", () => getDoc(doc(client("uAnon"), "studyItems", KEY)));
   await expect(false, "남의 답 표식 읽기", () => getDoc(doc(other, "studyItems", KEY, "voters", ME)));
 

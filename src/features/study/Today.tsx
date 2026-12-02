@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 import { track } from "@/lib/analytics";
 
 import { EvidenceCardView } from "./EvidenceCardView";
+import { SpecialPathCard } from "./Special";
 import { GoalGift } from "./GoalGift";
 import { Jamtongi, Say } from "./Jamtongi";
 import { inviteFor, pickLevelSession } from "./levels";
@@ -147,6 +148,8 @@ export function Today({
       </div>
 
       {together}
+
+      <SpecialPathCard boxes={data.boxes} onUnit={onUnit} compact />
 
       {curUnit && (
         <button type="button" className="st-card grid gap-2 text-left" onClick={() => onUnit(curUnit.id)}>

@@ -103,6 +103,7 @@ import { REFINERY_CARTEL } from "./refinery-cartel";
 import { JEONG_YULSEONG } from "./jeong-yulseong";
 import { CAPITAL_TAXES } from "./capital-taxes";
 import { INSURRECTION_OFFICIALS_TF } from "./insurrection-officials-tf";
+import { NATIONAL_SOVEREIGNTY_DAY } from "./national-sovereignty-day";
 import { LH_SPECULATION } from "./lh-speculation";
 import { APARTMENT_GUARDS } from "./apartment-guards";
 import { TRAFFIC_ENFORCEMENT } from "./traffic-enforcement";
@@ -322,6 +323,7 @@ export const POLICIES: Policy[] = [
   JEONG_YULSEONG,
   CAPITAL_TAXES,
   INSURRECTION_OFFICIALS_TF,
+  NATIONAL_SOVEREIGNTY_DAY,
   LH_SPECULATION,
   APARTMENT_GUARDS,
   TRAFFIC_ENFORCEMENT,

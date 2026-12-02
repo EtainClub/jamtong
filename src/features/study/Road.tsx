@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { ERAS } from "./eras";
+import { SpecialPathCard } from "./Special";
 import { courseUnits, currentUnit, STAGE_ICON, STAGE_LABEL, stepDone, unitOpen, unitStage, withoutSkipped, type Box } from "./rules";
 import { useStudy } from "./store";
 import { LEVEL_OF, STEPS, type StudyBank } from "./types";
@@ -42,6 +43,7 @@ export function Road({
   const roadUnits = bank.units.filter((u) => u.course === "achievement");
   return (
     <div className="grid gap-3">
+      <SpecialPathCard boxes={boxes} onUnit={onUnit} />
       {courses.length > 1 && (
         <div className="st-chips" role="group" aria-label="길 고르기">
           {courses.map((c) => (
@@ -189,11 +191,14 @@ export function UnitSheet({
   const allDone = steps.filter((s) => s.total > 0).every((s) => s.done);
   const playable = steps.some((s) => s.total > 0);
   const isPolicy = unit.course === "policy";
+  const isSpecial = unit.course === "special";
 
   return (
     <div className="st-sheet-wrap" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={unit.title} className="st-sheet">
-        <p className="st-eyebrow">{unit.course === "words" ? "말과 연설의 길" : isPolicy ? "정책 팩트의 길" : `업적의 길 · ${unit.eraLabel} · ${unit.kicker}`}</p>
+        <p className="st-eyebrow">
+          {isSpecial ? `🕯️ 스페셜 배움길 · ${unit.eraLabel} · ${unit.kicker}` : unit.course === "words" ? "말과 연설의 길" : isPolicy ? "정책 팩트의 길" : `업적의 길 · ${unit.eraLabel} · ${unit.kicker}`}
+        </p>
         <p className="st-h">{unit.title}</p>
         <div className="st-steps">
           {/* 내 단계까지만 보인다 — 1단계 사람은 아직 오지 않은 단계(가리기…)를 보지 않는다(docs/jamgong-roadmap.md §3.3). */}
@@ -205,7 +210,7 @@ export function UnitSheet({
           ))}
         </div>
         <Link className="st-link w-fit" href={unit.href}>
-          {unit.course === "words" ? "원문 보기" : isPolicy ? "위키 정책 페이지 보기" : "원본 업적 페이지 보기"}
+          {unit.course === "words" ? "원문 보기" : isPolicy || isSpecial ? "위키 정책 페이지 보기" : "원본 업적 페이지 보기"}
         </Link>
         <div className="flex gap-2">
           <button type="button" className="st-btn st-btn-line flex-1" onClick={onClose}>

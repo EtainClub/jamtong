@@ -201,7 +201,7 @@ test("문항 은행: id가 영구 꼴이고 겹치지 않으며, 앵커가 실�
   assert.equal(new Set(bank.items.map((i) => i.id)).size, bank.items.length);
   assert.equal(new Set(bank.units.map((u) => u.id)).size, bank.units.length, "단원 id가 겹치지 않는다");
   for (const i of bank.items) {
-    assert.match(i.id, i.kind === "ox" ? /^[ap]:[a-z0-9-]+\/ox[0-9]+$/ : /^[apw]:[a-z0-9-]+\/([sndwkglhbt][0-9]+|[vrt]-[a-z0-9-]+)$/);
+    assert.match(i.id, i.kind === "ox" ? /^[aps]:[a-z0-9-]+\/ox[0-9]+$/ : /^[apw]:[a-z0-9-]+\/([sndwkglhbt][0-9]+|[vrt]-[a-z0-9-]+)$/);
     assert.ok(bank.units.some((u) => u.id === i.unit), `${i.id}: 단원이 있다`);
     for (const anchor of i.anchors) assert.ok(anchorExists(anchor), `${i.id}: 없는 앵커 ${anchor}`);
   }
@@ -738,7 +738,7 @@ import {
 } from "./together";
 
 test("같이 공부하기 — 문항 키는 Firestore 문서 id가 되고 규칙의 모양과 맞다", () => {
-  const rule = /^[apwc]:[a-z0-9-]{1,60}~[a-z0-9-]{1,40}$/;
+  const rule = /^[apwcs]:[a-z0-9-]{1,60}~[a-z0-9-]{1,40}$/;
   for (const i of buildStudyBank().items) {
     const key = itemKey(i.id);
     assert.ok(!key.includes("/"), key);
@@ -791,4 +791,51 @@ test("같이 공부하기 — 코드 모양, 답이 갈린 문제", () => {
   assert.deepEqual(rows.map(rowAgreed), [true, false, false]);
   assert.deepEqual(rows[1], { id: "b", mine: 1, host: 0, others: [0] });
   assert.equal(rowAgreed(duoRows(["a"], [1], null, [])[0]), true, "혼자면 갈린 것이 없다");
+});
+
+// ── 스페셜 배움길 「12·3 국민주권의 날」(docs/study-dec3.md) ─────────────
+import { DEC3_PATH, specialEarned, specialItemId, specialRewardHref, specialRewards, specialUnitId } from "../../content/study/dec3";
+import { FURNITURE_BY_ID } from "../garden/room/catalog";
+
+test("스페셜 배움길 — 모든 문항이 은행에 실리고, 1단계 첫 화면 은행에도 실린다", () => {
+  const bank = buildStudyBank();
+  const want = DEC3_PATH.units.flatMap((u) => u.items.map((q) => specialItemId(u, q)));
+  const ids = new Set(bank.items.map((i) => i.id));
+  for (const id of want) assert.ok(ids.has(id), `은행에 없다: ${id}`);
+  const units = bank.units.filter((u) => u.course === "special");
+  assert.deepEqual(units.map((u) => u.id), DEC3_PATH.units.map(specialUnitId));
+  assert.ok(units.every((u) => u.special === "dec3"));
+  const entry = entryBank(bank);
+  for (const id of want) assert.ok(entry.items.some((i) => i.id === id), `첫 화면 은행에 없다: ${id}`);
+  // 오늘의 한 판은 스페셜 단원으로 시작하지 않는다 — 은행의 맨 뒤에 있다.
+  assert.equal(bank.units.at(-1)?.course, "special");
+});
+
+test("스페셜 배움길 — 단원을 마친 만큼 보상을 셈한다", () => {
+  const box = (n: number) => [n, "2099-01-01"] as [number, string];
+  assert.deepEqual(specialEarned(DEC3_PATH, {}), []);
+  const first = DEC3_PATH.units[0];
+  const half: Record<string, [number, string]> = Object.fromEntries(first.items.map((q, k) => [specialItemId(first, q), box(k === 0 ? 1 : 2)]));
+  assert.deepEqual(specialEarned(DEC3_PATH, half), [], "한 문항이라도 덜 익혔으면 없다");
+  const done = Object.fromEntries(first.items.map((q) => [specialItemId(first, q), box(2)]));
+  assert.deepEqual(specialEarned(DEC3_PATH, done), first.rewards);
+  const all = Object.fromEntries(DEC3_PATH.units.flatMap((u) => u.items.map((q) => [specialItemId(u, q), box(3)])));
+  assert.deepEqual(specialEarned(DEC3_PATH, all), specialRewards(DEC3_PATH));
+});
+
+test("스페셜 배움길 — 보상은 정원 품목표의 12·3 한정 가구와 빛의 혁명 응원봉이고, 모두 이 길에서만 받는다", () => {
+  const ids = specialRewards(DEC3_PATH);
+  for (const id of ids) {
+    const f = FURNITURE_BY_ID.get(id);
+    assert.ok(f, `정원 품목표에 없는 가구: ${id} (room/night1203.ts·room/lightsticks.ts)`);
+    assert.ok(["night1203", "lights"].includes((f as { collection?: string }).collection ?? ""), `${id}: 12·3 가구나 응원봉이 아니다`);
+  }
+  // 응원봉 여섯은 모두 이 길의 보상이다 — 잼으로 팔지 않으므로 빠지면 받을 길이 없다.
+  for (const id of ["led-blue", "led-heart", "led-star", "led-rainbow", "led-flower", "led-wave"]) assert.ok(ids.includes(id), `보상에 없는 응원봉: ${id}`);
+});
+
+test("스페셜 배움길 — 가구마다 그 가구를 주는 단원으로 가는 주소", () => {
+  assert.equal(specialRewardHref("n1203-tractor"), "/study?unit=s%3Adec3-square");
+  assert.equal(specialRewardHref("n1203-clock"), "/study?unit=s%3Adec3-justice");
+  assert.equal(specialRewardHref("없는-가구"), "/study?tab=path");
 });

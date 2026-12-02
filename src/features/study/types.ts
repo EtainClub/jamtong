@@ -6,7 +6,7 @@
 import type { EraId } from "./eras";
 
 /** 길(코스). 지금은 업적의 길만 문항이 있다 — 나머지는 화면에서 "준비 중". */
-export type CourseId = "achievement" | "policy" | "words" | "cartel";
+export type CourseId = "achievement" | "policy" | "words" | "cartel" | "special";
 
 /**
  * 다섯 단계 — 배우는 사람의 단계이자 문항의 단계다(docs/jamgong-roadmap.md §3).
@@ -64,6 +64,8 @@ export interface StudyUnit {
   categories?: string[];
   /** 위키에 들어온 날(정원 품종 장부 arrivals.json). 처음부터 있던 것은 없다. 알림장이 쓴다. */
   arrived?: string;
+  /** 스페셜 배움길 단원이면 그 길 id(src/content/study/dec3.ts). */
+  special?: string;
 }
 
 export interface StudyItem {

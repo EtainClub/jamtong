@@ -172,3 +172,6 @@
 /* 판 끝에서 "아직 안 받았어요" 확인 */
 .study :global(.st-confirm) { position: fixed; inset: 0; z-index: 80; background: #0007; display: flex; align-items: flex-end; justify-content: center; }
 .study :global(.st-confirm > div) { width: 100%; max-width: 560px; background: var(--s-paper); border-radius: 22px 22px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+
+/* 스페셜 배움길(「12·3 국민주권의 날」) — 촛불빛 테두리. */
+.study :global(.st-special) { border-color: #e0a84a; box-shadow: inset 4px 0 0 #e0a84a; }

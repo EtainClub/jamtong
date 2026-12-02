@@ -19,6 +19,7 @@ import { SPEECH_PARTS } from "@/content/study/speech";
 import { isQuestion, VERDICT_LABEL, VERDICTS, type Verdict, type VerdictValue } from "@/content/policies/verdicts";
 import { ACHIEVEMENT_OX } from "@/content/study/ox";
 import { POLICY_OX } from "@/content/study/policyOx";
+import { SPECIAL_PATHS, specialItemId, specialUnitId } from "@/content/study/dec3";
 import ARRIVALS from "@/features/garden/arrivals.json";
 import type { Claim } from "@/content/schema";
 
@@ -125,14 +126,64 @@ export function buildStudyBank(): StudyBank {
     const arrived = /^\d{4}-\d{2}-\d{2}$/.test(arrivals[u.id] ?? "") ? arrivals[u.id] : undefined;
     return { ...u, ...(categories?.length ? { categories } : {}), ...(arrived ? { arrived } : {}) };
   };
+  const special = specialBank();
   const terms = STATEMENTS.flatMap((w) => (w.glossary ?? []).map((g) => ({ term: g.term, explain: g.explain, slug: w.slug, title: w.title })));
   return {
     terms,
-    units: [...before, ...level5.units].map(decorate),
-    items: [...items, ...level2.items, ...level3.items, ...level4.items, ...rumors.items, ...level5.items],
+    // 스페셜 배움길은 맨 뒤 — 오늘의 한 판이 단원 순서대로 새 문항을 채우므로, 스페셜 단원은 배움길에서 골라 걷는다.
+    units: [...[...before, ...level5.units].map(decorate), ...special.units],
+    items: [...items, ...level2.items, ...level3.items, ...level4.items, ...rumors.items, ...level5.items, ...special.items],
     // 첫 3분 문제는 업적에서 — 첫 화면 은행(entryBank)에 실리는 것이 업적 알기뿐이다.
     starter: starterOf(items.filter((i) => i.unit.startsWith("a:"))),
   };
+}
+
+/** 위키 앵커(`policy:<slug>#<id>`·`<업적slug>#<id>`)의 claim. 없으면 undefined. */
+export function claimAt(anchor: string): Claim | undefined {
+  const [where, id] = anchor.split("#");
+  if (!id) return undefined;
+  if (where.startsWith("policy:")) return POLICIES.find((p) => p.slug === where.slice(7))?.claims.find((c) => c.id === id);
+  return getPublishedAchievements()
+    .find((a) => a.slug === where)
+    ?.claims.find((c) => c.id === id);
+}
+
+/**
+ * 스페셜 배움길(src/content/study/dec3.ts) — 단원 `s:<slug>`, 1단계 알기 O/X.
+ * ★ 근거가 하나라도 없거나 확인 전이면 빌드를 세운다. 정원 보상이 "단원의 모든 문항을 익혔다"로 셈하므로,
+ *   여기서 문항이 조용히 빠지면 보상을 받을 길이 사라진다.
+ */
+export function specialBank(): { units: StudyUnit[]; items: StudyItem[] } {
+  const units: StudyUnit[] = [];
+  const items: StudyItem[] = [];
+  const bad: string[] = [];
+  for (const path of SPECIAL_PATHS) {
+    for (const u of path.units) {
+      const unit = specialUnitId(u);
+      units.push({ id: unit, course: "special", special: path.id, era: "government", eraLabel: path.title, title: u.title, kicker: u.kicker, href: u.href });
+      for (const q of u.items) {
+        const claims = q.anchors.map(claimAt);
+        if (claims.some((c) => !c?.verified)) {
+          bad.push(`${specialItemId(u, q)}: ${q.anchors.filter((_, k) => !claims[k]?.verified).join(", ")}`);
+          continue;
+        }
+        items.push({
+          id: specialItemId(u, q),
+          unit,
+          step: "know",
+          skill: "A0",
+          kind: "ox",
+          statement: q.statement,
+          answer: q.answer,
+          explain: q.explain,
+          anchors: q.anchors,
+          card: q.answer ? cardOf(q.statement, claims as Claim[], q.anchors[0]) : null,
+        });
+      }
+    }
+  }
+  if (bad.length) throw new Error(`잼공 스페셜 배움길: 없거나 확인 전인 근거 — ${bad.join(" · ")}`);
+  return { units, items };
 }
 
 /**
@@ -142,7 +193,8 @@ export function buildStudyBank(): StudyBank {
  */
 export function entryBank(bank: StudyBank): StudyBank {
   // 업적의 알기만 — 정책 팩트의 알기(수백 개)는 전체 은행과 함께 받는다. 첫 판들은 업적에서 시작한다.
-  const achievementUnits = new Set(bank.units.filter((u) => u.course === "achievement").map((u) => u.id));
+  // 스페셜 배움길도 1단계부터 걷는다 — 함께 싣는다(스무 문항 남짓).
+  const achievementUnits = new Set(bank.units.filter((u) => u.course === "achievement" || u.course === "special").map((u) => u.id));
   const items = bank.items.filter((i) => LEVEL_OF[i.step] === 1 && achievementUnits.has(i.unit));
   const units = new Set(items.map((i) => i.unit));
   return { units: bank.units.filter((u) => units.has(u.id)), items, starter: bank.starter };  // terms는 싣지 않는다

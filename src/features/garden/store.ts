@@ -140,6 +140,8 @@ export interface GardenData {
   quizPrizes?: string[];
   /** 잼공 하루 목표를 채우고 잼을 받은 마지막 날(한국 날짜). 하루 한 번. 옛 장부에는 없다. */
   studyJam?: string;
+  /** 잼공 스페셜 배움길(src/content/study/dec3.ts)을 마치고 받은 가구 id. 가구마다 한 번. 옛 장부에는 없다. */
+  specialRewards?: string[];
   /**
    * 내가 업적마다 준 가꿈과 오늘 준 양. 화면용 사본이다 — 정원지기를 가리는
    * 진짜 값은 Firestore의 blooms/{id}/keepers/{uid}에 있고 규칙이 지킨다.
@@ -667,6 +669,11 @@ interface GardenState {
    * 받은 잼과 무료 한 번을 받은 슬롯(상한이면 null), 못 받으면 null.
    */
   claimStudyJam: (day: string, machine?: "seed" | "room") => { jam: number; spin: "seed" | "room" | null } | null;
+  /**
+   * 잼공 스페셜 배움길의 보상 — 받을 수 있는 가구 id(잼공 기록으로 셈한 것, dec3.ts specialEarned) 가운데 아직 안 받은 것을 방에 들인다.
+   * 가구마다 한 번. 품목표에 아직 없는 id는 건너뛰고 표시하지 않는다(그 가구가 들어온 뒤에 받는다). 새로 받은 가구를 돌려준다.
+   */
+  claimSpecialRewards: (ids: readonly string[]) => Furniture[];
   /**
    * 업적 기념관 — 문제를 맞힌 업적의 기념품을 방에 들인다(docs/garden-achievement-strategy.md §3).
    * 잼으로 사지 않는다. 업적 품종이 품종표에 있고 아직 받지 않았을 때만. 놓인 칸(빈 칸이 없으면 null) 또는 받지 못하면 false.
@@ -1767,6 +1774,29 @@ export const useGarden = create<GardenState>((set, get) => {
       if (!gift || !next) return "full";
       commit({ ...d, room: next, quizPrizes: [...(d.quizPrizes ?? []), slug].slice(-200) });
       return gift;
+    },
+
+    claimSpecialRewards: (ids) => {
+      const d = get().data;
+      if (!d) return [];
+      const had = new Set(d.specialRewards ?? []);
+      let nextRoom = d.room;
+      const got: Furniture[] = [];
+      const marked: string[] = [];
+      for (const id of ids) {
+        const f = FURNITURE_BY_ID.get(id);
+        if (!f || had.has(id) || marked.includes(id)) continue;
+        // 이미 가득 가졌으면(OWN_MAX) 더 들이지 않지만, 받은 것으로 적는다 — 다음에 다시 묻지 않게.
+        const placed = room.giftItem(nextRoom, id);
+        if (placed) {
+          nextRoom = placed;
+          got.push(f);
+        }
+        marked.push(id);
+      }
+      if (marked.length === 0) return [];
+      commit({ ...d, room: nextRoom, specialRewards: [...had, ...marked] });
+      return got;
     },
 
     claimStudyJam: (day, machine) => {

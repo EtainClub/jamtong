@@ -71,7 +71,7 @@
 | `studyDuos/{코드}` | `{ids, picks, at}` 3~8문항, 보낸 사람의 답 | 코드로 하나(get)만 | 만들기만, 고치기·지우기 없음 |
 | `studyDuos/…/mates/{uid}` | `{picks, at}` 같이 푼 답 | 누구나(코드를 알면) | 본인, 한 번, 문항 수가 판과 같을 때 |
 
-문서 id 모양은 규칙이 본다(`^[apwc]:[a-z0-9-]{1,60}~[a-z0-9-]{1,40}$`). 은행의 모든 문항 id가 이 모양인지 `pnpm study:test`가 본다.
+문서 id 모양은 규칙이 본다(`^[apwcs]:[a-z0-9-]{1,60}~[a-z0-9-]{1,40}$`). 은행의 모든 문항 id가 이 모양인지 `pnpm study:test`가 본다.
 **정직성**: 답이 맞았는지는 화면이 말한 대로 믿는다. 규칙은 한 사람이 숫자를 부풀리지 못하게만 막는다 — 덤으로 보이는 숫자라 그 정도로 둔다.
 
 점검: `firebase emulators:exec --only firestore --project demo-jamtong "pnpm check:study-rules"` — 41가지 모두 통과(2026-12-01).
