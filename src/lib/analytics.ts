@@ -124,7 +124,7 @@ export type AnalyticsEvent =
    * room_show: 열매를 전시했거나 쪽지를 액자에 걸었다. kind(pot|tree|frame), tier, mutated.
    *   액자에 걸린 쪽지의 종류 비율(사실만 걸리는지)은 frame일 때의 tier 자리에 쪽지 종류를 싣는다.
    * room_edit: 꾸미기를 마쳤다. placed(놓인 수).
-   * shop_buy: 상점에서 샀다. cat(seeds|tools|furniture|walls|trophy).
+   * shop_buy: 상점에서 샀다. cat(seeds|tools|furniture|walls|trophy|music|wear|light).
    */
   | "frame_open"
   /**

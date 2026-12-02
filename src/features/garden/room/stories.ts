@@ -1,9 +1,10 @@
 import type { Furniture } from "./catalog";
 
 /** 개인 취향·사용·선물 기록과, 그 기록에서 상상한 장식을 구별한다. */
-export type FurnitureStoryKind = "affection" | "hobby" | "profile" | "experience" | "gift" | "inspired";
+export type FurnitureStoryKind = "affection" | "hobby" | "profile" | "experience" | "gift" | "inspired" | "memorial";
 export const STORY_LABEL: Record<FurnitureStoryKind, string> = {
   affection: "직접 애정 표현", hobby: "공개된 취미", profile: "옛 블로그 프로필의 취향", experience: "사용·경험", gift: "선물 수령", inspired: "창작 소품",
+  memorial: "12·3 빛의 혁명 기념",
 };
 export interface FurnitureStory {
   kind: FurnitureStoryKind;
@@ -21,12 +22,20 @@ export const STORY_SOURCES = {
   dinner: { title: "청와대 · 대통령쀼 문화가 있는 날 (영상·자막)", date: "2026-03", url: "https://www.president.go.kr/videos/gQGYrSI9" },
   gifts: { title: "MBC · 중국 문방사우와 미국 야구 선물", date: "2025-11-03", url: "https://imnews.imbc.com/replay/2025/nwtoday/article/6771543_36807.html" },
   blog: { title: "이데일리 · 무지개송어 프로필과 옛 블로그 글", date: "2022-03-03", url: "https://v.daum.net/v/20220303155631374" },
+  // 12·3 빛의 혁명 기념 소품(night1203.ts) — 2026-12-02 원문 대조.
+  archive1203: { title: "내란청산·사회대개혁 비상행동 기록기념위원회 · 123 아카이브 ‘빛의 기록’ 연표", date: "2025", url: "https://archives.bisang1203.net/pages/history" },
+  flags1203: { title: "123 아카이브 ‘빛의 기록’ · 남태령 시민 기록", date: "2026", url: "https://archives.bisang1203.net/pages/namtaeryeong" },
+  assembly1203: { title: "뉴시스 · 국회, 계엄 선포 2시간30분만에 계엄해제안 통과…재석 190명 전원 찬성", date: "2024-12-04", url: "https://www.newsis.com/view/NISX20241204_0002982856" },
+  prepay1203: { title: "서울신문 · 커피·김밥·붕어빵 등 선결제 릴레이… 탄핵 집회에 이어지는 따뜻한 손길", date: "2024-12-10", url: "https://m.seoul.co.kr/news/2024/12/10/20241210500030" },
+  kisses1203: { title: "CBS 노컷뉴스 · ‘키세스단’은 재활용도 달랐다(이슈세개)", date: "2025-01-06", url: "https://www.nocutnews.co.kr/news/6272675" },
+  ruling1203: { title: "주간경향 · 윤석열 대통령직 박탈···헌재 ‘8 대 0’ 파면 주문", date: "2025-04-04", url: "https://weekly.khan.co.kr/article/202504041137001" },
 } as const;
 
 export const STORY_COLLECTIONS = [
   { id: "babi", label: "바비의 작은 공간" }, { id: "hobby", label: "주말 취미와 서재" },
   { id: "dining", label: "따뜻한 한 상" }, { id: "gift", label: "이야기가 있는 선물" },
   { id: "blog", label: "2006 무지개송어" }, { id: "lights", label: "빛의 혁명 응원봉" },
+  { id: "night1203", label: "12·3 빛의 혁명" },
 ] as const;
 export type StoryCollection = (typeof STORY_COLLECTIONS)[number]["id"];
 

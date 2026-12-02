@@ -48,7 +48,7 @@ import { KIT, KIT_ORDER, type KitId } from "../raid/rules";
  *
  * 🌱 씨앗은 15분마다 진열이 바뀌고 모두가 같은 진열을 본다. 진열 확률은 "확률 보기"에 그대로 적는다 —
  * 무료여도 청소년이 쓰는 곳이다. 🧪 도구·🛋 가구·🎨 벽·바닥은 늘 같은 값이고 무작위가 없다.
- * 🏆 전리품은 거대 잡초의 뿌리 조각으로 산다(TrophyShop.tsx).
+ * 🏆 전리품은 거대 잡초의 뿌리 조각으로 산다(TrophyShop.tsx). 🕯 빛의 혁명은 12·3 기념 소품과 응원봉(RoomShop.tsx, room/night1203.ts).
  */
 export function Shop({
   data,
@@ -84,7 +84,7 @@ export function Shop({
       <div className="mt-3">
         {cat === "seeds" && <SeedShop data={data} catalog={catalog} byId={byId} now={now} say={say} />}
         {cat === "tools" && <ToolShop data={data} now={now} say={say} />}
-        {(cat === "furniture" || cat === "walls") && <RoomShop cat={cat} data={data} byId={byId} now={now} say={say} />}
+        {(cat === "furniture" || cat === "walls" || cat === "light") && <RoomShop cat={cat} data={data} byId={byId} now={now} say={say} />}
         {cat === "trophy" && <TrophyShop data={data} say={say} />}
         {cat === "music" && <MusicShop data={data} say={say} />}
         {cat === "wear" && <WearShop data={data} say={say} />}

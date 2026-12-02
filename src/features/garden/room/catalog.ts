@@ -2,6 +2,7 @@ import { STORY_FURNITURE, type FurnitureStory, type StoryCollection } from "./st
 import { PLAY_FURNITURE } from "./activities";
 import { BOOK_FURNITURE } from "./books";
 import { CARTEL_FURNITURE } from "./cartels";
+import { NIGHT1203_FURNITURE } from "./night1203";
 
 /**
  * 방에 놓는 산 것(가구)과 오늘의 기분. 설계는 docs/garden-miniroom.md §4.2.
@@ -57,6 +58,8 @@ export const FURNITURE: Furniture[] = [
   ...STORY_FURNITURE,
   ...PLAY_FURNITURE,
   ...BOOK_FURNITURE,
+  // 🕯 12·3 빛의 혁명 기념 소품 — 상점의 「빛의 혁명」 칸(room/night1203.ts).
+  ...NIGHT1203_FURNITURE,
   // 카르텔 카드 열둘 — 방 꾸미기 슬롯머신에서만(room/cartels.ts).
   ...CARTEL_FURNITURE,
   // 벽지
