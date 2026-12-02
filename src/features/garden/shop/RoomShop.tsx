@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { specialRewardHref } from "@/content/study/dec3";
 import { track } from "@/lib/analytics";
 
 import { gardenFeedback } from "../feedback";
@@ -264,7 +265,7 @@ export function RoomShop({
           {opened.id === "piano" && <PianoPreview />}
           {opened.reading && <Link href={opened.reading.href} className="mt-2 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2">{opened.reading.label} →</Link>}
           {isStudyReward(opened) && (room.owned[opened.id] ?? 0) === 0 && (
-            <Link href={NIGHT1203_STUDY_HREF} className="mt-2 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2">📚 잼공에서 공부하고 받기 →</Link>
+            <Link href={specialRewardHref(opened.id)} className="mt-2 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2">📚 잼공에서 공부하고 받기 →</Link>
           )}
           {opened.story && <FurnitureStory story={opened.story} />}
           <div className="mt-3">

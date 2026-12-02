@@ -15,8 +15,8 @@ import type { FurnitureStory } from "./stories";
 const story = (source: FurnitureStory["source"], text: string): FurnitureStory => ({ kind: "memorial", source, text });
 
 /**
- * 잼공 스페셜 배움길 — 상점 칸과 가구 시트가 이리로 안내한다. 배움길(길) 맨 위에 스페셜 카드가 있다.
- * TODO(feat/dec3-special-path 머지 뒤): 가구 시트는 `specialRewardHref(id)`(@/content/study/dec3)로 그 단원 시트를 바로 연다.
+ * 잼공 스페셜 배움길 — 상점 칸의 띠가 이리로 안내한다. 배움길(길) 맨 위에 스페셜 카드가 있다.
+ * 가구 시트는 `specialRewardHref(id)`(@/content/study/dec3)로 그 가구를 주는 단원 시트를 바로 연다.
  */
 /** 잼공 보상으로만 들어오는 가구 묶음 — 12·3 기념 소품과 빛의 혁명 응원봉(lightsticks.ts). */
 export const STUDY_REWARD_COLLECTIONS: ReadonlySet<string> = new Set(["night1203", "lights"]);
