@@ -51,7 +51,8 @@ import { usePlaza } from "./usePlaza";
 import { installChipScroll } from "./chipScroll";
 import { cameFromStudy, clearFromStudy } from "@/features/study/fromStudy";
 import { readLocalStudy } from "@/features/study/store";
-import { DEC3_PATH, specialEarned } from "@/content/study/dec3";
+import { DEC3_PATH, SPECIAL_DAY_JAM, specialDayKey, specialDayUnits, specialEarned } from "@/content/study/dec3";
+import { BOX_DAYS } from "@/features/study/rules";
 
 /**
  * 잼통 정원. 설계는 docs/garden-game.md §3 (B안 MVP), 화면 구조는 docs/garden-miniroom.md §3.
@@ -346,16 +347,27 @@ export function GardenApp({
      * 잼공 스페셜 배움길(「12·3 국민주권의 날」)의 가구 — 계정과 맞춘 뒤 한 번, 이 기기의 잼공 기록으로 마친 단원을 셈해
      * 아직 안 받은 것을 들인다(store.claimSpecialRewards). 주소(?special=)는 방으로 데려가는 표시일 뿐이다.
      */
-    const special = specialChecked.current
-      ? []
+    // 12월 3일에는 그날 마친 단원마다 가구를 한 개씩 더, 잼 123도(dec3.ts specialDayUnits).
+    const { special, dayGift } = specialChecked.current
+      ? { special: [], dayGift: null }
       : (() => {
           specialChecked.current = true;
           const studied = readLocalStudy();
-          return studied ? useGarden.getState().claimSpecialRewards(specialEarned(DEC3_PATH, studied.boxes)) : [];
+          if (!studied) return { special: [], dayGift: null };
+          const garden = useGarden.getState();
+          const today = kstDay(Date.now());
+          const units = specialDayUnits(DEC3_PATH, studied.boxes, today, BOX_DAYS);
+          return {
+            special: garden.claimSpecialRewards(specialEarned(DEC3_PATH, studied.boxes)),
+            dayGift: units.length
+              ? garden.claimSpecialDay(units.map((u) => ({ key: specialDayKey(DEC3_PATH, u, today), items: u.rewards })), SPECIAL_DAY_JAM)
+              : null,
+          };
         })();
     const toRoom = specialIn.current;
     specialIn.current = false;
-    if (!id && !quiz && !study && special.length === 0 && !toRoom) return;
+    const dayGot = dayGift && dayGift.units > 0 ? dayGift : null;
+    if (!id && !quiz && !study && special.length === 0 && !dayGot && !toRoom) return;
     gift.current = null;
     perks.current = { quiz: null, study: null, spin: null };
     const store = useGarden.getState();
@@ -363,6 +375,11 @@ export function GardenApp({
     if (special.length > 0) {
       lines.push(`🕯️ 12·3 스페셜 배움길 선물 · ${special.map((f) => f.label).join(", ")} — 방 꾸미기 보관함에 넣었어요`);
       track("garden_special_reward", { n: special.length });
+      gardenFeedback("reward");
+    }
+    if (dayGot) {
+      lines.push(`🎉 12·3 국민주권의 날 기념 선물 · 단원 ${dayGot.units}개 — 가구 ${dayGot.items.length}개 더, 🍯 +${dayGot.jam}`);
+      track("garden_special_day", { units: dayGot.units, n: dayGot.items.length, jam: dayGot.jam });
       gardenFeedback("reward");
     }
     if (toRoom) setNav(navOf("room"));

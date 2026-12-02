@@ -262,25 +262,63 @@ export function specialItemId(unit: SpecialUnit, item: SpecialOx): string {
   return `${specialUnitId(unit)}/${item.id}`;
 }
 
-/** 익힌 문항인가 — 잼공 rules.ts learned()와 같은 기준(상자 2칸 이상). 정원이 잼공을 끌어오지 않게 여기 둔다. */
-function learnedBox(box: readonly [number, string] | undefined): boolean {
-  return (box?.[0] ?? 0) >= 2;
-}
+type Boxes = Readonly<Record<string, readonly [number, string]>>;
 
-/** 단원의 알기를 마쳤나 — 단원의 모든 문항을 익혔다. */
-export function specialUnitDone(unit: SpecialUnit, boxes: Readonly<Record<string, readonly [number, string]>>): boolean {
-  return unit.items.length > 0 && unit.items.every((q) => learnedBox(boxes[specialItemId(unit, q)]));
+/**
+ * 단원을 마쳤나 — 단원의 모든 문항을 한 번 이상 풀었다(맞혔든 틀렸든). 판 안에서 틀린 문항은 풀이를 보고 한 번 더 풀었다.
+ * ★ 처음에는 「모든 문항을 익혔다(상자 2칸)」였다. 그러면 한 문제만 틀려도 그 문제가 며칠 뒤 복습에서 맞을 때까지 가구가
+ *   들어오지 않아, 「다음 단원을 풀어도 아이템을 안 준다」가 됐다(2026-12-02 사용자 제보). 익히기는 복습이 맡는다.
+ */
+export function specialUnitDone(unit: SpecialUnit, boxes: Boxes): boolean {
+  return unit.items.length > 0 && unit.items.every((q) => Boolean(boxes[specialItemId(unit, q)]));
 }
 
 /**
  * 받을 수 있는 보상 — 마친 단원의 가구와, 모든 단원을 마쳤으면 마지막 가구. 이미 받은 것도 들어 있다(정원이 걸러 낸다).
  * 정원은 주소의 값이 아니라 잼공 기록(boxes)으로 이것을 셈한다 — 주소만 바꿔서 받지 못하게.
  */
-export function specialEarned(path: SpecialPath, boxes: Readonly<Record<string, readonly [number, string]>>): string[] {
+export function specialEarned(path: SpecialPath, boxes: Boxes): string[] {
   const done = path.units.filter((u) => specialUnitDone(u, boxes));
   const out = done.flatMap((u) => u.rewards);
   if (done.length === path.units.length) out.push(...path.finale);
   return out;
+}
+
+// ── 12월 3일 기념 선물 ──────────────────────────────────────────────
+
+/** 기념일(월-일). 매년. */
+export const SPECIAL_DAY = "12-03";
+/** 기념일에 단원을 마치면 더 받는 잼 — 12·3. */
+export const SPECIAL_DAY_JAM = 123;
+
+/** 오늘(한국 날짜 YYYY-MM-DD)이 12·3 국민주권의 날인가. */
+export function isSpecialDay(today: string): boolean {
+  return today.slice(5) === SPECIAL_DAY;
+}
+
+/** 이 상자의 문항을 마지막으로 푼 날 — 다음에 물을 날에서 그 칸의 간격을 뺀다(잼공 sync.ts answeredOn과 같다). */
+function answeredOnDay(box: readonly [number, string], gaps: readonly number[]): string {
+  const gap = gaps[Math.max(1, Math.min(gaps.length, box[0])) - 1];
+  const d = new Date(`${box[1]}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - gap);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * 12월 3일 기념 선물을 받을 단원 — 오늘이 12월 3일이고, 그 단원의 모든 문항을 오늘 풀었다.
+ * 이미 마친 단원도 오늘 다시 풀면 받는다. gaps는 잼공 상자 간격(rules.ts BOX_DAYS) — 정원이 넘겨준다.
+ */
+export function specialDayUnits(path: SpecialPath, boxes: Boxes, today: string, gaps: readonly number[]): SpecialUnit[] {
+  if (!isSpecialDay(today)) return [];
+  return path.units.filter((u) => u.items.length > 0 && u.items.every((q) => {
+    const box = boxes[specialItemId(u, q)];
+    return Boolean(box) && answeredOnDay(box!, gaps) === today;
+  }));
+}
+
+/** 기념 선물 장부의 열쇠 — 해마다, 단원마다 한 번. */
+export function specialDayKey(path: SpecialPath, unit: SpecialUnit, today: string): string {
+  return `${path.id}:${today.slice(0, 4)}:${unit.slug}`;
 }
 
 /** 이 배움길의 모든 보상 id(순서대로). */
