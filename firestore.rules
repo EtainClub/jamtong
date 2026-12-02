@@ -1356,7 +1356,7 @@ service cloud.firestore {
     match /studyItems/{key} {
       allow read: if true;
       allow create, update: if request.auth != null
-        && key.matches('^[apwc]:[a-z0-9-]{1,60}~[a-z0-9-]{1,40}$')
+        && key.matches('^[apwcs]:[a-z0-9-]{1,60}~[a-z0-9-]{1,40}$')
         && request.resource.data.keys().hasOnly(['n', 'r', 'at'])
         && request.resource.data.at == request.time
         && !exists(/databases/$(database)/documents/studyItems/$(key)/voters/$(request.auth.uid))

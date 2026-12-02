@@ -20,7 +20,7 @@ import { CORRECTIONS, validateCorrections } from "../src/content/corrections";
 import { archiveEntry } from "../src/content/source-archive";
 import { ARRIVALS } from "../src/features/garden/arrivals";
 import { buildCatalog } from "../src/features/garden/catalog";
-import { studyCount, validateDebate, validateNumbers, validatePolicyOx, validateSort, validateSpeech, validateStudy, validateWeakness, validateWeigh } from "../src/content/study/validate";
+import { studyCount, validateDebate, validateNumbers, validatePolicyOx, validateSort, validateSpecial, validateSpeech, validateStudy, validateWeakness, validateWeigh } from "../src/content/study/validate";
 
 let failed = false;
 
@@ -265,6 +265,7 @@ if (correctionErrors.length > 0) {
     ...validateWeigh(published, POLICIES, STATEMENTS),
     ...validateSpeech(STATEMENTS),
     ...validatePolicyOx(POLICIES),
+    ...validateSpecial(POLICIES, published),
   ];
   if (studyErrors.length > 0) {
     failed = true;

@@ -68,7 +68,8 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
   const [unit, setUnit] = useState<string | null>(() => {
     if (typeof window === "undefined") return null;
     const u = new URL(window.location.href).searchParams.get("unit");
-    const id = u ? (u.startsWith("a:") ? u : `a:${u}`) : null;
+    // 업적 slug만 오면 업적 단원(a:). 스페셜 배움길(s:)·정책(p:)·언행(w:) 단원은 id 그대로 — 정원 상점의 12·3 가구가 그 단원으로 데려온다.
+    const id = u ? (/^[apws]:/.test(u) ? u : `a:${u}`) : null;
     return id && bank.units.some((x) => x.id === id) ? id : null;
   });
   const [nav, setNav] = useState<StudyNav>(() => {

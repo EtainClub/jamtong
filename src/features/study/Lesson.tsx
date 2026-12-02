@@ -11,6 +11,7 @@ import { EvidenceCardView } from "./EvidenceCardView";
 import { flushStudy } from "./flush";
 import { markFromStudy } from "./fromStudy";
 import { GoalGift } from "./GoalGift";
+import { SpecialRewardLink } from "./Special";
 import { Jamtongi } from "./Jamtongi";
 import { kstDay, PAN_MIN, stepDone } from "./rules";
 import { useStudy } from "./store";
@@ -518,10 +519,13 @@ function GardenPerks({ bank, ids, goalMet }: { bank: StudyBank; ids: string[]; g
   const boxes = saved ?? {};
   const [today] = useState(() => kstDay(Date.now()));
   const unitIds = [...new Set(ids.map((id) => bank.items.find((i) => i.id === id)?.unit).filter((u): u is string => Boolean(u)))];
-  const known = bank.units.filter((u) => unitIds.includes(u.id) && stepDone(bank.items.filter((i) => i.unit === u.id), boxes, "know")).slice(0, 2);
-  if (!goalMet && known.length === 0) return null;
+  // 씨앗은 업적·정책 품종에만 있다 — 스페셜 단원(s:)은 정원 가구로 받는다(SpecialRewardLink).
+  const known = bank.units.filter((u) => u.course !== "special" && unitIds.includes(u.id) && stepDone(bank.items.filter((i) => i.unit === u.id), boxes, "know")).slice(0, 2);
+  const special = unitIds.some((id) => id.startsWith("s:"));
+  if (!goalMet && known.length === 0 && !special) return null;
   return (
     <div className="grid w-full gap-2 text-left">
+      {special && <SpecialRewardLink unitIds={unitIds} boxes={boxes} />}
       {/* 하루 목표 선물은 크게(GoalGift). 작은 링크로 두었더니 그냥 지나쳤다. */}
       {goalMet && <GoalGift today={today} />}
       {known.map((u) => (

@@ -31,6 +31,7 @@ import {
 import { NUMBER_ITEMS, numberItemSchema, type NumberItem, type NumberKind } from "./numbers";
 import { ACHIEVEMENT_OX, oxItemSchema, type OxItem } from "./ox";
 import { POLICY_OX } from "./policyOx";
+import { SPECIAL_PATHS, specialRewards, type SpecialPath } from "./dec3";
 import { SORT_ITEMS, sortItemSchema, type SortItem } from "./sort";
 import { SPEECH_PARTS, speechPartsSchema, type SpeechParts } from "./speech";
 
@@ -459,6 +460,72 @@ export function validatePolicyOx(policies: Policy[], ox: Record<string, OxItem[]
         if (!names(by).some((name) => q.statement.includes(name))) errors.push(`${where}: 근거가 「${by}」의 주장(${c.id})인데 문장에 주장한 쪽이 없다`);
       }
       if (found.every((c) => c.assertionType === "INTERPRETATION" || c.assertionType === "OPINION")) errors.push(`${where}: 근거가 해석·의견뿐인 O 문항`);
+    }
+  }
+  return errors;
+}
+
+/**
+ * 스페셜 배움길(dec3.ts) 검사 — 정책 O/X와 같은 규칙에 보상 규칙을 더한다.
+ *   1. 문항 모양(ox id, 문장 10~80자), 단원 안 id·문장이 겹치지 않는다. 단원마다 O·X가 하나 이상.
+ *   2. 앵커는 실재하고 확인된 claim이다.
+ *   3. O 문항의 근거가 주장(CLAIM)이면 주장한 쪽이 문장에 있다.
+ *   4. 문장·풀이의 숫자는 근거 claim에 있다.
+ *   5. 단원마다 보상이 하나 이상, 길 전체에서 보상 id가 겹치지 않는다.
+ */
+export function validateSpecial(
+  policies: Policy[],
+  achievements: Achievement[],
+  paths: SpecialPath[] = SPECIAL_PATHS,
+): string[] {
+  const errors: string[] = [];
+  const claimAt = (anchor: string): Claim | undefined => {
+    const [where, id] = anchor.split("#");
+    if (where.startsWith("policy:")) return policies.find((p) => p.slug === where.slice(7))?.claims.find((c) => c.id === id);
+    return achievements.find((a) => a.slug === where)?.claims.find((c) => c.id === id);
+  };
+  for (const path of paths) {
+    const rewards = specialRewards(path);
+    if (new Set(rewards).size !== rewards.length) errors.push(`스페셜 ${path.id}: 보상 id가 겹친다`);
+    const slugs = new Set<string>();
+    for (const u of path.units) {
+      const at = `스페셜 ${path.id}/${u.slug}`;
+      if (slugs.has(u.slug)) errors.push(`${at}: 단원 slug가 겹친다`);
+      slugs.add(u.slug);
+      if (!/^[a-z0-9-]+$/.test(u.slug)) errors.push(`${at}: slug는 소문자·숫자·하이픈만`);
+      if (u.rewards.length === 0) errors.push(`${at}: 보상이 없다`);
+      if (!u.items.some((q) => q.answer) || !u.items.some((q) => !q.answer)) errors.push(`${at}: O·X가 하나 이상씩 있어야 한다`);
+      const ids = new Set<string>();
+      const statements = new Set<string>();
+      for (const q of u.items) {
+        const where = `${at}/${q.id}`;
+        if (!/^ox[0-9]+$/.test(q.id)) errors.push(`${where}: id는 ox<번호>`);
+        if (q.statement.length < 10 || q.statement.length > 80) errors.push(`${where}: 문장은 10~80자`);
+        if (ids.has(q.id)) errors.push(`${where}: 문항 id가 겹친다`);
+        ids.add(q.id);
+        if (statements.has(q.statement)) errors.push(`${where}: 같은 문장이 두 번`);
+        statements.add(q.statement);
+        if (q.anchors.length === 0) {
+          errors.push(`${where}: 근거 앵커가 없다`);
+          continue;
+        }
+        const claims = q.anchors.map(claimAt);
+        const missing = q.anchors.filter((_, k) => !claims[k]);
+        if (missing.length) {
+          errors.push(`${where}: 없는 앵커 ${missing.join(", ")}`);
+          continue;
+        }
+        const found = claims as Claim[];
+        for (const c of found) if (!c.verified) errors.push(`${where}: 확인 전 claim(${c.id})을 근거로 썼다`);
+        const text = found.map((c) => c.text).join(" ");
+        for (const n of [...numbersIn(q.statement), ...numbersIn(q.explain)]) if (!text.includes(n)) errors.push(`${where}: 근거 claim에 없는 숫자 ${n}`);
+        if (!q.answer) continue;
+        for (const c of found.filter((x) => x.assertionType === "CLAIM")) {
+          const by = c.assertedBy ?? "";
+          if (!names(by).some((name) => q.statement.includes(name))) errors.push(`${where}: 근거가 「${by}」의 주장(${c.id})인데 문장에 주장한 쪽이 없다`);
+        }
+        if (found.every((c) => c.assertionType === "INTERPRETATION" || c.assertionType === "OPINION")) errors.push(`${where}: 근거가 해석·의견뿐인 O 문항`);
+      }
     }
   }
   return errors;

@@ -50,6 +50,8 @@ import { useBlooms } from "./useBlooms";
 import { usePlaza } from "./usePlaza";
 import { installChipScroll } from "./chipScroll";
 import { cameFromStudy, clearFromStudy } from "@/features/study/fromStudy";
+import { readLocalStudy } from "@/features/study/store";
+import { DEC3_PATH, specialEarned } from "@/content/study/dec3";
 
 /**
  * 잼통 정원. 설계는 docs/garden-game.md §3 (B안 MVP), 화면 구조는 docs/garden-miniroom.md §3.
@@ -235,6 +237,8 @@ export function GardenApp({
   // 잼공 판 끝 선물로 왔는가(study/fromStudy.ts) — 「잼공으로 돌아가기」를 띄운다. 첫 렌더는 "여는 중"이라 서버 렌더와 어긋나지 않는다.
   const [fromStudy, setFromStudy] = useState(() => typeof window !== "undefined" && cameFromStudy());
   const inviteIn = useRef<string | null>(null);
+  const specialIn = useRef(false);
+  const specialChecked = useRef(false);
   useEffect(() => {
     useGarden.getState().boot(catalog);
     // 개발 모드는 효과를 두 번 돌린다. 두 번째에는 주소에서 이미 지워져 null이므로 덮지 않는다.
@@ -252,6 +256,12 @@ export function GardenApp({
     const quiz = url.searchParams.get("quiz");
     const study = url.searchParams.get("study");
     const spin = url.searchParams.get("spin");
+    // 잼공 스페셜 배움길 보상으로 왔는가 — 값으로 무엇을 주지 않는다(줄 것은 잼공 기록으로 셈한다). 방으로 데려가기만 한다.
+    if (url.searchParams.has("special")) {
+      specialIn.current = true;
+      url.searchParams.delete("special");
+      window.history.replaceState(null, "", url.pathname + url.search);
+    }
     if (!id && !quiz && !study) return;
     for (const k of ["gift", "quiz", "study", "spin"]) url.searchParams.delete(k);
     window.history.replaceState(null, "", url.pathname + url.search);
@@ -331,11 +341,31 @@ export function GardenApp({
   useEffect(() => {
     const id = gift.current;
     const { quiz, study, spin } = perks.current;
-    if ((!id && !quiz && !study) || !hasData || syncing) return;
+    if (!hasData || syncing) return;
+    /*
+     * 잼공 스페셜 배움길(「12·3 국민주권의 날」)의 가구 — 계정과 맞춘 뒤 한 번, 이 기기의 잼공 기록으로 마친 단원을 셈해
+     * 아직 안 받은 것을 들인다(store.claimSpecialRewards). 주소(?special=)는 방으로 데려가는 표시일 뿐이다.
+     */
+    const special = specialChecked.current
+      ? []
+      : (() => {
+          specialChecked.current = true;
+          const studied = readLocalStudy();
+          return studied ? useGarden.getState().claimSpecialRewards(specialEarned(DEC3_PATH, studied.boxes)) : [];
+        })();
+    const toRoom = specialIn.current;
+    specialIn.current = false;
+    if (!id && !quiz && !study && special.length === 0 && !toRoom) return;
     gift.current = null;
     perks.current = { quiz: null, study: null, spin: null };
     const store = useGarden.getState();
     const lines: string[] = [];
+    if (special.length > 0) {
+      lines.push(`🕯️ 12·3 스페셜 배움길 선물 · ${special.map((f) => f.label).join(", ")} — 방 꾸미기 보관함에 넣었어요`);
+      track("garden_special_reward", { n: special.length });
+      gardenFeedback("reward");
+    }
+    if (toRoom) setNav(navOf("room"));
     const species = id ? catalog.find((s) => s.id === id) : undefined;
     if (species) lines.push(store.gift(species) ? `🌱 「${species.title}」 씨앗을 받았어요` : "이 씨앗은 이미 받았어요");
     if (quiz) {
