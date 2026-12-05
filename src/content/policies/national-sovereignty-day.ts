@@ -7,6 +7,7 @@ import type { PolicyInput } from "./schema";
  * 국무회의가 매년 12월 3일을 「12·3 국민주권의 날」로 지정하기까지를 적는다. 시민들이 국회와 거리에서
  * 한 일(국회 앞, 선결제, 남태령, 은박 담요)도 보도된 범위에서 적는다.
  *
+ * ★ 2026-12-05 보충 — 잼통 Voice 이슈 #326(첫 기념식과 예산).
  * ★ 2026-12-02 처음 등록 — 잼공 「12·3 국민주권의 날」 스페셜 배움길의 근거(docs/study-dec3.md).
  *   모든 claim은 출처 기사 본문과 대조했다(시각·숫자는 기사에 적힌 그대로).
  */
@@ -18,7 +19,14 @@ export const NATIONAL_SOVEREIGNTY_DAY: PolicyInput = {
     "시민들의 대응, 2026년 11월 24일 국무회의의 「12·3 국민주권의 날」 지정",
   ministries: ["행정안전부", "빛의위원회"],
   categories: ["institution"],
-  asOf: "2026-12-02",
+  asOf: "2026-12-05",
+  rumors: [
+    {
+      id: "rumor-budget",
+      text: "12·3 국민주권의 날 행사는 국민 없이 한쪽 진영만의 행사로 치러져 세금을 낭비했다",
+      claimIds: ["claim-day-first", "claim-day-budget", "claim-day-budget-critique"],
+    },
+  ],
   claims: [
     {
       id: "claim-declare",
@@ -202,8 +210,37 @@ export const NATIONAL_SOVEREIGNTY_DAY: PolicyInput = {
       sourceIds: ["src-newsis-day"],
       verified: true,
     },
+    {
+      id: "claim-day-first",
+      text:
+        "제1회 「12·3 국민주권의 날」 기념식은 2026년 12월 3일 국회 중앙잔디광장에서 국회와 대통령 직속 빛의위원회, 시민추진위원회 공동 주최로 " +
+        "열렸고 이재명 대통령과 조정식 국회의장 등이 참석했다. 주최 측은 1만 명 넘게 참석했다고 밝혔으나 빈 좌석이 찍힌 사진이 돌았고, " +
+        "일부 사진만으로 전체 참석 인원을 단정하기는 어렵다고 보도됐다.",
+      assertionType: "FACT",
+      sourceIds: ["src-ainews1-20261205"],
+      verified: true,
+    },
+    {
+      id: "claim-day-budget",
+      text:
+        "2026년 기념식 예산은 2억 5,000만 원이다. 정부는 2027년 예산안에 기념식 행사비 10억 8,000만 원을 잡았고, 이 가운데 무대·좌석·조명 " +
+        "2억 원과 음향·영상·LED 2억 4,000만 원 등 4억 4,000만 원(40.7%)이 무대·장비 비용이다. 빛의위원회 전체 예산은 2026년 48억 5,100만 원에서 " +
+        "2027년안 78억 8,200만 원으로 늘었다. 정부 측은 시민 참여가 늘어날 것이라 규모를 키운다는 입장이다.",
+      assertionType: "FACT",
+      sourceIds: ["src-ainews1-20261205", "src-specialtimes-20261203"],
+      verified: true,
+    },
+    {
+      id: "claim-day-budget-critique",
+      text:
+        "국회예산정책처는 국민주권의 날 행사비를 \"1회 1식\"으로만 잡아 구체적인 산출 근거가 제시되지 않았다고 지적했다. 국민의힘 나경원 의원은 " +
+        "\"혈세를 이용한 돈 잔치\"라고 비판했고, 2026년 7월 말 기준 빛의위원회 예산 집행률이 3.5%였다고 주장했다.",
+      assertionType: "OPINION",
+      sourceIds: ["src-ainews1-20261205", "src-specialtimes-20261203", "src-jkn-20261126"],
+      verified: true,
+    },
   ],
-  critiqueIds: [],
+  critiqueIds: ["claim-day-budget-critique"],
   timeline: [
     { id: "t-declare", date: "2024-12-03", datePrecision: "day", title: "비상계엄 선포", summary: "밤 11시 포고령 1호 발효.", claimIds: ["claim-declare", "claim-decree"] },
     { id: "t-lift", date: "2024-12-04", datePrecision: "day", title: "국회 해제 요구 가결", summary: "재석 190명 전원 찬성, 새벽 국무회의 해제.", claimIds: ["claim-lift", "claim-cabinet"] },
@@ -217,9 +254,37 @@ export const NATIONAL_SOVEREIGNTY_DAY: PolicyInput = {
     "비상계엄 선포 담화의 정확한 시각은 보도마다 조금씩 다르다(뉴시스는 오후 10시23분께). 대통령기록이나 국회 회의록과 대조하지 못했다.",
     "해제 요구 결의안 가결 시각은 보도마다 1시 전후로 조금씩 다르다. 국회 본회의 회의록과 대조하지 못했다.",
     "윤석열 전 대통령 외 다른 내란 관련 피고인들의 1심·항소심 결과는 이 페이지에 적지 않았다.",
-    "첫 기념식(2026년 12월 3일)이 실제로 어떻게 열렸는지는 기준일 뒤의 일이라 적지 않았다.",
+    "첫 기념식(2026년 12월 3일)의 실제 집행액과 참석 인원 공식 집계는 확인하지 못했다.",
+    "2027년 예산안의 기념식 행사비 10억 8,000만 원이 국회 심사(12월 2일 의결)에서 그대로 확정됐는지는 확인하지 못했다.",
   ],
   sources: [
+    {
+      id: "src-ainews1-20261205",
+      title: "국회에 울려 퍼진 \"이 미친 세상에\"…첫 '국민주권의 날' 공연·혈세 낭비 논란",
+      publisher: "독립신문",
+      url: "https://www.ainews1.co.kr/news/articleView.html?idxno=39471",
+      publishedAt: "2026-12-05",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-specialtimes-20261203",
+      title: "이 대통령, 12·3 국민주권의 날 첫 기념…내란 진상규명 재차 촉구",
+      publisher: "스페셜타임스",
+      url: "https://www.specialtimes.co.kr/news/articleView.html?idxno=493606",
+      publishedAt: "2026-12-03",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-jkn-20261126",
+      title: "정부, 12·3 국민주권의 날 지정…국회서 첫 공동 기념식",
+      publisher: "재경일보",
+      url: "https://news.jkn.co.kr/post/1123183",
+      publishedAt: "2026-11-26",
+      type: "press",
+      license: "link-only",
+    },
     {
       id: "src-newsis-declare",
       title: "윤 \"반국가세력 척결\" 비상계엄 선포…국회 요구에 6시간 만에 해제(종합)",
