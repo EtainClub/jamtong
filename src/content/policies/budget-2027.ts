@@ -7,20 +7,21 @@ import type { PolicyInput } from "./schema";
  * 수치로 정리해 달라", "기술·과학 분야 투자를 늘려 달라", "대학 기숙사를 늘려 청년 월세 부담을
  * 낮춰 달라"는 요청이 달렸다(잼통 Voice). 9월 1일 정부 예산안의 큰 숫자를 적는다.
  *
- * ★ 예산안은 국회 심의로 바뀐다. 정부안 기준이다.
+ * ★ 예산안은 국회 심의로 바뀐다. 정부안 기준이며, 12월 2일 국회 통과로 바뀐 미래대응기금만 따로 적었다.
  * ★ 출산·아동 지원액은 policy:child-benefits-total에 있다.
  * ★ 2026-10-31 처음 등록 — 잼통 Voice 이슈 #132, #145, #163.
  * ★ 2026-11-03 시정연설(11.2)의 재정 수치를 더했다. 정부 설명이므로 CLAIM이다.
  *   연설 원문은 언행 `words:budget-speech-2027`에 있다.
+ * ★ 2026-12-05 보충 — 잼통 Voice 이슈 #332(미래대응기금 확정과 초과세수).
  */
 export const BUDGET_2027: PolicyInput = {
   slug: "budget-2027",
   title: "2027년 예산안: 총지출·미래대응기금·청년·R&D",
   scope:
-    "2026년 9월 1일 정부가 낸 2027년 예산안의 총지출·세입, 미래대응기금, 청년 공공임대·청년미래적금·우리아이자립펀드, 정부 R&D 예산",
+    "2026년 9월 1일 정부가 낸 2027년 예산안의 총지출·세입, 미래대응기금, 청년 공공임대·청년미래적금·우리아이자립펀드, 정부 R&D 예산, 12월 2일 국회 통과 때 바뀐 미래대응기금 규모와 운용 규칙",
   ministries: ["기획예산처", "과학기술정보통신부"],
   categories: ["economy", "welfare"],
-  asOf: "2026-11-03",
+  asOf: "2026-12-05",
   rumors: [
     {
       id: "rumor-generations",
@@ -116,8 +117,33 @@ export const BUDGET_2027: PolicyInput = {
       sourceIds: ["src-president-speech-20261102"],
       verified: true,
     },
+    {
+      id: "claim-passed-fund",
+      text:
+        "국회는 2026년 12월 2일 본회의에서 2027년 예산안과 기금운용계획안을 통과시켰다. 미래대응기금의 순운용 규모는 2026년 초과세수를 더 반영해 " +
+        "정부 잠정안 162조 3천억 원에서 201조 5천억 원으로 늘었고, 지출사업은 정부안 45조 3,625억 원에서 38조 9,666억 원으로 14.1% 줄었다.",
+      assertionType: "FACT",
+      sourceIds: ["src-herald-20261202"],
+      verified: true,
+    },
+    {
+      id: "claim-passed-rules",
+      text:
+        "국회 심사에서 정부가 국회 의결 없이 기금 주요 항목 지출을 바꿀 수 있는 한도는 정부안 30%에서 20%로 줄었고, 기금 여유자금으로 국채를 " +
+        "갚을 수 있는 법적 근거가 생겼다. 2027년 신규 국채 발행은 정부안에서 12조 5천억 원을 줄인 데 이어 국회가 5조 원을 더 줄여 모두 17조 5천억 원 감축한다.",
+      assertionType: "FACT",
+      sourceIds: ["src-herald-20261202"],
+      verified: true,
+    },
+    {
+      id: "claim-fund-critique",
+      text: "정부안의 지출 변경 재량 30%를 두고 국회의 예산 심의권을 침해한다는 지적이 나왔고, 기금 운용 방식은 여야 쟁점이었다.",
+      assertionType: "OPINION",
+      sourceIds: ["src-herald-20261202"],
+      verified: true,
+    },
   ],
-  critiqueIds: [],
+  critiqueIds: ["claim-fund-critique"],
   timeline: [
     {
       id: "t-budget",
@@ -135,13 +161,31 @@ export const BUDGET_2027: PolicyInput = {
       summary: "구조조정 107조 2천억 원, 국가채무 비율 48.3% 전망을 밝히고 12월 2일까지 처리를 요청했다.",
       claimIds: ["claim-speech-restructure", "claim-speech-fiscal", "claim-speech-deadline"],
     },
+    {
+      id: "t-passed",
+      date: "2026-12-02",
+      datePrecision: "day",
+      title: "2027년 예산안 국회 통과",
+      summary: "미래대응기금 201조 5천억 원, 지출사업 39조 원.",
+      claimIds: ["claim-passed-fund", "claim-passed-rules"],
+    },
   ],
   gaps: [
     "연령·세대별 예산 배분을 집계한 정부 자료는 찾지 못했다.",
     "2027년 예산안의 행복기숙사 지원 규모와 1인실 비중은 교육부 예산안 원문에서 확인하지 못했다.",
-    "국회 심의 과정의 증감은 12월 확정 뒤 반영해야 한다.",
+    "확정 예산 총지출과 분야별 증감은 국회 의결 원문으로 대조하지 못했다(미래대응기금만 반영).",
+    "미래대응기금 설치법의 표결 결과와 공포·시행일은 원문으로 확인하지 못했다.",
   ],
   sources: [
+    {
+      id: "src-herald-20261202",
+      title: "미래대응기금 201조원 규모 확정…사업비는 6.4조 줄어 39조원[2027년 예산]",
+      publisher: "헤럴드경제",
+      url: "https://biz.heraldcorp.com/article/10957322",
+      publishedAt: "2026-12-02",
+      type: "press",
+      license: "link-only",
+    },
     {
       id: "src-president-speech-20261102",
       title: "11/2(월) 2027년 예산안 시정연설",

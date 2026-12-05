@@ -188,6 +188,10 @@ import { PRESIDENT_FAMILY_DISPUTE } from "./president-family-dispute";
 import { UNIVERSAL_PUBLIC_RENTAL } from "./universal-public-rental";
 import { PUBLIC_HOUSING_240K } from "./public-housing-240k";
 import { PUBLIC_RENTAL_RULES } from "./public-rental-rules";
+import { PRESIDENT_RESIDENCE } from "./president-residence";
+import { INSURRECTION_SPECIAL_HQ } from "./insurrection-special-hq";
+import { HIGHWAY_REST_AREAS } from "./highway-rest-areas";
+import { APPROVAL_PLEDGES_2026 } from "./approval-pledges-2026";
 import { RECALL_SYSTEM } from "./recall-system";
 import { DECISION_RECORDS } from "./decision-records";
 import { STATE_VIOLENCE_STATUTE } from "./state-violence-statute";
@@ -413,6 +417,10 @@ export const POLICIES: Policy[] = [
   NATIONAL_EXAM_AI_CHEATING,
   PUBLIC_HOUSING_240K,
   PUBLIC_RENTAL_RULES,
+  PRESIDENT_RESIDENCE,
+  INSURRECTION_SPECIAL_HQ,
+  HIGHWAY_REST_AREAS,
+  APPROVAL_PLEDGES_2026,
   // 이재명 대통령 형사재판 다섯 건과 재판 중단 배경 — /trials 허브가 묶어 보인다
   ...TRIAL_POLICIES,
   // 통통(tt.jamtong.kr)에서 가져온 청소년·청년 정책 — pnpm policies:tongtong

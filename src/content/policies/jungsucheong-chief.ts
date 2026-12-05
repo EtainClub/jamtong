@@ -11,15 +11,16 @@ import type { PolicyInput } from "./schema";
  *
  * ★ 중수청·공소청 출범 자체는 policy:prosecution-launch에 있다.
  * ★ 2026-10-30 처음 등록 — 잼통 Voice 이슈 #107, #110.
+ * ★ 2026-12-05 보충 — 잼통 Voice 이슈 #327(청장 임기·임명 절차, 내란 특수본). 특수본은 policy:insurrection-special-hq.
  */
 export const JUNGSUCHEONG_CHIEF: PolicyInput = {
   slug: "jungsucheong-chief",
   title: "김지용 중수청장: 임은정 감찰 지시와 국무회의 배석 논란 (2026년 10월)",
   scope:
-    "윤호중 행정안전부 장관의 임은정 광주지방중수청장 감찰 지시(10월 11~12일)와 그 근거·반응, 수사·공소기관장의 국무회의 배석의 시작과 근거, 김지용 청장 첫 배석(10월 20일) 뒤 대통령의 반박과 반대 측 주장",
+    "윤호중 행정안전부 장관의 임은정 광주지방중수청장 감찰 지시(10월 11~12일)와 그 근거·반응, 수사·공소기관장의 국무회의 배석의 시작과 근거, 김지용 청장 첫 배석(10월 20일) 뒤 대통령의 반박과 반대 측 주장, 중수청장 임명 절차·임기와 내란 특수본 참여",
   ministries: ["행정안전부", "중대범죄수사청", "청와대"],
   categories: ["institution"],
-  asOf: "2026-11-28",
+  asOf: "2026-12-05",
   rumors: [
     {
       id: "rumor-pressure",
@@ -46,8 +47,31 @@ export const JUNGSUCHEONG_CHIEF: PolicyInput = {
       text: "재판을 받는 대통령이 수사기관을 지휘감독하면 본인 사건에 개입할 우려가 있다",
       claimIds: ["claim-no-case-command", "claim-seat-critique"],
     },
+    {
+      id: "rumor-replace",
+      text: "중수청장이 내란 수사를 제대로 하지 않으면 바로 교체해야 한다",
+      claimIds: ["claim-term", "claim-special-hq", "claim-no-case-command"],
+    },
   ],
   claims: [
+    {
+      id: "claim-term",
+      text:
+        "중수청법(2026년 3월 21일 국회 통과)에 따라 중수청장은 후보추천위원회 추천과 행정안전부 장관 제청을 거쳐 대통령이 지명하고 국회 " +
+        "인사청문을 거쳐 임명된다. 임기는 2년이다.",
+      assertionType: "FACT",
+      sourceIds: ["src-jsc-lawtimes-20260323"],
+      verified: true,
+    },
+    {
+      id: "claim-special-hq",
+      text:
+        "2차 종합특검이 남긴 내란 등 사건은 2026년 11월 30일 구성된 중수청·경찰청 합동 특별수사본부(70여 명, 중수청 10여 명)가 맡는다. " +
+        "대통령은 12월 4일 김지용 중수청장과 함께 특수본을 찾아 철저한 수사를 당부하고 예산·인력 지원을 약속했다.",
+      assertionType: "FACT",
+      sourceIds: ["src-jsc-lawtimes-20261130", "src-jsc-fnnews-20261204"],
+      verified: true,
+    },
     {
       id: "claim-lim",
       text:
@@ -171,9 +195,37 @@ export const JUNGSUCHEONG_CHIEF: PolicyInput = {
     "임은정 청장 감찰의 결과와 징계 여부는 아직 나오지 않았다.",
     "10월 19일 업무용 PC 포렌식으로 무엇을 찾으려 했는지와 그 결과는 공개되지 않았다.",
     "중수청장 국무회의 배석이 정부조직법상 의무인지에 대한 법학계의 정리된 해석은 찾지 못했다.",
+    "중수청법에 임기 중 중수청장을 해임·교체할 수 있는 사유와 절차가 어떻게 적혀 있는지는 법 조문으로 확인하지 못했다.",
     "보수 정부 때 민주당이 수사기관장의 대통령 보고·배석에 반대했다는 답글의 구체적 발언은 확인하지 못했다.",
   ],
   sources: [
+    {
+      id: "src-jsc-lawtimes-20260323",
+      title: "공소청·중수청 설치법, 국회 본회의 통과",
+      publisher: "법률신문",
+      url: "https://www.lawtimes.co.kr/news/articleView.html?idxno=218075",
+      publishedAt: "2026-03-23",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-jsc-lawtimes-20261130",
+      title: "중수청·경찰 합동 '내란 특수본' 출범… 잔여사건 수사",
+      publisher: "법률신문",
+      url: "https://www.lawtimes.co.kr/news/articleView.html?idxno=230301",
+      publishedAt: "2026-11-30",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-jsc-fnnews-20261204",
+      title: "'내란 특수본' 찾은 李대통령 \"예산·인력 지원\"…신고 포상도 검토(종합2보)",
+      publisher: "뉴스1(파이낸셜뉴스 전재)",
+      url: "https://www.fnnews.com/news/202612042033464479",
+      publishedAt: "2026-12-04",
+      type: "press",
+      license: "link-only",
+    },
     {
       id: "src-yna-20261019-pc",
       title: "중수청, 임은정 광주청장 업무용 PC 포렌식…감찰 본격화",

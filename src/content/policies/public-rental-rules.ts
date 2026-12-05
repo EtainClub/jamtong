@@ -11,15 +11,16 @@ import type { PolicyInput } from "./schema";
  * ★ 원주민 우선입주 확대는 입법예고 단계다.
  * ★ 공급 계획·재원·LH 부채는 policy:public-housing-240k에 있다.
  * ★ 2026-11-28 처음 등록 — 잼통 Voice 이슈 #317~#320, #322.
+ * ★ 2026-12-05 보충 — 잼통 Voice 이슈 #329(공적주택 평형 구성), #330(공적 지원 임대의 매각·분양전환).
  */
 export const PUBLIC_RENTAL_RULES: PolicyInput = {
   slug: "public-rental-rules",
   title: "공적임대주택의 규칙: 면적·매입·임대 조건·불법 전대·원주민 우선입주",
   scope:
-    "최저주거기준 개선 논의(2026년 11월 20일 토론회), LH 매입임대 가격·심의 기준 개편(2026년 3월), 영구임대·행복주택·통합공공임대의 임대 조건과 수급자 입주 대상, 공공주택 특별법의 불법 양도·전대 처벌과 입주 자격 제한, 공공재개발 원주민의 인근 공공임대 우선입주 확대 입법예고(2026년 11월 24일)",
+    "최저주거기준 개선 논의(2026년 11월 20일 토론회), LH 매입임대 가격·심의 기준 개편(2026년 3월), 영구임대·행복주택·통합공공임대의 임대 조건과 수급자 입주 대상, 공공주택 특별법의 불법 양도·전대 처벌과 입주 자격 제한, 공공재개발 원주민의 인근 공공임대 우선입주 확대 입법예고(2026년 11월 24일), 공적임대 평형 구성, 공적임대 분양전환 금지 주문과 공공지원 민간임대의 10년 뒤 매각 구조, 공공매입임대 추진방안(2026년 12월 2일)",
   ministries: ["국토교통부", "한국토지주택공사"],
   categories: ["welfare", "region", "institution"],
-  asOf: "2026-11-28",
+  asOf: "2026-12-05",
   rumors: [
     {
       id: "rumor-min-area",
@@ -55,6 +56,46 @@ export const PUBLIC_RENTAL_RULES: PolicyInput = {
         "2인 가구는 26㎡에서 27~32㎡, 4인 가구는 43㎡에서 45~54㎡로 함께 올리는 안이다. 연구진 제안이며 정부의 확정안은 아니다.",
       assertionType: "FACT",
       sourceIds: ["src-dailian-20261120"],
+      verified: true,
+    },
+    {
+      id: "claim-unit-sizes",
+      text:
+        "국토교통부가 2026년 9월 21일 밝힌 주거 계획에 따르면 공공택지에서는 주로 전용 55~85㎡, 도심에서는 40~60㎡를 공급하고, 1인 청년 가구도 " +
+        "원칙적으로 30㎡ 이상 주택에 입주하게 한다. 공공주택지구 임대주택의 중형 평형 공급 비율 상한은 20% 미만에서 40% 이하로 넓혔고, 전용 31㎡ " +
+        "원룸형에는 발코니 확장형 평면을 적용해 실사용 면적을 약 5㎡ 늘린다.",
+      assertionType: "CLAIM",
+      assertedBy: "국토교통부",
+      sourceIds: ["src-asiatime-20260921"],
+      verified: true,
+    },
+    {
+      id: "claim-no-conversion",
+      text:
+        "대통령은 11월 25일 공적주택 간담회에서 보편형 공적임대주택의 분양전환을 막는 것을 법에 명확히 해 두자고 주문했다. \"먼저 선정돼서 입주해서 " +
+        "살았다는 이유로 거기 분양을 해버리면 이 사다리를 다른 사람이 못 쓰게 걷어가서 자기 거 만드는 거하고 똑같다\"고 했고, 이미 예정된 분양전환은 " +
+        "그대로 하자고 했다.",
+      assertionType: "FACT",
+      sourceIds: ["src-asiae-20261126-conversion"],
+      verified: true,
+    },
+    {
+      id: "claim-private-10yr",
+      text:
+        "공공지원 민간임대주택(옛 뉴스테이)은 10년간 임대한 뒤 주택을 매각하는 구조다. 2026년 1월 주택도시보증공사(HUG)는 이를 20년 이상 장기 임대로 " +
+        "운영하는 방안을 찾는 연구 용역을 냈고, 10년 의무 임대 뒤 일부만 팔고 나머지를 10년 더 임대하는 방식 등이 검토 대상으로 보도됐다. 확정된 정책은 아니다.",
+      assertionType: "FACT",
+      sourceIds: ["src-kpinews-20260108"],
+      verified: true,
+    },
+    {
+      id: "claim-buy-rental",
+      text:
+        "정부는 12월 2일 공공매입임대 추진방안을 냈다. 개인 등록임대사업자가 조정대상지역 매입임대 아파트를 LH나 주택금융공사(HF) 리츠에 팔면 " +
+        "2027년 말까지는 양도세의 25%(2억 원 한도), 2028년에는 15%(1억 원 한도)를 감면한다. HF가 100% 출자한 리츠는 이렇게 산 주택을 공공지원 " +
+        "민간임대로 최장 10년 또는 20년 임대하고 임대료는 주변 시세의 95% 수준으로 정한다. LH 매입가는 감정평가액의 90% 이하다.",
+      assertionType: "FACT",
+      sourceIds: ["src-sisajournal-20261202"],
       verified: true,
     },
     {
@@ -131,6 +172,14 @@ export const PUBLIC_RENTAL_RULES: PolicyInput = {
   critiqueIds: ["claim-happy-housing"],
   timeline: [
     {
+      id: "t-buy-rental",
+      date: "2026-12-02",
+      datePrecision: "day",
+      title: "공공매입임대 추진방안",
+      summary: "등록임대 아파트를 LH·HF 리츠에 팔면 양도세 감면.",
+      claimIds: ["claim-buy-rental"],
+    },
+    {
       id: "t-purchase",
       date: "2026-03-18",
       datePrecision: "day",
@@ -156,6 +205,9 @@ export const PUBLIC_RENTAL_RULES: PolicyInput = {
     },
   ],
   gaps: [
+    "공공지원 민간임대를 의무 임대기간 뒤 한꺼번에 파는 것(통매각)을 따로 제한하는 정부 방안이나 법 개정안은 2026년 12월 5일 현재 찾지 못했다.",
+    "보편형 공적임대 분양전환 금지가 법안으로 나왔는지는 확인하지 못했다.",
+    "중형 평형 상한 40%가 실제 공급 물량에서 얼마나 채워지는지는 집계를 찾지 못했다.",
     "최저주거기준 개정의 정부 확정안과 시행 시점은 나오지 않았다(11월 28일 기준).",
     "LH 매입 공고의 진입도로·사도 관련 매입 제외 요건이 2026년 공고에서 어떻게 정해졌는지는 원문으로 확인하지 못했다. 2024년 공고에 진입도로 미확보·사도 주택을 제외하는 조항이 있었다는 정리가 있으나 대조하지 못했다.",
     "수급자가 행복주택에 입주할 때 내는 보증금의 실제 수준과 전국 단위 보증금 지원 제도는 확인하지 못했다. 일부 지자체가 수급자 공공임대 보증금 무이자 융자를 운영한다는 보도만 있다.",
@@ -163,6 +215,42 @@ export const PUBLIC_RENTAL_RULES: PolicyInput = {
     "입법예고안은 사업 기간 중 임시 거주를 위한 것이다. 원주민 소유자가 사업 뒤 공적주택을 받아 동네에 계속 사는 제도는 이 페이지에서 확인하지 못했다.",
   ],
   sources: [
+    {
+      id: "src-asiatime-20260921",
+      title: "공공임대 250만가구 시대 연다…공공분양도 24만가구 공급",
+      publisher: "아시아타임즈",
+      url: "https://www.asiatime.co.kr/article/20260921500390",
+      publishedAt: "2026-09-21",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-asiae-20261126-conversion",
+      title: "공적주택 조목조목 짚은 李…임대 분양전환·토지임대부 확대 'NO'",
+      publisher: "아시아경제",
+      url: "https://view.asiae.co.kr/article/2026112519163762135",
+      publishedAt: "2026-11-26",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-kpinews-20260108",
+      title: "[단독] 공공지원 민간임대주택 20년 장기화 추진",
+      publisher: "KPI뉴스",
+      url: "https://kpinews.kr/newsView/1065591161514741",
+      publishedAt: "2026-01-08",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-sisajournal-20261202",
+      title: "공공에 집 팔면 양도세 최대 2억원 감면…정부, '공공매입임대' 본격 가동",
+      publisher: "시사저널",
+      url: "https://www.sisajournal.com/news/articleView.html?idxno=395967",
+      publishedAt: "2026-12-02",
+      type: "press",
+      license: "link-only",
+    },
     {
       id: "src-dailian-20261120",
       title: "\"혼자 살아도 14㎡는 좁다\"…1인 가구 최저주거면적 21㎡ 확대 제안",
