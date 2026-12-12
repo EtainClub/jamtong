@@ -2,6 +2,7 @@ import { pianoNotes, pianoSong, type PianoEvent } from "./piano";
 import type { PublicHallItem, PublicPlaced, PublicRoom } from "@/lib/firebase/gardens";
 
 import { bookIdOf, booksOwned, cleanMarks, LIBRARY_SETS, roomBookOf } from "./library";
+import { ROOM_BOOKS } from "./books";
 
 import { DEFAULT_TRACK, isGardenTrack, type GardenTrackId } from "../musicTracks";
 import { canUseTrack, ownedMusic, purchasedTrack, type PurchasedTrackId } from "../musicTracks";
@@ -279,6 +280,55 @@ export const CASE_MAX = 60;
 /** 받은 기념품의 업적 품종 id들 — 받은 순서대로. */
 export function souvenirIds(room: RoomData): string[] {
   return room.shown.filter((s) => s.kind === "souvenir" && typeof s.species === "string").map((s) => s.species!);
+}
+
+// ── 진열장 — 보관함의 잼 병·화분·특별한 책을 한 칸에 ───────────────────
+
+/**
+ * 진열장과 담는 것. 기념품 진열장처럼 한 칸만 차지하고, 방에 놓으면 보관함에 있는(어느 방·복도에도 놓이지 않은) 그 종류가
+ * 모두 그 안에 진열된다 — "진열장에 넣는다" = 보관함에 넣는다. 잼 병이 늘어 방이 병으로 가득 차지 않게.
+ * 놓인 것은 진열장에 들지 않는다(한 물건이 두 자리에 보이지 않게).
+ */
+export const DISPLAY_CASES = { "jar-case": "jar", "pot-case": "pot", "book-case": "book" } as const;
+export type DisplayCaseId = keyof typeof DISPLAY_CASES;
+
+export function isDisplayCase(it: string): it is DisplayCaseId {
+  return Object.hasOwn(DISPLAY_CASES, it);
+}
+
+/** 진열장 안의 것 하나 — 잼 병·화분은 전시품 id와 분야·품종·변이, 책은 가구 id. */
+export interface CaseItem {
+  id: string;
+  species?: string;
+  mut?: Mutation[];
+}
+
+/** 이 진열장에 든 것 — 보관함에 있는 그 종류, 장부 차례대로. */
+export function caseContents(room: RoomData, caseId: DisplayCaseId): CaseItem[] {
+  const what = DISPLAY_CASES[caseId];
+  if (what === "book") return BOOK_IDS.filter((id) => stowedCount(room, id) > 0).map((id) => ({ id }));
+  return room.shown.filter((s) => s.kind === what && stowedCount(room, s.id) > 0).map((s) => ({ id: s.id, species: s.species, mut: s.mut }));
+}
+
+/** 이 물건이 놓인 진열장 안에 있나(보관함이지만 방에 보인다). 꾸미기의 보관함이 알린다. */
+export function inPlacedCase(room: RoomData, it: string): boolean {
+  const what = isShownId(it) ? room.shown.find((s) => s.id === it)?.kind : roomBookOf(it) ? "book" : undefined;
+  const caseId = (Object.keys(DISPLAY_CASES) as DisplayCaseId[]).find((c) => DISPLAY_CASES[c] === what);
+  return Boolean(caseId && stowedCount(room, it) > 0 && allPlaced(room).some((p) => p.it === caseId));
+}
+
+/** 특별한 책이 방에 있나 — 어느 방·복도에 놓였거나, 자서전 진열장 안(보관함)에 있다. 책 씨앗이 본다. */
+export function bookInRoom(room: RoomData, id: string): boolean {
+  return allPlaced(room).some((p) => p.it === id) || inPlacedCase(room, id);
+}
+
+const BOOK_IDS = ROOM_BOOKS.map((b) => bookIdOf(b.slug));
+
+/** 공개 문서의 진열장 안 — 쉼표로 이은 글자 하나. 잼 병은 분야~변이…, 화분은 품종~변이…, 책은 가구 id. 비었으면 null. */
+function packCase(room: RoomData, caseId: DisplayCaseId): string | null {
+  const items = caseContents(room, caseId).slice(0, CASE_MAX);
+  const text = items.map((x) => (DISPLAY_CASES[caseId] === "book" ? x.id : [x.species ?? "", ...(x.mut ?? [])].join("~"))).join(",");
+  return items.length && text.length <= 4000 ? text : null;
 }
 
 /** 기념품이 하나라도 있으면 진열장을 준다(옛 장부도). 이미 있으면 그대로. */
@@ -965,6 +1015,8 @@ function publicBody(room: RoomData, p: { it: string; kb?: number }): PublicBody 
       i: p.it,
       // 기념품 진열장 — 담긴 기념품(업적 품종 id)을 쉼표로 이은 글자 하나. 손님 화면이 품종표에 있는 것만 꺼낸다.
       ...(p.it === SOUVENIR_CASE && souvenirIds(room).length ? { sv: souvenirIds(room).slice(0, CASE_MAX).join(",") } : {}),
+      // 잼·화분·자서전 진열장 — 안에 든 것(packCase). 손님 화면이 표에 있는 것만 꺼낸다.
+      ...(isDisplayCase(p.it) && packCase(room, p.it) ? { cv: packCase(room, p.it)! } : {}),
       ...(p.it === KEYBOARD_ID ? { kb: p.kb ?? 0 } : p.it === "piano" ? { pn: pianoNotes(room.pianos?.[p.kb ?? 0]), ps: pianoSong(room.pianoSongs?.[p.kb ?? 0]) } : {}),
       // 특별한 책 — 펼쳐 둔 문장(id)과 들인 날. 손님이 독서대에서 본다.
       ...(bookData?.marks.length ? { bm: cleanMarks(bookData.marks) } : {}),
@@ -1058,6 +1110,8 @@ export function roomFromPublic(pub: PublicRoom, byId: ReadonlyMap<string, Specie
 
   /** 가구 하나를 가졌다고 보고 딸린 것(책·진열장·피아노·키보드)을 되살린다. 남의 방은 가진 수를 모른다 — 놓인 만큼 가졌다고 본다. */
   const own = (r: RoomData, it: string): RoomData => ({ ...r, owned: { ...r.owned, [it]: (r.owned[it] ?? 0) + 1 } });
+  /** 진열장 안을 한 번만 꺼낸다 — 같은 진열장을 여럿 놓았으면 둘째부터는 같은 것을 싣는다. */
+  const unpacked = new Set<string>();
   const extras = (r: RoomData, p: Extract<PublicPlaced, { i: string }>, kb: number | undefined): RoomData => {
     const book = roomBookOf(p.i);
     if (book && (p.bm || p.bd !== undefined)) {
@@ -1067,6 +1121,21 @@ export function roomFromPublic(pub: PublicRoom, byId: ReadonlyMap<string, Specie
       // 진열장 안의 기념품 — 방에 놓이지 않은 전시품으로 되살린다. 업적 품종이고 품종표에 있는 것만.
       const ids = [...new Set(p.sv.split(","))].filter((id) => /^a:[a-z0-9-]{1,40}$/.test(id) && byId.has(id)).slice(0, CASE_MAX);
       r = { ...r, shown: [...r.shown, ...ids.filter((id) => !hasSouvenir(r, id)).map((id): Shown => ({ id: `v:case:${id}`, kind: "souvenir", species: id }))] };
+    }
+    if (isDisplayCase(p.i) && typeof p.cv === "string" && !unpacked.has(p.i)) {
+      // 진열장 안 — 방에 놓이지 않은 것(보관함)으로 되살린다. 그러면 그 진열장 안에 보인다. 표에 있는 것만.
+      unpacked.add(p.i);
+      const what = DISPLAY_CASES[p.i];
+      p.cv.split(",").slice(0, CASE_MAX).forEach((raw, i) => {
+        if (what === "book") {
+          if (roomBookOf(raw) && (r.owned[raw] ?? 0) === 0) r = own(r, raw);
+          return;
+        }
+        const [species, ...muts] = raw.split("~");
+        const mut = muts.filter((m): m is Mutation => MUTATION_ORDER.includes(m as Mutation));
+        const ok = what === "jar" ? Boolean(JAR_STYLE[species]) : byId.has(species);
+        if (ok) r = { ...r, shown: [...r.shown, { id: `v:c${what}${i}`, kind: what, species, mut }] };
+      });
     }
     if (p.i === "piano") {
       const id = kb ?? 0;

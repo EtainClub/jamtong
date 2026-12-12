@@ -90,7 +90,7 @@ test("가구표: id가 겹치지 않고, 값과 크기가 설계 범위 안이�
     assert.ok(f.id.length <= PUBLIC_ID_MAX);
     if (f.kind === "window") assert.equal(f.size, 2);
     // 특별한 책과 연설 상영관·뽑기 기계(10,000잼 — 쌓인 잼을 쓸 큰 목표)만 2,000을 넘는다.
-    const cap = BOOK_FURNITURE.some((book) => book.id === f.id) ? 100_000 : f.id === "speech-screen" || f.id === "gacha" ? 10_000 : 2000;
+    const cap = BOOK_FURNITURE.some((book) => book.id === f.id) ? 100_000 : f.id === "speech-screen" || f.id === "gacha" || f.id === "book-case" ? 10_000 : 2000;
     assert.ok(f.price >= 0 && f.price <= cap, f.id);
   }
   assert.equal(FURNITURE_BY_ID.get(FRAME_BLANK)?.price, 30);
@@ -679,10 +679,10 @@ test("그림 파일 가구 — 표의 그림은 모두 파일이 있고, 방마�
     assert.ok(arts.has(art), `가구표에 없는 그림 ${art}`);
     assert.ok(readFileSync(`public/images/room/${art}.png`).length > 0, `${art}.png`);
   }
-  // 도형으로 남기는 것: 벽지·바닥재·필살기, 쪽지 액자틀, 주인이 그린 키보드, 책마다 색이 다른 책, 담긴 기념품이 방마다 다른 진열장,
+  // 도형으로 남기는 것: 벽지·바닥재·필살기, 쪽지 액자틀, 주인이 그린 키보드, 책마다 색이 다른 책, 담긴 것이 방마다 다른 진열장(기념품·잼·화분·자서전),
   // 카르텔마다 삽화와 색이 다른 카르텔 카드.
   const shape = (f: (typeof FURNITURE)[number]) =>
-    ["wallpaper", "flooring", "fx", "frame-blank"].includes(f.kind) || f.art === "keyboard" || f.art === "souvenir-case" || BOOK_PALETTES.has(f.art) || Boolean(cartelOf(f.art));
+    ["wallpaper", "flooring", "fx", "frame-blank"].includes(f.kind) || f.art === "keyboard" || f.art === "souvenir-case" || R.isDisplayCase(f.art) || BOOK_PALETTES.has(f.art) || Boolean(cartelOf(f.art));
   assert.deepEqual(FURNITURE.filter((f) => !shape(f) && !FURNITURE_SPRITES[f.art]).map((f) => f.art), []);
 });
 

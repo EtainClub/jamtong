@@ -125,6 +125,10 @@ export const FURNITURE: Furniture[] = [
   { id: "rare-jar", label: "희귀 씨앗 유리병", kind: "floor", size: 1, price: 0, cur: "reward", art: "rare-jar", hint: "희귀 씨앗 여섯 가지를 모두 심어 거둔 사람의 유리병. 칭호 💎 희귀종 수집가와 함께 받아요." },
   { id: "gacha", label: "잼통 뽑기 기계", kind: "floor", size: 1, price: 10_000, art: "gacha", hint: "손님에게 선물하는 슬롯머신. 남는 가구를 증정 상자에 넣어 두면, 놀러 온 손님이 하루 한 번 무료로 돌려 받아 가요. 방을 공개해야 손님이 돌릴 수 있어요.", newUntil: "2026-12-28" },
   { id: "souvenir-case", label: "기념품 진열장", kind: "floor", size: 1, price: 0, cur: "reward", art: "souvenir-case", hint: "업적 기념관에서 받은 기념품을 모두 담는 진열장. 한 칸만 차지하고, 누르면 기념품 하나하나의 업적 카드를 볼 수 있어요. 첫 기념품을 받으면 생겨요." },
+  // 진열장 — 보관함의 잼 병·화분·특별한 책을 한 칸에 담는다(rules.ts의 DISPLAY_CASES). 기념품 진열장처럼.
+  { id: "jar-case", label: "잼 진열장", kind: "floor", size: 1, price: 2_000, art: "jar-case", hint: "잼 공방에서 만든 잼 병을 담는 유리 진열장. 방에 놓으면 보관함의 잼 병이 모두 이 안에 진열돼요 — 병이 늘어도 방이 가득 차지 않아요. 누르면 분야별로 몇 병인지 볼 수 있어요.", newUntil: "2026-12-26" },
+  { id: "pot-case", label: "화분 진열장", kind: "floor", size: 1, price: 2_000, art: "pot-case", hint: "전시한 화분을 담는 유리 진열장. 방에 놓으면 보관함의 화분이 모두 이 안에 진열돼요. 누르면 화분마다 품종과 원본 페이지로 갈 수 있어요.", newUntil: "2026-12-26" },
+  { id: "book-case", label: "자서전 진열장", kind: "floor", size: 1, price: 10_000, art: "book-case", hint: "특별한 책(자서전)을 세워 두는 유리 책장. 방에 놓으면 보관함의 책이 모두 이 안에 꽂혀요. 누르면 책을 골라 펼쳐 읽고, 진열장 안의 책도 책 씨앗을 받을 수 있어요.", newUntil: "2026-12-26" },
   { id: "lamp-reading", label: "서재 독서등", kind: "floor", size: 1, price: 0, cur: "reward", art: "lamp-reading", hint: "특별한 책을 다섯 권 모은 사람의 금빛 독서등." },
   { id: "shelf-complete", label: "완전한 서재 책장", kind: "floor", size: 2, price: 0, cur: "reward", art: "shelf-complete", hint: "특별한 책 일곱 권을 모두 모은 사람의 책장. 일곱 권의 색이 꽂혀 있어요." },
 ];

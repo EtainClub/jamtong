@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 
 import { BOOK_ASK_JAM, BOOK_ASK_MAX_CHARS, BOOK_ASK_PER_DAY, bookIdOf, roomBookOf } from "@/features/garden/room/library";
+import { bookInRoom, normalizeRoom, type RoomData } from "@/features/garden/room/rules";
 import { checkDailyBudget, checkOrigin, checkRate } from "@/lib/agent/guard";
 import { answerFromBook, citedChapters, type BookModelAnswer } from "@/lib/books/ask";
 import { bookPack } from "@/lib/books/pack";
@@ -80,12 +81,12 @@ export async function POST(request: Request) {
   if (!book || !pack) return Response.json({ error: "없는 책이에요." }, { status: 404 });
 
   try {
-    // 내 정원 장부 — 이 책이 방에 놓여 있고 잼이 있는가.
+    // 내 정원 장부 — 이 책이 방에 있고(어느 방·복도에 놓였거나 자서전 진열장 안) 잼이 있는가.
     const garden = await getDoc(`users/${account.uid}/garden/state`, ["jam", "room"]);
     if (garden === "unavailable") return Response.json({ error: "이 환경에는 책에게 묻기가 없어요." }, { status: 503 });
     const jam = typeof garden?.data.jam === "number" ? garden.data.jam : 0;
-    const placed = (garden?.data.room as { placed?: Array<{ it?: unknown }> } | undefined)?.placed ?? [];
-    if (!placed.some((p) => p.it === bookIdOf(slug))) {
+    const myRoom = normalizeRoom(garden?.data.room as Partial<RoomData> | undefined);
+    if (!bookInRoom(myRoom, bookIdOf(slug))) {
       return Response.json({ error: "방에 이 책을 놓아야 물을 수 있어요." }, { status: 403 });
     }
     if (jam < BOOK_ASK_JAM) return Response.json({ error: `잼이 ${BOOK_ASK_JAM} 있어야 물을 수 있어요.` }, { status: 402 });

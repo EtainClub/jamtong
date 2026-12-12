@@ -124,7 +124,8 @@ test("책에게 묻기 — 책마다 하루 3번, 한 번에 100잼. 서버 라�
   assert.equal(BOOK_ASK_JAM, 100);
   const route = readFileSync("src/app/api/book-ask/route.ts", "utf8");
   assert.ok(route.includes("BOOK_ASK_PER_DAY") && route.includes("BOOK_ASK_JAM"), "라우트가 같은 상수를 쓴다");
-  assert.ok(route.includes("bookIdOf(slug)") && route.includes("placed"), "방에 놓인 책인지 본다");
+  // 어느 방·복도에 놓였거나 자서전 진열장 안이면 방에 있는 책이다(room/rules.ts의 bookInRoom — 정원 화면의 책 씨앗과 같은 규칙).
+  assert.ok(route.includes("bookInRoom(") && route.includes("bookIdOf(slug)"), "방에 있는 책인지 본다");
 });
 
 test("firestore.rules — 빌려 읽기 표식과 칭호", () => {

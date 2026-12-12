@@ -13,7 +13,7 @@ import { footprint, isoSpecOf, isWallPos, WALL_H, type IsoPos } from "./isoPlace
 import { isoGeom } from "./IsoRoom";
 import { avatarAtFor, avatarBlocked, avatarPoint } from "../avatar/rules";
 import { FurnitureIcon, itemName, posLabel, RoomScene, ShownIcon, type SceneEdit } from "./RoomArt";
-import { applySurface, facingDir, firstOpenSpot, hasSurface, isShownId, move, movedIndex, place, recordingCleanup, roomCount, roomView, stow, stowedCount, turn, withRoomView, type RoomData } from "./rules";
+import { applySurface, facingDir, firstOpenSpot, hasSurface, inPlacedCase, isShownId, move, movedIndex, place, recordingCleanup, roomCount, roomView, stow, stowedCount, turn, withRoomView, type RoomData } from "./rules";
 
 /**
  * 꾸미기 (docs/garden-miniroom-iso.md §7). 손가락 기준이다.
@@ -488,8 +488,8 @@ export function RoomEditor({
                       <span className="line-clamp-2">{itemName(it, draft, byId)}</span>
                       <span className="text-[11px] text-smoke">
                         {surface ? `${furniture.kind === "wallpaper" ? "벽지" : "바닥재"}${applied ? " · 사용 중" : ""}`
-                          : chip === "all" ? `${shown ? "전시품" : "가구"} · 보관 ${stored}개${placed.length ? ` · 배치 ${placed.length}개` : ""}`
-                          : !shown ? `×${stored}` : "전시품"}
+                          : chip === "all" ? `${shown ? "전시품" : "가구"} · 보관 ${stored}개${placed.length ? ` · 배치 ${placed.length}개` : ""}${inPlacedCase(draft, it) ? " · 진열장 안" : ""}`
+                          : `${!shown ? `×${stored}` : "전시품"}${inPlacedCase(draft, it) ? " · 진열장 안" : ""}`}
                       </span>
                     </button>
                   </li>

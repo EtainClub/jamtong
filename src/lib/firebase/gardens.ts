@@ -62,9 +62,9 @@ export interface PublicGarden {
 /**
  * 방에 놓인 것 하나. a=칸, p=아이소 방의 자리(room/isoPlace.ts의 packPos — 옛 화면은 a만 읽는다). 가구는 i(가구 id), 전시품은 k(종류)·s(품종 id)·m(변이)·n(쪽지 id).
  * 글은 싣지 않는다 — 액자의 글은 보는 화면이 품종표에서 읽는다.
- * 피아노는 pn=건반 음 여덟 개, ps=15초 연주(누른 시각과 음 번호만).
+ * 피아노는 pn=건반 음 여덟 개, ps=15초 연주(누른 시각과 음 번호만). 진열장은 sv=기념품, cv=잼 병·화분·책(room/rules.ts의 packCase).
  */
-export type PublicPlaced = { a: string; p?: string; i: string; kb?: number; pn?: number[]; ps?: Array<{ t: number; n: number }>; bm?: string[]; bd?: number; sv?: string } | { a: string; p?: string; k: string; s: string; m?: string[]; n?: string };
+export type PublicPlaced = { a: string; p?: string; i: string; kb?: number; pn?: number[]; ps?: Array<{ t: number; n: number }>; bm?: string[]; bd?: number; sv?: string; cv?: string } | { a: string; p?: string; k: string; s: string; m?: string[]; n?: string };
 
 /** 복도에 건 것 하나. g=복도 번호, h=자리(room/rules.ts의 HallItem.at). 나머지는 PublicPlaced와 같다. */
 export type PublicHallItem = { g: number; h: number; i: string } | { g: number; h: number; k: string; s: string; m?: string[]; n?: string };
@@ -303,6 +303,8 @@ function toBody(p: Record<string, unknown>): Record<string, unknown> | null {
       ...(typeof p.bd === "number" ? { bd: p.bd } : {}),
       // 기념품 진열장에 담긴 기념품(업적 품종 id를 쉼표로). 2026-11-21까지 여기서 떨어져 손님에게 진열장이 비어 보였다.
       ...(typeof p.sv === "string" ? { sv: p.sv } : {}),
+      // 잼·화분·자서전 진열장 안(room/rules.ts의 packCase).
+      ...(typeof p.cv === "string" ? { cv: p.cv } : {}),
     };
   }
   if (typeof p.k === "string" && typeof p.s === "string") {
