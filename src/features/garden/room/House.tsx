@@ -15,6 +15,8 @@ import { roomCount, roomView, type HallItem, type Placed, type RoomData } from "
  *
  * ★ 더 갈 곳이 있다는 것을 세 가지로 알린다: 그림 양옆의 ‹ › 화살표(갈 곳의 이름과 함께), 위의 자리 표(지금 자리가 칠해진다),
  *   손가락으로 옆으로 밀기. 화살표만 두면 작은 화면에서 놓친다.
+ * ★ 복도에서는 밀기가 걷기다(HallArt.tsx). 앞 방에서 오면 들어온 문에서, 뒤 방에서 돌아오면 막다른 벽 앞에서 걷기 시작하고,
+ *   끝에서 더 밀거나 막다른 벽의 문을 누르면 옆 방으로 간다.
  * ★ 방 그림은 방 하나를 떼어 본 장부(rules.ts의 roomView)로 그린다 — 둘째 방부터는 꼬마가 없다.
  * ★ 지금 자리(at)는 부르는 쪽이 쥘 수 있다(내 방: 꾸미기가 그 방을 연다). 쥐지 않으면 여기서 쥔다(손님 방).
  */
@@ -119,7 +121,8 @@ export function HouseScene({
       <div
         key={at}
         className={`garden-house-in ${dir ? `is-from-${dir}` : ""}`}
-        onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
+        // 방에서만 밀어 넘긴다 — 복도에서는 밀기가 걷기다(끝에서 더 밀면 옆 방으로, HallScene의 onLeave).
+        onTouchStart={(e) => { touch.current = stop.kind === "room" ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }}
         onTouchEnd={(e) => {
           const t = touch.current;
           touch.current = null;
@@ -152,6 +155,8 @@ export function HouseScene({
             isItemActive={isItemActive ? (h: HallItem) => isItemActive(hallPlaced(h)) : undefined}
             overlay={arrows}
             emptyText={hallEmpty}
+            enter={dir === "left" ? "end" : "start"}
+            onLeave={(d) => go(at + d)}
           />
         )}
       </div>

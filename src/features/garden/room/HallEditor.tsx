@@ -8,7 +8,7 @@ import { gardenFeedback } from "../feedback";
 import { useGarden, type GardenData } from "../store";
 import type { Species } from "../types";
 import { FURNITURE } from "./catalog";
-import { HallScene } from "./HallArt";
+import { HallScene, hallSlotName } from "./HallArt";
 import { FurnitureIcon, itemName, ShownIcon } from "./RoomArt";
 import { HALL_SLOTS, hallAt, hang, hangable, stowedCount, unhang, type RoomData } from "./rules";
 
@@ -100,14 +100,21 @@ export function HallEditor({
       </div>
       <p className="mt-1 text-[12.5px] text-smoke" aria-live="polite">
         {sel === null
-          ? "자리를 누르고 보관함에서 걸 것을 골라요. 바로 고르면 첫 빈자리에 걸려요."
+          ? "옆으로 밀어 걸으며 자리를 누르거나 아래 자리 표에서 골라요. 바로 보관함을 고르면 첫 빈자리에 걸려요."
           : picked
-            ? `자리 ${sel + 1} · ${itemName(picked.it, draft, byId)} — 다른 것을 고르면 바꿔 걸고, 넣기로 내려요.`
-            : `자리 ${sel + 1} · 비었어요 — 보관함에서 걸 것을 골라요.`}
+            ? `${hallSlotName(sel)} · ${itemName(picked.it, draft, byId)} — 다른 것을 고르면 바꿔 걸고, 넣기로 내려요.`
+            : `${hallSlotName(sel)} · 비었어요 — 보관함에서 걸 것을 골라요.`}
       </p>
 
       <div className="mt-2">
         <HallScene room={draft} g={g} byId={byId} now={now} label="꾸미는 중인 복도" selected={sel} onSlot={(at) => { gardenFeedback("tap"); setSel(sel === at ? null : at); }} />
+      </div>
+      <div role="group" aria-label="복도 자리 고르기 — 고르면 그 앞으로 걸어가요" className="garden-chips mt-2">
+        {Array.from({ length: HALL_SLOTS }, (_, at) => (
+          <button key={at} type="button" className="garden-chip-btn" aria-pressed={sel === at} onClick={() => { gardenFeedback("tap"); setSel(sel === at ? null : at); }}>
+            {hallAt(draft, g, at) ? "🖼" : "+"} {hallSlotName(at)}
+          </button>
+        ))}
       </div>
       {picked && sel !== null && (
         <div className="mt-2 flex gap-2">

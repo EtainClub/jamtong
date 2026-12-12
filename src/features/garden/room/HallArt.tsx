@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import type { Species } from "../types";
+import { josa } from "../rules";
 import { FURNITURE_BY_ID } from "./catalog";
 import { isoGeom } from "./IsoRoom";
 import { itemName } from "./RoomArt";
@@ -10,244 +11,112 @@ import { ART_H, CELL, ItemArt, ROOM_COLORS as C, weatherAt } from "./RoomSvg";
 import { HALL_SLOTS, hallAt, keyboardKeys, type HallItem, type RoomData } from "./rules";
 
 /**
- * 복도 — 방과 방 사이의 작은 갤러리(방 늘리기). 한 점 투시로 그린다: 왼쪽 벽·막다른 벽·오른쪽 벽에 거는 자리 여덟(HALL_SLOTS).
+ * 복도 — 방과 방 사이의 둥근 갤러리(방 늘리기). CSS 3D로 짓고, 옆으로 밀거나 스크롤해서 벽을 따라 걷는다.
  *
- * ★ 크기는 같은 넓이의 방(isoGeom)과 같다 — 방과 복도를 오가도 그림 높이가 출렁이지 않는다.
- * ★ 자리 at: 0–2 왼쪽 벽(앞 → 안), 3–4 막다른 벽(왼 → 오), 5–7 오른쪽 벽(안 → 앞). 화면 왼쪽에서 오른쪽으로 읽힌다.
- * ★ 옆벽의 그림은 정면 그림(ItemArt)을 벽면에 기울여 붙인다(아핀 근사). 자세히 보려면 눌러서 시트를 연다.
- * ★ 색은 방 그림처럼 그림 안의 색이다(밤 갤러리 — 어두운 벽에 따뜻한 조명). 테마를 따르지 않는다.
+ * ★ 둥근 방의 벽(반지름 R) 안쪽, 벽 가까이에 서서 벽을 따라 앞을 본다. 벽이 오목해서 왼쪽 앞의 그림은 크게 기울고,
+ *   멀어질수록 작게 마주 보인다. 걷기 = 세계를 둥근 방 한가운데로 돌리기 — 한 프레임에 세계 상자 하나의 transform만 바꾼다.
+ *   처음에는 굽은 복도(양쪽 벽)로 지었는데, 안쪽 벽이 볼록해서 그 벽의 그림이 옆으로 눕다시피 보였다(2026-12-12).
+ * ★ 벽 위의 차례(벽 각도, 도): 들어온 문(0°) · 그림 여덟(20°–160°) · 다음 방 문(180°). 나머지 벽은 비어 있다.
+ * ★ 길이는 모두 cqw(복도 그림 너비의 1/100) — 화면 폭이 달라도 같은 그림이다. 원근도 cqw.
+ * ★ 걸음은 목표(target)로 미끄러진다 — 끌기·스크롤·화살표 키가 목표를 옮기고, 손을 떼면 던진 속도만큼 더 간다.
+ *   끝에서 더 밀거나 문을 누르면 옆 방으로 간다(onLeave). 움직임 줄이기 설정이면 미끄러지지 않고 바로 간다.
+ * ★ 카메라 뒤로 넘어간 판은 감춘다 — 원근의 뒤쪽에 놓인 판은 브라우저마다 다르게 그린다.
+ * ★ 그림은 정면 그림(ItemArt)을 액자 안에 그대로 넣는다. 기울임은 CSS 3D가 한다.
  */
 
-/** 막다른 벽의 깊이(q). 1이 화면 끝(가장 가까운 단면)이고, 작을수록 멀다. */
-const BACK = 0.34;
-/** 옆벽의 칸 — 가까운 것부터 [앞 q, 안 q]. */
-const BAYS: ReadonlyArray<readonly [number, number]> = [[0.97, 0.75], [0.69, 0.53], [0.48, 0.39]];
-/** 옆벽에 거는 높이(벽 높이에 대한 비율, 0 바닥 → 1 천장). */
-const BAND = { top: 0.7, bottom: 0.34 } as const;
+/** 원근(카메라와 화면 사이). */
+const P = 70;
+/** 둥근 방의 반지름. 카메라는 한가운데에서 CAM만큼, 벽을 따라 보는 방향보다 GAZE만큼 안쪽을 본다. */
+const R = 100;
+const CAM = 78;
+const GAZE = 0.45;
+/** 카메라에서 본 둥근 방 한가운데 — 오른쪽(CX)과 앞(CF). */
+const CX = CAM * Math.cos(GAZE);
+const CF = CAM * Math.sin(GAZE);
+/** 천장·바닥의 높이(눈높이 0, 아래가 +). */
+const CEIL = -40;
+const FLOOR = 28;
+/** 그림의 크기와 가운데 높이. */
+const FW = 22;
+const FH = 28;
+const FY = -5;
+/** 벽 위의 자리(도) — 들어온 문, 그림 여덟, 다음 방 문. */
+const DOOR_IN = 0;
+const SLOT_DEG = Array.from({ length: HALL_SLOTS }, (_, at) => 20 * (at + 1));
+const DOOR_OUT = 180;
+/** 걸음(도) — 벽 각도 a는 화면에서 walk − a에 보인다. 화면 한가운데가 약 126°. */
+const WALK_MIN = 192;
+const WALK_MAX = 306;
+/** 벽 조각의 폭(도)과 지을 범위. */
+const PIECE = 6;
+const WALL_FROM = -24;
+const WALL_TO = 264;
+/** 끝에서 이만큼(도) 더 밀면 옆 방으로 간다. */
+const LEAVE_PUSH = 36;
 
-const HALL = {
-  wall: "#41385a",
-  wallFar: "#2c2640",
-  wainscot: "#2b2538",
-  trim: "#c99a5b",
-  ceiling: "#221d30",
-  floor: "#8a5a35",
-  floorFar: "#4a301d",
-  board: "#6e4529",
-  runner: "#8f3a3f",
-  runnerEdge: "#d9b46a",
-  glow: "#ffd98a",
-  lamp: "#1a1626",
-  plaque: "#e9d9b8",
-} as const;
+const RAD = Math.PI / 180;
 
-type Pt = [number, number];
-
-export interface HallGeom {
-  W: number;
-  H: number;
-  cx: number;
-  cy: number;
-  /** 옆벽의 점 — q(깊이), h(높이 비율). */
-  side: (wall: "L" | "R", q: number, h: number) => Pt;
-  /** 막다른 벽 [왼, 위, 오, 아래]. */
-  back: { x0: number; y0: number; x1: number; y1: number };
+/** 자리 이름(화면 읽기·꾸미기). */
+export function hallSlotName(at: number): string {
+  return `${at + 1}번 자리`;
 }
 
-export function hallGeom(size: number): HallGeom {
-  const { W, H } = isoGeom(size);
-  const cx = W / 2;
-  const cy = H * 0.46;
-  const side = (wall: "L" | "R", q: number, h: number): Pt => [wall === "L" ? cx - cx * q : cx + cx * q, cy + ((1 - h) * H - cy) * q];
-  const [x0, y0] = side("L", BACK, 1);
-  const [x1, y1] = side("R", BACK, 0);
-  return { W, H, cx, cy, side, back: { x0, y0, x1, y1 } };
+const u = (n: number) => `${n.toFixed(3)}cqw`;
+
+/** 둥근 방 한가운데에서 r만큼, 벽 각도 a에 판을 세운다. face는 판이 보는 쪽. 판의 가운데가 그 점이다. */
+function placeAt(a: number, r: number, y: number, face: string): string {
+  return `translate3d(${u(CX)}, ${u(y)}, ${u(P - CF)}) rotateY(${(-a).toFixed(3)}deg) translate3d(${u(r)}, 0, 0) ${face} translate(-50%, -50%)`;
 }
 
-/** 자리 at가 어느 벽의 몇째 칸인가. */
-function slotPlace(at: number): { wall: "L" | "R"; bay: number } | { wall: "B"; i: 0 | 1 } {
-  if (at <= 2) return { wall: "L", bay: at };
-  if (at <= 4) return { wall: "B", i: (at - 3) as 0 | 1 };
-  return { wall: "R", bay: 7 - at };
+/** 세계를 돌린다 — 걸음 walk(도). bob은 걸음의 끄덕임. */
+function worldAt(walk: number, bob: number): string {
+  return `translate3d(${u(CX)}, ${u(bob)}, ${u(P - CF)}) rotateY(${walk.toFixed(3)}deg) translate3d(${u(-CX)}, 0, ${u(CF - P)})`;
 }
+
+/** 벽 각도 a의 점이 카메라 앞으로 얼마나 떨어져 있나 — 음수면 카메라 뒤. */
+function ahead(a: number, walk: number): number {
+  return CF + R * Math.sin((walk - a) * RAD);
+}
+
+interface Piece {
+  key: string;
+  /** 벽 위의 각도(도). 바닥·천장은 null(늘 보인다). */
+  a: number | null;
+  className: string;
+  style: CSSProperties;
+  body?: ReactNode;
+}
+
+const FACE_IN = "rotateY(-90deg)";
+
+/** 벽·바닥·천장. 벽은 PIECE도씩 자르고, 바닥·천장은 둥근 판 하나. */
+function shellPieces(): Piece[] {
+  const out: Piece[] = [];
+  const width = 2 * R * Math.sin((PIECE / 2) * RAD) + 0.6;
+  for (let a = WALL_FROM; a < WALL_TO; a += PIECE) {
+    out.push({ key: `w${a}`, a: a + PIECE / 2, className: "garden-hall-piece garden-hall-wall", style: { width: u(width), height: u(FLOOR - CEIL), transform: placeAt(a + PIECE / 2, R, (FLOOR + CEIL) / 2, FACE_IN) } });
+  }
+  const disk = (y: number) => `translate3d(${u(CX)}, ${u(y)}, ${u(P - CF)}) rotateX(90deg) translate(-50%, -50%)`;
+  out.push(
+    { key: "floor", a: null, className: "garden-hall-piece garden-hall-floor", style: { width: u(2 * R), height: u(2 * R), transform: disk(FLOOR) } },
+    { key: "ceiling", a: null, className: "garden-hall-piece garden-hall-ceiling", style: { width: u(2 * R), height: u(2 * R), transform: disk(CEIL) } },
+  );
+  return out;
+}
+
+const SHELL = shellPieces();
 
 /** 정면 그림의 칸 수(가구표 size). 전시품은 1. */
 const cellsOf = (it: string) => FURNITURE_BY_ID.get(it)?.size ?? 1;
 
-/** 막다른 벽의 자리 상자(정면). */
-function backBox(g: HallGeom, i: 0 | 1, it?: string): { x: number; y: number; w: number; h: number } {
-  const { x0, y0, x1, y1 } = g.back;
-  const bw = x1 - x0;
-  const bh = y1 - y0;
-  const h = bh * 0.46;
-  const w = Math.min(bw * 0.42, (h * (it ? cellsOf(it) : 1) * CELL) / ART_H);
-  const cx = x0 + bw * (i === 0 ? 0.27 : 0.73);
-  return { x: cx - w / 2, y: y0 + bh * 0.24, w, h };
+/** 방 그림과 같은 가로세로 비 — 방과 복도를 오가도 높이가 출렁이지 않는다. */
+function hallAspect(size: number): string {
+  const { W, H } = isoGeom(size);
+  return `${W} / ${H}`;
 }
 
-/** 자리의 네 꼭짓점(화면 위 왼쪽부터 시계 방향). 옆벽은 투시로 기운 사다리꼴. */
-export function slotQuad(g: HallGeom, at: number, it?: string): Pt[] {
-  const s = slotPlace(at);
-  if (s.wall === "B") {
-    const b = backBox(g, s.i, it);
-    return [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y + b.h], [b.x, b.y + b.h]];
-  }
-  const [qn, qf] = BAYS[s.bay];
-  const near = (h: number) => g.side(s.wall, qn, h);
-  const far = (h: number) => g.side(s.wall, qf, h);
-  return s.wall === "L"
-    ? [near(BAND.top), far(BAND.top), far(BAND.bottom), near(BAND.bottom)]
-    : [far(BAND.top), near(BAND.top), near(BAND.bottom), far(BAND.bottom)];
-}
-
-/** 자리의 화면 상자(누름 단추). */
-export function slotBox(g: HallGeom, at: number, it?: string): { x: number; y: number; w: number; h: number } {
-  const q = slotQuad(g, at, it);
-  const xs = q.map((p) => p[0]);
-  const ys = q.map((p) => p[1]);
-  return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
-}
-
-/** 정면 그림(w0 × ART_H)을 자리에 붙이는 행렬. 옆벽은 위 변을 따라 기울이고 높이는 앞·안의 가운데로 맞춘다. */
-function artMatrix(g: HallGeom, at: number, it: string): string {
-  const w0 = cellsOf(it) * CELL;
-  const [tl, tr, br, bl] = slotQuad(g, at, it);
-  const a = (tr[0] - tl[0]) / w0;
-  const b = (tr[1] - tl[1]) / w0;
-  const d = ((bl[1] - tl[1]) + (br[1] - tr[1])) / 2 / ART_H;
-  const f = (n: number) => n.toFixed(3);
-  return `matrix(${f(a)} ${f(b)} 0 ${f(d)} ${f(tl[0])} ${f(tl[1] + ((bl[1] - tl[1]) - d * ART_H) / 2)})`;
-}
-
-const pts = (list: Pt[]) => list.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
-const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-
-export function HallSvg({
-  room,
-  g: hall,
-  byId,
-  now,
-  label,
-  selected,
-  editing,
-}: {
-  room: RoomData;
-  g: number;
-  byId: ReadonlyMap<string, Species>;
-  now: number;
-  label: string;
-  /** 꾸미기: 고른 자리. */
-  selected?: number | null;
-  /** 꾸미기: 빈자리를 점선으로. */
-  editing?: boolean;
-}) {
-  const uid = useId().replace(/:/g, "");
-  const g = hallGeom(room.size);
-  const { W, H, side, back } = g;
-  const weather = weatherAt(now);
-  const L = (q: number, h: number) => side("L", q, h);
-  const R = (q: number, h: number) => side("R", q, h);
-
-  // 바닥 판자 — 막다른 벽 아래 변에서 화면 아래 변으로 모이는 선.
-  const boards: ReactNode[] = [];
-  for (let i = 1; i < 10; i++) {
-    const t = i / 10;
-    boards.push(<line key={`b${i}`} x1={back.x0 + (back.x1 - back.x0) * t} y1={back.y1} x2={W * t} y2={H} />);
-  }
-  for (const q of [0.42, 0.52, 0.66, 0.86]) {
-    const [x0, y] = L(q, 0);
-    boards.push(<line key={`q${q}`} x1={x0} y1={y} x2={R(q, 0)[0]} y2={y} />);
-  }
-  // 가운데 깔개 — 폭은 복도의 0.42.
-  const runner = (q: number): [Pt, Pt] => [lerp(L(q, 0), R(q, 0), 0.29), lerp(L(q, 0), R(q, 0), 0.71)];
-  const [rn0, rn1] = runner(1);
-  const [rf0, rf1] = runner(BACK);
-
-  const lights: ReactNode[] = [];
-  const items: ReactNode[] = [];
-  const empties: ReactNode[] = [];
-  for (let at = 0; at < HALL_SLOTS; at++) {
-    const h = hallAt(room, hall, at);
-    const q = slotQuad(g, at, h?.it);
-    const top = lerp(q[0], q[1], 0.5);
-    const width = Math.abs(q[1][0] - q[0][0]);
-    const height = (q[3][1] - q[0][1] + q[2][1] - q[1][1]) / 2;
-    if (h) {
-      // 그림 위의 조명 — 벽에 번지는 빛과 천장의 작은 등.
-      lights.push(
-        <g key={`l${at}`}>
-          <ellipse cx={top[0]} cy={top[1] + height * 0.15} rx={Math.max(width * 0.95, 8)} ry={height * 0.8} fill={`url(#${uid}-glow)`} />
-          <rect x={top[0] - Math.max(width * 0.18, 2)} y={top[1] - height * 0.42} width={Math.max(width * 0.36, 4)} height={Math.max(height * 0.07, 2)} rx="1" fill={HALL.lamp} />
-        </g>,
-      );
-      const bottom = lerp(q[3], q[2], 0.5);
-      items.push(
-        <g key={`i${at}`}>
-          <g transform={artMatrix(g, at, h.it)}>
-            <ItemArt it={h.it} shown={room.shown} keys={keyboardKeys(room)} byId={byId} w={cellsOf(h.it) * CELL} h={ART_H} weather={weather} rainbow={`url(#${uid}-rainbow)`} />
-          </g>
-          {/* 이름표 자리 — 글은 HTML(화면 읽기)에 있다. */}
-          <rect x={bottom[0] - width * 0.2} y={bottom[1] + height * 0.08} width={width * 0.4} height={Math.max(height * 0.05, 1.5)} fill={HALL.plaque} opacity=".7" />
-        </g>,
-      );
-    } else if (editing) {
-      empties.push(
-        <g key={`e${at}`}>
-          <polygon points={pts(q)} fill="#ffffff10" stroke="#ffffffa0" strokeWidth="1.2" strokeDasharray="4 3" />
-          <text x={(q[0][0] + q[2][0]) / 2} y={(q[0][1] + q[2][1]) / 2 + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#ffffffc0">+</text>
-        </g>,
-      );
-    }
-  }
-  const pick = selected !== null && selected !== undefined ? slotQuad(g, selected, hallAt(room, hall, selected)?.it) : null;
-
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="garden-room-art">
-      <defs>
-        <radialGradient id={`${uid}-glow`}>
-          <stop offset="0" stopColor={HALL.glow} stopOpacity=".55" />
-          <stop offset=".6" stopColor={HALL.glow} stopOpacity=".16" />
-          <stop offset="1" stopColor={HALL.glow} stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`${uid}-wall-l`} x1="0" x2="1">
-          <stop offset="0" stopColor={HALL.wall} />
-          <stop offset="1" stopColor={HALL.wallFar} />
-        </linearGradient>
-        <linearGradient id={`${uid}-wall-r`} x1="1" x2="0">
-          <stop offset="0" stopColor={HALL.wall} />
-          <stop offset="1" stopColor={HALL.wallFar} />
-        </linearGradient>
-        <linearGradient id={`${uid}-floor`} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor={HALL.floor} />
-          <stop offset="1" stopColor={HALL.floorFar} />
-        </linearGradient>
-        <linearGradient id={`${uid}-rainbow`} x1="0" x2="1">
-          {[C.red, C.orange, C.yellow, C.green, C.skyD, C.purple].map((c, i) => <stop key={c} offset={i / 5} stopColor={c} />)}
-        </linearGradient>
-      </defs>
-      <g stroke={C.ink} strokeWidth="1.2" strokeLinejoin="round">
-        <polygon points={pts([[0, 0], [W, 0], [back.x1, back.y0], [back.x0, back.y0]])} fill={HALL.ceiling} />
-        <polygon points={pts([L(1, 0), L(1, 1), L(BACK, 1), L(BACK, 0)])} fill={`url(#${uid}-wall-l)`} />
-        <polygon points={pts([R(1, 0), R(1, 1), R(BACK, 1), R(BACK, 0)])} fill={`url(#${uid}-wall-r)`} />
-        <polygon points={pts([L(1, 0), R(1, 0), R(BACK, 0), L(BACK, 0)])} fill={`url(#${uid}-floor)`} />
-        <rect x={back.x0} y={back.y0} width={back.x1 - back.x0} height={back.y1 - back.y0} fill={HALL.wallFar} />
-        {/* 징두리 — 벽 아래 띠와 몰딩. */}
-        <polygon points={pts([L(1, 0), L(1, 0.2), L(BACK, 0.2), L(BACK, 0)])} fill={HALL.wainscot} />
-        <polygon points={pts([R(1, 0), R(1, 0.2), R(BACK, 0.2), R(BACK, 0)])} fill={HALL.wainscot} />
-        <rect x={back.x0} y={back.y1 - (back.y1 - back.y0) * 0.2} width={back.x1 - back.x0} height={(back.y1 - back.y0) * 0.2} fill={HALL.wainscot} />
-      </g>
-      <g stroke={HALL.trim} strokeWidth="1.2" fill="none" opacity=".8">
-        <polyline points={pts([L(1, 0.2), L(BACK, 0.2), R(BACK, 0.2), R(1, 0.2)])} />
-        <polyline points={pts([L(1, 0.94), L(BACK, 0.94), R(BACK, 0.94), R(1, 0.94)])} />
-      </g>
-      <g stroke={HALL.board} strokeWidth="1" opacity=".7">{boards}</g>
-      <polygon points={pts([rn0, rn1, rf1, rf0])} fill={HALL.runner} stroke={HALL.runnerEdge} strokeWidth="1.2" />
-      {lights}
-      {items}
-      {empties}
-      {pick && <polygon points={pts(pick)} fill={C.orange} fillOpacity=".18" stroke={C.orange} strokeWidth="2" strokeDasharray="5 3" pointerEvents="none" />}
-    </svg>
-  );
+function reducedMotion(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 /** 방 장부의 놓인 것 모양으로 — 방 물건 시트(RoomItemSheet)가 복도에 건 것도 그대로 연다. */
@@ -255,9 +124,16 @@ export function hallPlaced(h: HallItem) {
   return { it: h.it, pos: { wall: "R" as const, a: 0, z: 0 } };
 }
 
+const clampWalk = (w: number) => Math.max(WALK_MIN, Math.min(WALK_MAX, w));
+
+/** 이 자리를 보기 좋은 걸음 — 그림이 화면 가운데보다 조금 왼쪽에. */
+function viewWalk(at: number): number {
+  return clampWalk(SLOT_DEG[at] + 132);
+}
+
 /**
- * 복도 화면 — 그림과 누름 단추. 보기에서는 건 것만 눌리고, 꾸미기(onSlot)에서는 여덟 자리가 모두 눌린다.
- * overlay는 그림 위에 겹치는 것(방을 오가는 화살표).
+ * 복도 화면 — 걸어 다니는 3D 갤러리와 누름 단추(그림이 곧 단추다).
+ * 보기에서는 건 것만 눌리고, 꾸미기(onSlot)에서는 여덟 자리가 모두 눌린다. 고른 자리(selected)가 바뀌면 그 앞으로 걸어간다.
  */
 export function HallScene({
   room,
@@ -271,6 +147,8 @@ export function HallScene({
   onSlot,
   overlay,
   emptyText,
+  enter = "start",
+  onLeave,
 }: {
   room: RoomData;
   g: number;
@@ -284,49 +162,271 @@ export function HallScene({
   overlay?: ReactNode;
   /** 아무것도 걸리지 않은 복도의 한 줄. */
   emptyText?: string;
+  /** 어느 문으로 들어왔나 — start면 들어온 문에서, end면 다음 방 문 앞에서 걷기 시작한다. */
+  enter?: "start" | "end";
+  /** 끝에서 더 밀었거나 문을 눌렀다 — 1이면 다음 방, -1이면 앞 방. */
+  onLeave?: (dir: 1 | -1) => void;
 }) {
-  const geom = hallGeom(room.size);
-  const { W, H } = geom;
+  const uid = useId().replace(/:/g, "");
   const editing = Boolean(onSlot);
-  const pct = (b: { x: number; y: number; w: number; h: number }) => {
-    const w = Math.max(b.w, 24);
-    const h = Math.max(b.h, 28);
-    return { left: `${((b.x - (w - b.w) / 2) / W) * 100}%`, top: `${((b.y - (h - b.h) / 2) / H) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / H) * 100}%` };
-  };
+  const weather = weatherAt(now);
+  const stage = useRef<HTMLDivElement>(null);
+  const world = useRef<HTMLDivElement>(null);
+  const pieces = useRef<Array<HTMLElement | null>>([]);
+  const angles = useRef<Array<number | null>>([]);
+  const leave = useRef(onLeave);
+  useEffect(() => {
+    leave.current = onLeave;
+  });
+  /** 걸음 — 지금(at), 목표(target), 끝에서 더 민 만큼(push). 문으로 들어서며 시작한다. */
+  const walk = useRef({
+    at: enter === "end" ? WALK_MAX + 24 : WALK_MIN - 24,
+    target: enter === "end" ? WALK_MAX - 6 : WALK_MIN + 6,
+    push: 0,
+    raf: 0,
+    last: 0,
+    shown: [] as boolean[],
+  });
+
   const hung = (room.hall ?? []).filter((h) => h.g === g);
+
+  /** 지금 걸음대로 세계를 돌리고, 카메라 뒤로 넘어간 판을 감춘다(바뀐 것만 만진다). */
+  const paint = (bob: number) => {
+    const w = walk.current;
+    if (world.current) world.current.style.transform = worldAt(w.at, bob);
+    angles.current.forEach((a, i) => {
+      const show = a === null || ahead(a, w.at) > 5;
+      if (w.shown[i] === show) return;
+      w.shown[i] = show;
+      const el = pieces.current[i];
+      if (el) el.style.visibility = show ? "visible" : "hidden";
+    });
+  };
+  // 그리기 — 목표에 닿을 때까지만 돈다(멈춰 있으면 쉰다).
+  const frame = useRef<(t: number) => void>(() => {});
+  useEffect(() => {
+    frame.current = (t: number) => {
+      const w = walk.current;
+      const dt = w.last ? Math.min(64, t - w.last) : 16;
+      w.last = t;
+      const before = w.at;
+      w.at += (w.target - w.at) * (1 - Math.exp(-dt / 160));
+      if (Math.abs(w.target - w.at) < 0.02) w.at = w.target;
+      const speed = Math.abs(w.at - before) / dt;
+      paint(Math.sin(w.at * 0.5) * Math.min(1, speed * 8) * 0.45);
+      w.raf = w.at === w.target ? 0 : requestAnimationFrame(frame.current);
+      if (!w.raf) w.last = 0;
+    };
+  });
+  const kick = () => {
+    const w = walk.current;
+    if (reducedMotion()) w.at = w.target;
+    if (!w.raf) w.raf = requestAnimationFrame((t) => frame.current(t));
+  };
+  const go = (to: number) => {
+    walk.current.target = clampWalk(to);
+    kick();
+  };
+  /** 걸음을 dv(도)만큼 — 끝에서 더 밀면 쌓였다가 옆 방으로 간다. */
+  const step = (dv: number) => {
+    const w = walk.current;
+    const to = w.target + dv;
+    if ((to > WALK_MAX && dv > 0) || (to < WALK_MIN && dv < 0)) {
+      w.push += Math.abs(dv);
+      if (w.push > LEAVE_PUSH && leave.current) {
+        w.push = 0;
+        leave.current(dv > 0 ? 1 : -1);
+        return;
+      }
+    } else w.push = 0;
+    go(to);
+  };
+
+  // 처음 — 문으로 걸어 들어온다.
+  useEffect(() => {
+    kick();
+    const w = walk.current;
+    return () => {
+      cancelAnimationFrame(w.raf);
+      // 개발 모드는 효과를 두 번 붙인다 — 번호를 비워야 다시 붙일 때 걸음이 돈다.
+      w.raf = 0;
+      w.last = 0;
+    };
+  }, []);
+
+  // 고른 자리 앞으로 걸어간다(꾸미기의 자리 표).
+  useEffect(() => {
+    if (selected !== null && selected !== undefined) go(viewWalk(selected));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
+
+  // 스크롤로 걷는다 — 끝에 닿으면 놓아서 화면이 넘어가게(세로 스크롤만). 가로 스크롤은 늘 걷는다.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      const d = (horizontal ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 16 : 1) * 0.06;
+      const w = walk.current;
+      if (!horizontal && ((d > 0 && w.target >= WALK_MAX) || (d < 0 && w.target <= WALK_MIN))) return;
+      e.preventDefault();
+      step(d);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // 끌기 — 왼쪽으로 끌면 앞으로. 조금이라도 끌었으면 뒤따르는 누르기(그림 열기)는 버린다.
+  const drag = useRef<{ id: number; x: number; from: number; moved: boolean; v: number; t: number } | null>(null);
+  const dragged = useRef(false);
+  /** 화면 폭만큼 끌면 걷는 각(도). */
+  const perPx = () => 80 / Math.max(1, stage.current?.clientWidth ?? 360);
+
+  const frames: Piece[] = [];
+  for (let at = 0; at < HALL_SLOTS; at++) {
+    const h = hallAt(room, g, at);
+    if (!h && !editing) continue;
+    const a = SLOT_DEG[at];
+    const active = h && onItem && (isItemActive ? isItemActive(h) : true);
+    const name = h ? itemName(h.it, room, byId) : "";
+    const w0 = h ? cellsOf(h.it) * CELL : CELL;
+    const art = h ? (
+      <svg viewBox={`0 0 ${w0} ${ART_H}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true" className="garden-hall-art">
+        <defs>
+          <linearGradient id={`${uid}-rb${at}`} x1="0" x2="1">
+            {[C.red, C.orange, C.yellow, C.green, C.skyD, C.purple].map((c, i) => <stop key={c} offset={i / 5} stopColor={c} />)}
+          </linearGradient>
+        </defs>
+        <ItemArt it={h.it} shown={room.shown} keys={keyboardKeys(room)} byId={byId} w={w0} h={ART_H} weather={weather} rainbow={`url(#${uid}-rb${at})`} />
+      </svg>
+    ) : (
+      <span aria-hidden="true" className="garden-hall-plus">+</span>
+    );
+    const canvasClass = `garden-hall-canvas${h ? "" : " is-empty"}${selected === at ? " is-picked" : ""}`;
+    frames.push({
+      key: `slot${at}`,
+      a,
+      className: "garden-hall-piece garden-hall-frame",
+      style: { width: u(FW), height: u(FH), transform: placeAt(a, R - 0.6, FY, FACE_IN) },
+      body: (
+        <>
+          {h && <span aria-hidden="true" className="garden-hall-glow" />}
+          {h && <span aria-hidden="true" className="garden-hall-lamp" />}
+          {editing ? (
+            <button type="button" className={canvasClass} aria-pressed={selected === at} aria-label={`복도 ${hallSlotName(at)}${h ? ` · ${name}` : " · 비었어요"}`} onClick={() => onSlot!(at)}>
+              {art}
+            </button>
+          ) : active ? (
+            <button type="button" className={canvasClass} aria-label={`${name} · 복도 ${hallSlotName(at)} · 눌러서 자세히 보기`} onClick={() => onItem!(h!)}>
+              {art}
+            </button>
+          ) : (
+            <span className={canvasClass} role="img" aria-label={`${name} · 복도 ${hallSlotName(at)}`}>{art}</span>
+          )}
+          <span aria-hidden="true" className="garden-hall-label">{h ? name : hallSlotName(at)}</span>
+        </>
+      ),
+    });
+  }
+  const door = (a: number, dir: 1 | -1, to: string): Piece => ({
+    key: `door${dir}`,
+    a,
+    className: "garden-hall-piece garden-hall-doorway",
+    style: { width: u(26), height: u(44), transform: placeAt(a, R - 0.4, FLOOR - 22, FACE_IN) },
+    body: (
+      <button type="button" className="garden-hall-door" tabIndex={onLeave ? 0 : -1} onClick={() => onLeave?.(dir)} aria-label={`${josa(to, "으로")} 들어가기`}>
+        <span aria-hidden="true">{dir > 0 ? `${to} →` : `← ${to}`}</span>
+      </button>
+    ),
+  });
+  const all = [...SHELL, door(DOOR_IN, -1, `방 ${g + 1}`), ...frames, door(DOOR_OUT, 1, `방 ${g + 2}`)];
+  const angleList = all.map((p) => p.a);
+  // 그린 뒤 칠하기 전에 — 판 목록이 바뀌었을 수 있다(꾸미기에서 그림을 걸었다). 감춤을 처음부터 다시 맞춘다.
+  useLayoutEffect(() => {
+    angles.current = angleList;
+    walk.current.shown = [];
+    paint(0);
+  });
+
   return (
     <div className="garden-room-scroll">
-      <div className={`garden-room garden-hall ${editing ? "is-editing" : ""}`} style={{ aspectRatio: `${W} / ${H}` }}>
-        <HallSvg room={room} g={g} byId={byId} now={now} label={label} selected={selected} editing={editing} />
-        {editing
-          ? Array.from({ length: HALL_SLOTS }, (_, at) => {
-              const h = hallAt(room, g, at);
-              return (
-                <button
-                  key={`slot-${at}`}
-                  type="button"
-                  onClick={() => onSlot!(at)}
-                  aria-pressed={selected === at}
-                  aria-label={`복도 자리 ${at + 1}${h ? ` · ${itemName(h.it, room, byId)}` : " · 비었어요"}`}
-                  className={`garden-room-item ${selected === at ? "is-picked" : ""}`}
-                  style={pct(slotBox(geom, at, h?.it))}
-                />
-              );
-            })
-          : onItem &&
-            hung
-              .filter((h) => (isItemActive ? isItemActive(h) : true))
-              .map((h) => (
-                <button
-                  key={`hit-${h.at}-${h.it}`}
-                  type="button"
-                  onClick={() => onItem(h)}
-                  aria-label={`${itemName(h.it, room, byId)} · 복도 ${h.at <= 2 ? "왼쪽 벽" : h.at <= 4 ? "막다른 벽" : "오른쪽 벽"} · 눌러서 자세히 보기`}
-                  className="garden-room-item"
-                  style={pct(slotBox(geom, h.at, h.it))}
-                />
-              ))}
+      <div className={`garden-room garden-hall ${editing ? "is-editing" : ""}`} style={{ aspectRatio: hallAspect(room.size) }}>
+        <div
+          ref={stage}
+          className="garden-hall-stage"
+          role="group"
+          tabIndex={0}
+          aria-label={`${label} — 옆으로 밀거나 스크롤하거나 화살표 키로 걸어요`}
+          onKeyDown={(e) => {
+            const d = { ArrowRight: 14, ArrowUp: 14, ArrowLeft: -14, ArrowDown: -14 }[e.key];
+            if (d === undefined || e.target !== e.currentTarget) return;
+            e.preventDefault();
+            step(d);
+          }}
+          onPointerDown={(e) => {
+            if (e.button !== 0) return;
+            dragged.current = false;
+            drag.current = { id: e.pointerId, x: e.clientX, from: walk.current.target, moved: false, v: 0, t: performance.now() };
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d || d.id !== e.pointerId) return;
+            const dx = e.clientX - d.x;
+            if (!d.moved) {
+              if (Math.abs(dx) < 6) return;
+              d.moved = true;
+              dragged.current = true;
+              // 잡아 두면 손가락이 그림 밖으로 나가도 따라간다. 이미 떼어진 포인터면 브라우저가 거절한다 — 잡지 않아도 걷기는 된다.
+              if (e.currentTarget.hasPointerCapture(e.pointerId) === false) {
+                try {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                } catch (error) {
+                  console.warn("[hall] 포인터를 잡지 못했다", error);
+                }
+              }
+              e.currentTarget.classList.add("is-dragging");
+            }
+            const t = performance.now();
+            const dv = d.from - dx * perPx() - walk.current.target;
+            d.v = dv / Math.max(1, t - d.t);
+            d.t = t;
+            step(dv);
+          }}
+          onPointerUp={(e) => {
+            const d = drag.current;
+            drag.current = null;
+            e.currentTarget.classList.remove("is-dragging");
+            if (d?.moved) go(walk.current.target + Math.max(-30, Math.min(30, d.v * 240)));
+            // 끌기 뒤의 누르기는 바로 이어서 온다. 오지 않는 브라우저(긴 터치 끌기)도 있어 한 바퀴 뒤에 지운다 — 남아 있으면 다음 누르기를 삼킨다.
+            window.setTimeout(() => { dragged.current = false; }, 0);
+          }}
+          onPointerCancel={(e) => {
+            drag.current = null;
+            e.currentTarget.classList.remove("is-dragging");
+          }}
+          onClickCapture={(e) => {
+            if (!dragged.current) return;
+            dragged.current = false;
+            e.stopPropagation();
+            e.preventDefault();
+          }}
+        >
+          <div ref={world} className="garden-hall-world">
+            {all.map((p, i) => (
+              <div key={p.key} ref={(el) => { pieces.current[i] = el; }} className={p.className} style={p.style}>
+                {p.body}
+              </div>
+            ))}
+          </div>
+          <div aria-hidden="true" className="garden-hall-shade" />
+        </div>
         {!editing && hung.length === 0 && emptyText && <p className="garden-hall-empty">{emptyText}</p>}
+        <p aria-hidden="true" className="garden-hall-hint">
+          옆으로 밀어 걸어요
+          <br />
+          {editing ? "자리를 눌러 골라요" : "그림을 누르면 자세히"}
+        </p>
         {overlay}
       </div>
     </div>
