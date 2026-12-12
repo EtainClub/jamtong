@@ -15,7 +15,7 @@ import { FurnitureStory } from "../room/FurnitureStory";
 import { STORY_COLLECTIONS, STORY_LABEL, STORY_SOURCES, type StoryCollection } from "../room/stories";
 import { activityOf } from "../room/activities";
 import { FurnitureIcon, RoomScene } from "../room/RoomArt";
-import { firstOpenSpot, hasSurface, nextRoomSize, OWN_MAX, ROOM_SIZES, onSale, stowedCount, weekLeft, weeklyPicks, type BuyRefusal } from "../room/rules";
+import { ANNEX_PRICES, firstOpenSpot, HALL_SLOTS, hasSurface, nextAnnexPrice, nextRoomSize, OWN_MAX, ROOM_SIZES, roomCount, onSale, stowedCount, weekLeft, weeklyPicks, type BuyRefusal } from "../room/rules";
 import { GACHA_ID } from "../slot/rules";
 import { SELL_RATE, sellPrice } from "../slot/gift";
 import { useGarden, type GardenData } from "../store";
@@ -57,10 +57,12 @@ export function RoomShop({
 }) {
   const [collection, setCollection] = useState<StoryCollection | "all">("all");
   const [open, setOpen] = useState<string | null>(null);
-  const { buyFurniture, upgradeRoom, applySurface } = useGarden.getState();
+  const { buyFurniture, upgradeRoom, applySurface, buyAnnex } = useGarden.getState();
   const room = data.room;
   const weekly = weeklyPicks(now);
   const next = nextRoomSize(room);
+  const annexPrice = nextAnnexPrice(room);
+  const rooms = roomCount(room);
   const surface = (f: Furniture) => f.kind === "wallpaper" || f.kind === "flooring";
 
   const buy = (id: string) => {
@@ -127,7 +129,7 @@ export function RoomShop({
         <ExpandBanner
           icon="🏠"
           title="방 넓히기"
-          sub={`${ROOM_SIZES[room.size].label} → ${next.label} · 벽 ${next.width}칸, 바닥 ${next.width * 2}칸`}
+          sub={`${ROOM_SIZES[room.size].label} → ${next.label} · 벽 ${next.width}칸, 바닥 ${next.width * 2}칸${rooms > 1 ? ` · 방 ${rooms}개가 함께 넓어져요` : ""}`}
           price={next.price}
           wallet={data.jam}
           onBuy={() => {
@@ -135,6 +137,23 @@ export function RoomShop({
             gardenFeedback("reward");
             track("shop_buy", { cat: "furniture" });
             say(`🏠 ${next.label}이 되었어요`);
+          }}
+        />
+      )}
+
+      {cat === "furniture" && annexPrice !== null && (
+        // 방 늘리기 — 지금 방과 같은 크기의 방 하나와, 방 사이를 잇는 복도(벽걸이 여덟 자리)가 생긴다(room/rules.ts의 ANNEX_PRICES).
+        <ExpandBanner
+          icon="🚪"
+          title={`방 늘리기 · ${rooms + 1}번째 방`}
+          sub={`지금 방과 같은 크기의 방 하나와, 벽에 액자·벽걸이 ${HALL_SLOTS}개를 거는 복도가 생겨요 · 방은 ${ANNEX_PRICES.length + 1}개까지`}
+          price={annexPrice}
+          wallet={data.jam}
+          onBuy={() => {
+            if (!buyAnnex()) return;
+            gardenFeedback("reward");
+            track("shop_buy", { cat: "furniture" });
+            say(`🚪 ${josa(`방 ${rooms + 1}`, "이가")} 생겼어요 · 내 방에서 ‹ ›로 복도를 지나 오가요`);
           }}
         />
       )}

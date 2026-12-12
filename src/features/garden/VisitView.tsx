@@ -26,7 +26,7 @@ import { RoomItemSheet } from "./room/RoomItemSheet";
 import { AlbumView } from "./album/AlbumView";
 import { Sheet } from "./Sheet";
 import { activityOf } from "./room/activities";
-import { RoomScene } from "./room/RoomArt";
+import { HouseScene } from "./room/House";
 import { keyboardKeys, hasKeyboard, isShownId, roomFromPublic, SOUVENIR_CASE, type Placed } from "./room/rules";
 import { formatLeft, kstDayNumber, TIER_LABEL, WATER_CUT, WATER_PER_DAY } from "./rules";
 import { useGarden } from "./store";
@@ -274,8 +274,10 @@ export function VisitView({
             </div>
           )}
           <div className="mt-1.5">
-            <RoomScene
+            <HouseScene
+              key={gid}
               room={theirRoom}
+              hallEmpty="아직 빈 복도예요"
               byId={byId}
               now={now}
               label={`${garden.nick || "이름 없는"}의 방`}

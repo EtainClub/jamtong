@@ -21,10 +21,12 @@ import { FURNITURE_BY_ID, moodOf, type Shortcut } from "../room/catalog";
 import { cartelOf } from "../room/cartels";
 import { KeyboardSheet } from "../room/KeyboardSheet";
 import { RoomEditor } from "../room/RoomEditor";
+import { HallEditor } from "../room/HallEditor";
+import { houseStops, HouseScene } from "../room/House";
 import { RoomItemSheet } from "../room/RoomItemSheet";
 import { activityOf } from "../room/activities";
-import { itemName, RoomScene } from "../room/RoomArt";
-import { keyboardKeys, isShownId, SOUVENIR_CASE, type Placed } from "../room/rules";
+import { itemName } from "../room/RoomArt";
+import { allPlaced, keyboardKeys, isShownId, SOUVENIR_CASE, type Placed } from "../room/rules";
 import { josa, type TitleId } from "../rules";
 import { useGarden, type GardenData } from "../store";
 import type { Species } from "../types";
@@ -91,6 +93,10 @@ export function GardenHome({
   onClipDone?: () => void;
 }) {
   const [editing, setEditing] = useState(false);
+  /** 집 안의 지금 자리(room/House.tsx의 houseStops) — 꾸미기가 그 방·복도를 연다. */
+  const [stop, setStop] = useState(0);
+  const stops = houseStops(data.room);
+  const here = stops[Math.min(stop, stops.length - 1)];
   /** 꾸미기를 막 마쳤다 — 「📸 꾸민 방 찍기」를 한 번 권한다. */
   const [justDecorated, setJustDecorated] = useState(false);
   const [moodOpen, setMoodOpen] = useState(false);
@@ -108,7 +114,7 @@ export function GardenHome({
     return () => window.removeEventListener(SLOT_OPEN_EVENT, on);
   }, []);
   // 뽑기 기계(docs/garden-slots.md §5) — 방을 열 때 내 증정 상자에서 손님이 받아 간 것을 한 번씩 알린다.
-  const hasGacha = data.room.placed.some((p) => p.it === GACHA_ID);
+  const hasGacha = allPlaced(data.room).some((p) => p.it === GACHA_ID);
   const hostGid = data.share.on ? data.share.id : null;
   useEffect(() => {
     const gid = hostGid;
@@ -213,7 +219,11 @@ export function GardenHome({
         </div>
       ) : editing ? (
         <div className="mt-4">
-          <RoomEditor data={data} byId={byId} now={now} onDone={() => { setEditing(false); setJustDecorated(true); }} say={say} />
+          {here.kind === "hall" ? (
+            <HallEditor data={data} g={here.g} byId={byId} now={now} onDone={() => setEditing(false)} say={say} />
+          ) : (
+            <RoomEditor data={data} which={here.k} byId={byId} now={now} onDone={() => { setEditing(false); setJustDecorated(true); }} say={say} />
+          )}
         </div>
       ) : (
         <>
@@ -231,8 +241,11 @@ export function GardenHome({
               </button>
             </div>
             <div className="mt-1.5">
-              <RoomScene
+              <HouseScene
                 room={data.room}
+                at={stop}
+                onAt={setStop}
+                hallEmpty="아직 빈 복도예요 · ✏️ 꾸미기로 벽에 걸어요"
                 byId={byId}
                 now={now}
                 label={`${data.nick}의 방`}
@@ -271,7 +284,7 @@ export function GardenHome({
                   📸 찍기
                 </button>
                 <button type="button" onClick={() => { gardenFeedback("tap"); setJustDecorated(false); setEditing(true); }} className="garden-diary-btn">
-                  ✏️ 꾸미기
+                  ✏️ {stops.length > 1 ? `${here.kind === "hall" ? "복도" : `방 ${here.k + 1}`} 꾸미기` : "꾸미기"}
                 </button>
               </span>
             </div>
@@ -305,7 +318,7 @@ export function GardenHome({
                 </button>
               </div>
             )}
-            {data.room.placed.length === 0 && (
+            {here.kind === "room" && here.k === 0 && data.room.placed.length === 0 && (
               <p className="mt-2 text-[12.5px] leading-relaxed text-smoke">
                 아직 빈 방이에요. 바구니의 열매를 ‘전시하기’로 방에 놓고, 가구는 상점 ‘가구’에서 사요.
               </p>

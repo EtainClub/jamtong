@@ -626,6 +626,10 @@ interface GardenState {
   buyFurniture: (id: string) => true | room.BuyRefusal;
   /** 방을 넓힌다. 잼이 모자라거나 다 넓혔으면 false. */
   upgradeRoom: () => boolean;
+  /** 방을 하나 늘린다(room/rules.ts의 ANNEX_PRICES). 잼이 모자라거나 셋째 방까지 샀으면 false. */
+  buyAnnex: () => boolean;
+  /** 복도 꾸미기를 마쳤다. 맞지 않으면(validRoom) 받지 않고 false. */
+  saveHall: (hall: room.HallItem[]) => boolean;
   setMood: (id: string) => void;
   /** 방 음악. 공개 방에 실려 손님도 이 곡을 듣는다. */
   setBgm: (id: GardenTrackId) => void;
@@ -648,8 +652,8 @@ interface GardenState {
   buyWear: (id: string) => true | WearRefusal;
   /** 조건을 채운 받는 옷(칭호·황금·박제)을 옷장에 넣는다. 새로 넣은 id. */
   claimWear: (levels: Partial<Record<"dex" | "storm" | "plaza", number>>) => string[];
-  /** 꾸미기를 마쳤다. 초안이 맞지 않으면(room/rules.ts의 validRoom) 받지 않고 false. */
-  saveRoom: (draft: room.RoomData) => boolean;
+  /** 꾸미기를 마쳤다. k는 꾸민 방(0 = 첫 방, room/rules.ts의 roomView). 초안이 맞지 않으면(validRoom) 받지 않고 false. */
+  saveRoom: (draft: room.RoomData, k?: number) => boolean;
   /** 바구니의 열매를 방에 전시한다(열매는 사라진다). 놓인 칸(빈 칸이 없으면 null)과 전시품. */
   showFruit: (fruitId: string, catalog: Map<string, Species>) => { shown: room.Shown; at: string | null } | null;
   /** 쪽지를 액자에 건다. 빈 액자틀이 없으면 잼으로 하나 사서. */
@@ -1145,7 +1149,7 @@ export const useGarden = create<GardenState>((set, get) => {
       const d = get().data;
       const book = roomBookOf(bookIdOf(slug));
       const day = kstDayNumber(Date.now());
-      if (!d || !book || !d.room.placed.some((p) => p.it === bookIdOf(slug)) || !seedReady(d.library, slug, day)) return null;
+      if (!d || !book || !room.allPlaced(d.room).some((p) => p.it === bookIdOf(slug)) || !seedReady(d.library, slug, day)) return null;
       const species = bookSeed(book, day, who, catalog);
       if (!species) return null;
       commit({ ...d, seeds: give(d.seeds, species.id), library: { ...d.library, seedDay: { ...d.library.seedDay, [slug]: day } } });
@@ -1629,6 +1633,22 @@ export const useGarden = create<GardenState>((set, get) => {
       return true;
     },
 
+    buyAnnex: () => {
+      const d = get().data;
+      const out = d && room.buyAnnex(d.room, d.jam);
+      if (!d || !out) return false;
+      commit({ ...d, room: out.room, jam: out.jam });
+      return true;
+    },
+
+    saveHall: (hall) => {
+      const d = get().data;
+      const next = d && { ...d.room, hall };
+      if (!d || !next || !room.validRoom(next)) return false;
+      commit({ ...d, room: next });
+      return true;
+    },
+
     setMood: (id) => {
       const d = get().data;
       if (!d || d.room.mood === id || !MOODS.some((m) => m.id === id)) return;
@@ -1663,13 +1683,13 @@ export const useGarden = create<GardenState>((set, get) => {
     savePianoSong: (id, song) => {
       const d = get().data;
       const take = pianoSong(song);
-      if (!d || !take.length || !d.room.placed.some((p) => p.it === "piano" && (p.kb ?? 0) === id)) return false;
+      if (!d || !take.length || !room.allPlaced(d.room).some((p) => p.it === "piano" && (p.kb ?? 0) === id)) return false;
       commit({ ...d, room: { ...d.room, pianoSongs: { ...d.room.pianoSongs, [id]: take } } });
       return true;
     },
     setPianoNotes: (id, notes) => {
       const d = get().data;
-      if (!d || !d.room.placed.some((p) => p.it === "piano" && (p.kb ?? 0) === id)) return;
+      if (!d || !room.allPlaced(d.room).some((p) => p.it === "piano" && (p.kb ?? 0) === id)) return;
       commit({ ...d, room: { ...d.room, pianos: { ...d.room.pianos, [id]: pianoNotes(notes) } } });
     },
     setKey: (slot, key, keyboard = 0) => {
@@ -1723,14 +1743,17 @@ export const useGarden = create<GardenState>((set, get) => {
       return next.owned.filter((id) => !d.room.avatar!.owned.includes(id));
     },
 
-    saveRoom: (draft) => {
+    saveRoom: (draft, k = 0) => {
       const d = get().data;
-      // 꾸미는 동안 산 것·전시한 것이 있을 수 있다. 장부(owned·shown·size)는 지금 것을 쓰고, 배치만 받는다.
-      const next = d && { ...d.room, wall: draft.wall, floor: draft.floor, placed: draft.placed, keyboards: { ...draft.keyboards, ...d.room.keyboards } };
-      if (!d || !next || !room.validRoom(next)) return false;
-      // 꼬마 자리(꾸미기에서 끌어 옮긴다). 가구를 옮기다 꼬마 자리를 옷장 같은 것이 덮었으면 가까운 빈 바닥으로 비킨다.
+      if (!d) return false;
+      // 꾸미는 동안 산 것·전시한 것이 있을 수 있다. 장부(owned·shown·size)는 지금 것을 쓰고, 그 방의 배치만 받는다.
+      const view = room.roomView(d.room, k);
+      const merged = room.withRoomView(d.room, k, { ...view, wall: draft.wall, floor: draft.floor, placed: draft.placed });
+      const next = { ...merged, keyboards: { ...draft.keyboards, ...d.room.keyboards } };
+      if (!room.validRoom(next)) return false;
+      // 꼬마 자리(꾸미기에서 끌어 옮긴다 — 첫 방만). 가구를 옮기다 꼬마 자리를 옷장 같은 것이 덮었으면 가까운 빈 바닥으로 비킨다.
       if (next.avatar) {
-        const at = draft.avatar && avatarAtOk(draft.avatar.at, room.roomWidth(next.size)) ? draft.avatar.at : next.avatar.at;
+        const at = k === 0 && draft.avatar && avatarAtOk(draft.avatar.at, room.roomWidth(next.size)) ? draft.avatar.at : next.avatar.at;
         next.avatar = { ...next.avatar, at: avatarFree(next, at) ?? at };
       }
       commit({ ...d, room: next });

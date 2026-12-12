@@ -85,6 +85,8 @@ interface SceneProps {
   onAvatarTap?: () => void;
   /** 꾸미기. 있으면 놓인 것이 모두 끌기 손잡이가 되고, 꼬마는 멈춘 그림이다. */
   edit?: SceneEdit;
+  /** 그림 위에 겹치는 것(방을 오가는 화살표 — House.tsx). */
+  overlay?: ReactNode;
 }
 
 const ROAM_EVERY = 5000;
@@ -107,7 +109,7 @@ function hitOrder(room: RoomData, i: number): number {
   return 10 + p.pos.x / 2 + p.pos.y / 2 + (odd ? spec.d + spec.w : spec.w + spec.d) / 2 + (p.pos.on !== undefined ? 0.5 : 0);
 }
 
-export function RoomScene({ room, byId, now, label, onItem, isItemActive, ghost, avatarActions, onAvatarTap, edit }: SceneProps) {
+export function RoomScene({ room, byId, now, label, onItem, isItemActive, ghost, avatarActions, onAvatarTap, edit, overlay }: SceneProps) {
   const uid = useId().replace(/:/g, "");
   const editing = Boolean(edit);
   const av = room.avatar?.on && avatarAtOk(room.avatar.at, roomWidth(room.size)) ? room.avatar : null;
@@ -267,6 +269,7 @@ export function RoomScene({ room, byId, now, label, onItem, isItemActive, ghost,
             </>
           );
         })()}
+        {overlay}
       </div>
     </div>
     {!editing && menu && live && (() => {

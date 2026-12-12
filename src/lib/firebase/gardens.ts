@@ -66,7 +66,16 @@ export interface PublicGarden {
  */
 export type PublicPlaced = { a: string; p?: string; i: string; kb?: number; pn?: number[]; ps?: Array<{ t: number; n: number }>; bm?: string[]; bd?: number; sv?: string } | { a: string; p?: string; k: string; s: string; m?: string[]; n?: string };
 
+/** 복도에 건 것 하나. g=복도 번호, h=자리(room/rules.ts의 HallItem.at). 나머지는 PublicPlaced와 같다. */
+export type PublicHallItem = { g: number; h: number; i: string } | { g: number; h: number; k: string; s: string; m?: string[]; n?: string };
+
 export interface PublicRoom {
+  /**
+   * 더 산 방(room/rules.ts의 ANNEX_PRICES) — 방마다 벽지·바닥재·놓인 것. 크기·기분·음악은 첫 방과 같다. 옛 문서에는 없다.
+   * 복도는 hall에. 옛 화면은 둘 다 읽지 않고 첫 방만 그린다.
+   */
+  annex?: Array<{ wall: string; floor: string; placed: PublicPlaced[] }>;
+  hall?: PublicHallItem[];
   /** 추가 키보드의 키 넷을 압축한 그림·소리·판 문자열. */
   keyboards?: Record<string, string>;
   size: number;
@@ -227,45 +236,19 @@ export function toRoom(raw: unknown): PublicRoom | undefined {
   if (!raw || typeof raw !== "object") return undefined;
   const r = raw as Record<string, unknown>;
   const str = (v: unknown) => (typeof v === "string" ? v : "");
-  const placed: PublicPlaced[] = [];
-  for (const item of Array.isArray(r.placed) ? r.placed : []) {
-    if (!item || typeof item !== "object") continue;
-    const p = item as Record<string, unknown>;
-    if (typeof p.a !== "string") continue;
-    // 아이소 방의 자리 — 모양은 보는 쪽(room/isoPlace.ts의 unpackPos)이 다시 본다.
-    const pos = typeof p.p === "string" && p.p.length <= 12 ? { p: p.p } : {};
-    if (typeof p.i === "string") {
-      placed.push({
-        a: p.a,
-        ...pos,
-        i: p.i,
-        ...(typeof p.kb === "number" ? { kb: p.kb } : {}),
-        ...(Array.isArray(p.pn) ? { pn: p.pn.filter((n): n is number => typeof n === "number") } : {}),
-        ...(Array.isArray(p.ps)
-          ? {
-              ps: p.ps
-                .filter((e): e is { t: number; n: number } => Boolean(e) && typeof e === "object" && typeof (e as { t?: unknown }).t === "number" && typeof (e as { n?: unknown }).n === "number")
-                .map(({ t, n }) => ({ t, n })),
-            }
-          : {}),
-        // 특별한 책(room/library.ts) — 펼쳐 둔 문장 id와 들인 날.
-        ...(Array.isArray(p.bm) ? { bm: p.bm.filter((x): x is string => typeof x === "string").slice(0, 3) } : {}),
-        ...(typeof p.bd === "number" ? { bd: p.bd } : {}),
-        // 기념품 진열장에 담긴 기념품(업적 품종 id를 쉼표로). 2026-11-21까지 여기서 떨어져 손님에게 진열장이 비어 보였다.
-        ...(typeof p.sv === "string" ? { sv: p.sv } : {}),
-      });
-    }
-    else if (typeof p.k === "string" && typeof p.s === "string") {
-      placed.push({
-        a: p.a,
-        ...pos,
-        k: p.k,
-        s: p.s,
-        m: Array.isArray(p.m) ? p.m.filter((m): m is string => typeof m === "string") : undefined,
-        n: typeof p.n === "string" ? p.n : undefined,
-      });
-    }
-  }
+  const placed = toPlacedList(r.placed);
+  // 더 산 방과 복도(room/rules.ts의 ANNEX_PRICES·HALL_SLOTS). 셋째 방까지라 둘, 복도는 둘 × 여덟 자리.
+  const annex = (Array.isArray(r.annex) ? r.annex : []).slice(0, 2).flatMap((a: unknown) => {
+    if (!a || typeof a !== "object") return [];
+    const x = a as Record<string, unknown>;
+    return [{ wall: str(x.wall), floor: str(x.floor), placed: toPlacedList(x.placed) }];
+  });
+  const hall: PublicHallItem[] = (Array.isArray(r.hall) ? r.hall : []).slice(0, 16).flatMap((h: unknown) => {
+    if (!h || typeof h !== "object") return [];
+    const x = h as Record<string, unknown>;
+    const body = toBody(x);
+    return typeof x.g === "number" && typeof x.h === "number" && body ? [{ g: x.g, h: x.h, ...body } as PublicHallItem] : [];
+  });
   const keys = Array.isArray(r.keys)
     ? r.keys.slice(0, 4).map((k) => {
         const x = (k && typeof k === "object" ? k : {}) as Record<string, unknown>;
@@ -282,7 +265,55 @@ export function toRoom(raw: unknown): PublicRoom | undefined {
     ...(typeof r.avatar === "string" ? { avatar: r.avatar } : {}),
     // 사진첩. 2026-11-21까지 여기서 떨어져 손님에게 사진첩이 보이지 않았다.
     ...(typeof r.album === "string" ? { album: r.album } : {}),
+    ...(annex.length ? { annex, ...(hall.length ? { hall } : {}) } : {}),
   };
+}
+
+/** 놓인 것 목록 하나. a(칸)가 없는 것은 뺀다. */
+function toPlacedList(raw: unknown): PublicPlaced[] {
+  const placed: PublicPlaced[] = [];
+  for (const item of Array.isArray(raw) ? raw : []) {
+    if (!item || typeof item !== "object") continue;
+    const p = item as Record<string, unknown>;
+    if (typeof p.a !== "string") continue;
+    // 아이소 방의 자리 — 모양은 보는 쪽(room/isoPlace.ts의 unpackPos)이 다시 본다.
+    const pos = typeof p.p === "string" && p.p.length <= 12 ? { p: p.p } : {};
+    const body = toBody(p);
+    if (body) placed.push({ a: p.a, ...pos, ...body } as PublicPlaced);
+  }
+  return placed;
+}
+
+/** 물건 하나(자리 빼고) — 가구(i)나 전시품(k·s). 모양이 틀리면 null. */
+function toBody(p: Record<string, unknown>): Record<string, unknown> | null {
+  if (typeof p.i === "string") {
+    return {
+      i: p.i,
+      ...(typeof p.kb === "number" ? { kb: p.kb } : {}),
+      ...(Array.isArray(p.pn) ? { pn: p.pn.filter((n): n is number => typeof n === "number") } : {}),
+      ...(Array.isArray(p.ps)
+        ? {
+            ps: p.ps
+              .filter((e): e is { t: number; n: number } => Boolean(e) && typeof e === "object" && typeof (e as { t?: unknown }).t === "number" && typeof (e as { n?: unknown }).n === "number")
+              .map(({ t, n }) => ({ t, n })),
+          }
+        : {}),
+      // 특별한 책(room/library.ts) — 펼쳐 둔 문장 id와 들인 날.
+      ...(Array.isArray(p.bm) ? { bm: p.bm.filter((x): x is string => typeof x === "string").slice(0, 3) } : {}),
+      ...(typeof p.bd === "number" ? { bd: p.bd } : {}),
+      // 기념품 진열장에 담긴 기념품(업적 품종 id를 쉼표로). 2026-11-21까지 여기서 떨어져 손님에게 진열장이 비어 보였다.
+      ...(typeof p.sv === "string" ? { sv: p.sv } : {}),
+    };
+  }
+  if (typeof p.k === "string" && typeof p.s === "string") {
+    return {
+      k: p.k,
+      s: p.s,
+      m: Array.isArray(p.m) ? p.m.filter((m): m is string => typeof m === "string") : undefined,
+      n: typeof p.n === "string" ? p.n : undefined,
+    };
+  }
+  return null;
 }
 
 function toTitles(raw: unknown): PublicGarden["titles"] {

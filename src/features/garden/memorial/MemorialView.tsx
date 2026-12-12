@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { gardenFeedback } from "../feedback";
-import { hasSouvenir, SOUVENIR_CASE } from "../room/rules";
+import { allPlaced, hasSouvenir, SOUVENIR_CASE } from "../room/rules";
 import type { GardenData } from "../store";
 import type { Species } from "../types";
 import { QuizSheet } from "./QuizSheet";
@@ -33,7 +33,7 @@ export function MemorialView({ data, byId, say }: { data: GardenData; byId: Map<
       <p className="mt-1 text-[12.5px] leading-relaxed text-smoke">
         업적 카드를 읽고 문제 하나를 맞히면 그 업적의 기념품이 내 방 기념품 진열장(한 칸)에 모여요. 잼으로는 살 수 없어요 — 알아본 만큼 모여요.
       </p>
-      {got > 0 && !data.room.placed.some((p) => p.it === SOUVENIR_CASE) && (
+      {got > 0 && !allPlaced(data.room).some((p) => p.it === SOUVENIR_CASE) && (
         <p className="mt-2 rounded-xl border border-dashed border-[var(--g-leaf)] bg-white px-3 py-2 text-[12.5px] leading-relaxed">
           🏛️ 기념품 진열장이 보관함에 있어요. <b>꾸미기</b>에서 진열장을 놓으면 받은 기념품 {got}개가 모두 그 안에 보여요.
         </p>
