@@ -578,13 +578,51 @@
 .game :global(.garden-house-in.is-from-left) { animation: house-in-left .32s ease-out; }
 @keyframes house-in-right { from { transform: translateX(12%); opacity: 0; } }
 @keyframes house-in-left { from { transform: translateX(-12%); opacity: 0; } }
-.game :global(.garden-hall) { background: #221d30; border-radius: 12px; overflow: hidden; }
+.game :global(.garden-hall) { background: #120f18; border-radius: 12px; overflow: hidden; container-type: inline-size; }
+/* 복도 3D(room/HallArt.tsx) — 길이는 모두 cqw. 원근은 무대에, 3D 합성은 세계 상자에(같은 상자에 두면 overflow가 평평하게 만든다). */
+.game :global(.garden-hall-stage) { position: absolute; inset: 0; overflow: hidden; perspective: 70cqw; perspective-origin: 50% 50%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; }
+.game :global(.garden-hall-stage:focus-visible) { box-shadow: inset 0 0 0 3px var(--d-orange); }
+.game :global(.garden-hall-stage.is-dragging) { cursor: grabbing; }
+.game :global(.garden-hall-world) { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.game :global(.garden-hall-piece) { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.game :global(.garden-hall-wall) {
+  background: linear-gradient(#1b1622 0 4%, #c99a5b66 4% 4.6%, #3a3049 4.6% 50%, #2f2740 76%, #c99a5b80 76% 77%, #221c2c 77% 100%);
+}
+.game :global(.garden-hall-floor) {
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #2e1e12 0 62%, #d9b46a 62% 63%, #7f3338 63% 92%, #d9b46a 92% 93%, #3b2617 93%);
+}
+.game :global(.garden-hall-ceiling) { border-radius: 50%; background: radial-gradient(circle closest-side, #1d1828, #120f18 70%); }
+.game :global(.garden-hall-door) {
+  display: grid; place-items: center; width: 100%; height: 100%; border: 1cqw solid #c99a5b; border-bottom: 0; border-radius: 13cqw 13cqw 0 0;
+  background: radial-gradient(ellipse at 50% 100%, #fff1cc 0%, #ffd98a 38%, #b9824a 100%); color: #3a2f2a; font-size: 4.4cqw; font-weight: 900; box-shadow: 0 0 7cqw #ffd98a80;
+}
+.game :global(.garden-hall-frame) { overflow: visible; }
+.game :global(.garden-hall-canvas) {
+  position: absolute; inset: 0; display: block; padding: 1.4cqw; border: 1.1cqw solid #c99a5b; background: #1f1a28;
+  box-shadow: 0 0 0 .25cqw #6e4f26, inset 0 0 0 .25cqw #00000080, .8cqw .8cqw 0 #00000070;
+}
+.game :global(button.garden-hall-canvas) { cursor: pointer; }
+.game :global(button.garden-hall-canvas:hover), .game :global(button.garden-hall-canvas:focus-visible) { border-color: #f1c27a; outline: none; box-shadow: 0 0 0 .25cqw #6e4f26, 0 0 4cqw #ffd98a99; }
+.game :global(.garden-hall-canvas.is-empty) { display: grid; place-items: center; border: .5cqw dashed #ffffffa0; background: #ffffff10; box-shadow: none; }
+.game :global(.garden-hall-canvas.is-picked) { border-color: var(--d-orange); border-style: solid; box-shadow: 0 0 0 .5cqw var(--d-orange), 0 0 5cqw #f47b2099; }
+.game :global(.garden-hall-art) { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.game :global(.garden-hall-plus) { color: #ffffffc0; font-size: 8cqw; font-weight: 700; line-height: 1; }
+.game :global(.garden-hall-glow) { position: absolute; left: -55%; top: -70%; width: 210%; height: 150%; background: radial-gradient(closest-side, #ffd98a8c, #ffd98a2e 55%, transparent); pointer-events: none; }
+.game :global(.garden-hall-lamp) { position: absolute; left: 38%; top: -26%; width: 24%; height: 2.6%; border-radius: 1cqw; background: #0c0a10; box-shadow: 0 .6cqw 1.6cqw #ffd98a; }
+.game :global(.garden-hall-label) { position: absolute; left: -10%; right: -10%; top: calc(100% + 1.6cqw); overflow: hidden; color: #eadfc8; font: italic 600 2.6cqw/1.2 Georgia, "Noto Serif KR", serif; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.game :global(.garden-hall-shade) { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 65% at 46% 48%, transparent 35%, #0a080e99 100%); }
+@container (max-width: 330px) {
+  .game :global(.garden-hall-hint) { display: none; }
+}
+.game :global(.garden-hall-hint) { position: absolute; right: 10px; bottom: 8px; z-index: 2; margin: 0; color: #f6ecd9c0; font: 700 9.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-align: right; pointer-events: none; }
 .game :global(.garden-hall-caption) { position: absolute; left: 10px; bottom: 8px; z-index: 2; display: flex; flex-direction: column; color: #f6ecd9; text-shadow: 0 1px 3px #0009; pointer-events: none; line-height: 1.15; }
 .game :global(.garden-hall-caption > span) { font-size: 10px; font-weight: 700; letter-spacing: .12em; opacity: .85; }
 .game :global(.garden-hall-caption > b) { font-size: clamp(18px, 6vw, 28px); font-weight: 900; letter-spacing: .02em; }
 .game :global(.garden-hall-empty) { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; padding: 4px 10px; border-radius: 999px; background: #0007; color: #f6ecd9; font-size: 12px; font-weight: 700; white-space: nowrap; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .game :global(.garden-house-in) { animation: none !important; }
+  .game :global(.garden-hall-world) { will-change: auto; }
 }
 .game :global(.garden-room-react) { transform-box: fill-box; transform-origin: center bottom; }
 .game :global(.garden-room-react-hop) { animation: room-hop .65s ease-out; }

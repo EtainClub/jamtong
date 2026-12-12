@@ -122,7 +122,7 @@ export interface AnnexRoom {
   placed: Placed[];
 }
 
-/** 복도에 건 것 하나. g=복도 번호, at=자리(0–HALL_SLOTS-1: 왼쪽 벽 앞→안, 막다른 벽 왼→오, 오른쪽 벽 안→앞). */
+/** 복도에 건 것 하나. g=복도 번호, at=자리(0–7, 들어온 문에서 다음 방 문 쪽으로 — room/HallArt.tsx). */
 export interface HallItem {
   g: number;
   at: number;
@@ -143,7 +143,7 @@ export { ROOM_SIZES };
 
 /** 방 늘리기 — 둘째 방, 셋째 방의 값(잼). 방은 셋까지. */
 export const ANNEX_PRICES = [100_000, 1_000_000] as const;
-/** 복도 하나의 거는 자리 — 왼쪽 벽 셋, 막다른 벽 둘, 오른쪽 벽 셋. */
+/** 복도 하나의 거는 자리 — 둥근 갤러리 벽에 여덟. */
 export const HALL_SLOTS = 8;
 /** 공개 문서에 싣는 복도의 것. firestore.rules의 publicRoom()과 같다. */
 export const PUBLIC_HALL_MAX = ANNEX_PRICES.length * HALL_SLOTS;
