@@ -26,7 +26,7 @@ import { houseStops, HouseScene } from "../room/House";
 import { RoomItemSheet } from "../room/RoomItemSheet";
 import { activityOf } from "../room/activities";
 import { itemName } from "../room/RoomArt";
-import { allPlaced, keyboardKeys, isShownId, SOUVENIR_CASE, type Placed } from "../room/rules";
+import { allPlaced, keyboardKeys, isDisplayCase, isShownId, SOUVENIR_CASE, type Placed } from "../room/rules";
 import { josa, type TitleId } from "../rules";
 import { useGarden, type GardenData } from "../store";
 import type { Species } from "../types";
@@ -256,7 +256,7 @@ export function GardenHome({
                     <button type="button" className="garden-diary-btn is-quiet" onClick={() => { gardenFeedback("tap"); setMoodOpen(true); }}>😊 기분 바꾸기</button>
                   </>
                 }
-                isItemActive={(p) => isShownId(p.it) || p.it === "piano" || p.it === SOUVENIR_CASE || p.it === GACHA_ID || Boolean(cartelOf(p.it) || activityOf(p.it) || FURNITURE_BY_ID.get(p.it)?.shortcut || FURNITURE_BY_ID.get(p.it)?.story || FURNITURE_BY_ID.get(p.it)?.reading)}
+                isItemActive={(p) => isShownId(p.it) || p.it === "piano" || p.it === SOUVENIR_CASE || isDisplayCase(p.it) || p.it === GACHA_ID || Boolean(cartelOf(p.it) || activityOf(p.it) || FURNITURE_BY_ID.get(p.it)?.shortcut || FURNITURE_BY_ID.get(p.it)?.story || FURNITURE_BY_ID.get(p.it)?.reading)}
                 onItem={(p) => {
                   const s = FURNITURE_BY_ID.get(p.it)?.shortcut;
                   if (s) shortcut(s, p.kb ?? 0);

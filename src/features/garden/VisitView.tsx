@@ -27,7 +27,7 @@ import { AlbumView } from "./album/AlbumView";
 import { Sheet } from "./Sheet";
 import { activityOf } from "./room/activities";
 import { HouseScene } from "./room/House";
-import { keyboardKeys, hasKeyboard, isShownId, roomFromPublic, SOUVENIR_CASE, type Placed } from "./room/rules";
+import { keyboardKeys, hasKeyboard, isDisplayCase, isShownId, roomFromPublic, SOUVENIR_CASE, type Placed } from "./room/rules";
 import { formatLeft, kstDayNumber, TIER_LABEL, WATER_CUT, WATER_PER_DAY } from "./rules";
 import { useGarden } from "./store";
 import type { Species } from "./types";
@@ -282,7 +282,7 @@ export function VisitView({
               now={now}
               label={`${garden.nick || "이름 없는"}의 방`}
               onAvatarTap={() => track("avatar_tap", { mine: false })}
-              isItemActive={(p) => isShownId(p.it) || p.it === KEYBOARD_ID || p.it === "piano" || p.it === SOUVENIR_CASE || p.it === GACHA_ID || Boolean(cartelOf(p.it) || activityOf(p.it) || FURNITURE_BY_ID.get(p.it)?.story || FURNITURE_BY_ID.get(p.it)?.reading)}
+              isItemActive={(p) => isShownId(p.it) || p.it === KEYBOARD_ID || p.it === "piano" || p.it === SOUVENIR_CASE || isDisplayCase(p.it) || p.it === GACHA_ID || Boolean(cartelOf(p.it) || activityOf(p.it) || FURNITURE_BY_ID.get(p.it)?.story || FURNITURE_BY_ID.get(p.it)?.reading)}
               onItem={(p) => {
                 gardenFeedback("tap");
                 if (p.it === "piano") keyAudio();

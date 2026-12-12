@@ -7,7 +7,7 @@ import { FURNITURE_BY_ID } from "./catalog";
 import type { IsoSpec } from "./iso";
 import isoArt from "./isoArt.json";
 import { floorReach, footprint, isoSpecOf, isWallPos, WALL_H, type FloorPos, type Rect, type WallPos } from "./isoPlace";
-import { keyboardKeys, roomWidth, type Placed, type RoomData } from "./rules";
+import { caseContents, isDisplayCase, keyboardKeys, roomWidth, type Placed, type RoomData } from "./rules";
 import { activityOf } from "./activities";
 import { KeyFace } from "./KeyArt";
 import { KEYBOARD_ID } from "./keyboard";
@@ -282,7 +282,7 @@ export function IsoRoomSvg({
 
 /** 물건 하나의 그림. */
 function itemArt(
-  room: Pick<RoomData, "placed" | "shown" | "size">,
+  room: RoomData,
   p: Placed,
   spec: IsoSpec,
   g: IsoGeom,
@@ -312,7 +312,7 @@ function itemArt(
     );
   }
   const w0 = artCells(p.it) * CELL;
-  const front = <ItemArt it={p.it} shown={room.shown} keys={keys} byId={byId} w={w0} h={ART_H} weather={weather} rainbow={rainbow} />;
+  const front = <ItemArt it={p.it} shown={room.shown} keys={keys} byId={byId} w={w0} h={ART_H} weather={weather} rainbow={rainbow} contents={isDisplayCase(p.it) ? caseContents(room, p.it) : undefined} />;
   if (isWallPos(p.pos)) {
     // 벽걸이 정면 그림을 벽면에 붙인다 — 가로는 벽을 따라 반으로 줄고(아이소 벽의 짧아짐), 기울기는 벽과 같다.
     const [x, y] = wallQuad(g, p.pos, spec.w, ART_H)[0];

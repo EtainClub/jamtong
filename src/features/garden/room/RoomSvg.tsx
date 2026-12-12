@@ -11,7 +11,7 @@ import { FURNITURE_BY_ID } from "./catalog";
 import { FURNITURE_SPRITES, spriteHref } from "./furnitureSprites";
 import { KeyFace } from "./KeyArt";
 import { freshKeys, type RoomKey } from "./keyboard";
-import { SOUVENIR_CASE, type Shown } from "./rules";
+import { DISPLAY_CASES, isDisplayCase, SOUVENIR_CASE, type CaseItem, type DisplayCaseId, type Shown } from "./rules";
 
 /**
  * 물건 하나의 그림(정면) — 아이소 방(IsoRoom.tsx)·상점·보관함이 쓴다. 아이소 그림(public/images/room-iso)이 아직 없는
@@ -74,6 +74,7 @@ export function ItemArt({
   h,
   weather,
   rainbow,
+  contents,
 }: {
   it: string;
   shown: readonly Shown[];
@@ -83,6 +84,8 @@ export function ItemArt({
   h: number;
   weather: Weather;
   rainbow: string;
+  /** 잼·화분·자서전 진열장 안에 든 것(rules.ts의 caseContents). 없으면 빈 진열장. */
+  contents?: readonly CaseItem[];
 }) {
   const s = shown.find((x) => x.id === it);
   if (s) return <ShownArt shown={s} byId={byId} w={w} h={h} rainbow={rainbow} />;
@@ -90,6 +93,7 @@ export function ItemArt({
     const icons = shown.filter((x) => x.kind === "souvenir").map((x) => (x.species ? byId.get(x.species)?.memento?.icon : undefined) ?? "🏅");
     return <CaseArt icons={icons} w={w} h={h} />;
   }
+  if (isDisplayCase(it)) return <DisplayCaseArt caseId={it} items={contents ?? []} w={w} h={h} />;
   const f = FURNITURE_BY_ID.get(it);
   return f ? <FurnitureArt art={f.art} w={w} h={h} weather={weather} keys={keys} /> : null;
 }
@@ -340,6 +344,87 @@ export function CaseArt({ icons, w, h }: { icons: readonly string[]; w: number; 
   );
 }
 
+/** 진열장마다 — 틀·유리 빛깔, 한 칸에 놓는 수(세 칸). */
+const CASE_LOOK: Record<DisplayCaseId, { frame: string; glass: string; perShelf: number }> = {
+  "jar-case": { frame: C.wood, glass: "#fff4e2", perShelf: 3 },
+  "pot-case": { frame: "#7aa35a", glass: "#eef8e6", perShelf: 2 },
+  "book-case": { frame: C.woodD, glass: "#f3ece0", perShelf: 4 },
+};
+
+const CASE_SAMPLES: Record<DisplayCaseId, CaseItem[]> = {
+  "jar-case": ["economy", "welfare", "diplomacy", "region", "words"].map((species, i) => ({ id: `s${i}`, species })),
+  "pot-case": [{ id: "s0" }, { id: "s1", mut: ["golden"] }, { id: "s2" }],
+  "book-case": [...BOOK_PALETTES.keys()].slice(0, 5).map((id) => ({ id })),
+};
+
+/**
+ * 잼·화분·자서전 진열장 — 기념품 진열장(CaseArt)과 같은 유리장 세 칸에 든 것을 작게 그린다. 칸이 모자라면 수를 단다.
+ * 잼 병은 분야 빛깔, 화분은 황금 변이면 금빛 화분, 책은 그 책의 표지 빛깔 책등.
+ */
+export function DisplayCaseArt({ caseId, items, w, h }: { caseId: DisplayCaseId; items: readonly CaseItem[]; w: number; h: number }) {
+  const look = CASE_LOOK[caseId];
+  const what = DISPLAY_CASES[caseId];
+  const cw = Math.min(w - 4, 36);
+  const x = (w - cw) / 2;
+  const top = h - 44;
+  const shelves = [top + 13, top + 26, top + 39];
+  const inner = cw - 6;
+  const cap = look.perShelf * shelves.length;
+  const slot = inner / look.perShelf;
+  const thing = (item: CaseItem, i: number) => {
+    const base = shelves[Math.floor(i / look.perShelf)];
+    const cx = x + 3 + ((i % look.perShelf) + 0.5) * slot;
+    if (what === "jar") {
+      const jam = JAR_STYLE[item.species ?? ""]?.jam ?? "#c96b3d";
+      return (
+        <g key={i}>
+          <rect x={cx - 3} y={base - 10} width="6" height="2" fill={item.mut?.includes("golden") ? "#ffd24a" : C.red} />
+          <rect x={cx - 3} y={base - 8} width="6" height="8" fill="#eaf6ff" stroke={C.ink} strokeWidth=".8" />
+          <rect x={cx - 2} y={base - 6} width="4" height="5.4" fill={jam} />
+        </g>
+      );
+    }
+    if (what === "pot") {
+      return (
+        <g key={i}>
+          <circle cx={cx - 2} cy={base - 8} r="2.4" fill={C.green} />
+          <circle cx={cx + 2} cy={base - 9} r="2.6" fill={C.greenD} />
+          <rect x={cx - 0.5} y={base - 8} width="1" height="3" fill={C.greenD} />
+          <path d={`M${cx - 4} ${base - 5}h8l-1.2 5h-5.6z`} fill={item.mut?.includes("golden") ? "#ffd24a" : "#c8693d"} stroke={C.ink} strokeWidth=".8" />
+        </g>
+      );
+    }
+    const palette = BOOK_PALETTES.get(item.id);
+    return (
+      <g key={i}>
+        <rect x={cx - 2.2} y={base - 11} width="4.4" height="11" fill={palette?.cover ?? C.navy} stroke={C.ink} strokeWidth=".6" />
+        <rect x={cx - 2.2} y={base - 8.5} width="4.4" height="1.2" fill={palette?.ribbon ?? C.yellow} />
+      </g>
+    );
+  };
+  return (
+    <g>
+      <g shapeRendering="crispEdges">
+        <rect x={x} y={top} width={cw} height="44" fill={look.frame} stroke={C.ink} strokeWidth="2" />
+        <rect x={x + 3} y={top + 3} width={inner} height="38" fill={look.glass} />
+        {shelves.map((y) => (
+          <rect key={y} x={x + 3} y={y} width={inner} height="2" fill={C.woodD} />
+        ))}
+      </g>
+      {items.slice(0, cap).map(thing)}
+      <rect x={x + 3} y={top + 3} width={inner / 2} height="38" fill="#ffffff" opacity=".18" />
+      {items.length > cap && (
+        <g>
+          <rect x={x + cw - 14} y={top - 6} width="16" height="10" rx="5" fill={C.ink} />
+          <text x={x + cw - 6} y={top + 1.5} fontSize="7" fontWeight="700" fill="#fff" textAnchor="middle">
+            {items.length}
+          </text>
+        </g>
+      )}
+    </g>
+  );
+}
+
 /**
  * 카르텔 카드 — 나무 받침대에 세운 카드 한 장(room/cartels.ts). 카드 머리띠는 카르텔마다 색, 가운데는 카르텔 지도의 표적 삽화.
  * 글자는 넣지 않는다(공유 카드는 그림 속 글자를 그릴 글꼴이 없다). 어느 카르텔인지는 누르면 나온다.
@@ -390,6 +475,8 @@ export function FurnitureArt({ art, w, h, weather, keys }: { art: string; w: num
     );
   }
   if (art === SOUVENIR_CASE) return <CaseArt icons={[]} w={w} h={h} />;
+  // 상점·보관함의 진열장은 견본을 담아 보인다 — 빈 유리장만으로는 무엇을 담는지 모른다.
+  if (isDisplayCase(art)) return <DisplayCaseArt caseId={art} items={CASE_SAMPLES[art]} w={w} h={h} />;
   const cartel = cartelOf(art);
   if (cartel) return <CartelCardArt slug={cartel.slug} color={cartel.color} w={w} h={h} />;
   const base = h; // 바닥 물건은 아래 변에 선다

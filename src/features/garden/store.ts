@@ -1149,7 +1149,7 @@ export const useGarden = create<GardenState>((set, get) => {
       const d = get().data;
       const book = roomBookOf(bookIdOf(slug));
       const day = kstDayNumber(Date.now());
-      if (!d || !book || !room.allPlaced(d.room).some((p) => p.it === bookIdOf(slug)) || !seedReady(d.library, slug, day)) return null;
+      if (!d || !book || !room.bookInRoom(d.room, bookIdOf(slug)) || !seedReady(d.library, slug, day)) return null;
       const species = bookSeed(book, day, who, catalog);
       if (!species) return null;
       commit({ ...d, seeds: give(d.seeds, species.id), library: { ...d.library, seedDay: { ...d.library.seedDay, [slug]: day } } });

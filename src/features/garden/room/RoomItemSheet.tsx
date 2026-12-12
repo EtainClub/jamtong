@@ -11,10 +11,11 @@ import { track } from "@/lib/analytics";
 import { MutationChips, NoteCard } from "../parts";
 import { RaidTrophyArt } from "../RaidWeedArt";
 import { RAID_GIMMICKS } from "../raidPlay";
-import { MUTATION, MUTATION_ORDER, RAID_KINDS, TIER_LABEL } from "../rules";
+import { MUTATION, MUTATION_ORDER, RAID_KINDS, REGION_LABEL, TIER_LABEL } from "../rules";
 import { Sheet } from "../Sheet";
 import type { Species } from "../types";
-import { itemName, FurnitureIcon } from "./RoomArt";
+import { itemName, FurnitureIcon, ShownIcon } from "./RoomArt";
+import { JarArt } from "./RoomSvg";
 import { FURNITURE_BY_ID } from "./catalog";
 import { CartelCardSheet } from "./CartelCardSheet";
 import { cartelOf } from "./cartels";
@@ -25,11 +26,12 @@ import { SpeechPlayer } from "./SpeechPlayer";
 import { playActivitySound } from "./activitySound";
 import { BookSheet } from "./BookSheet";
 import { roomBookOf } from "./library";
+import type { RoomBook } from "./books";
 import { PianoPlayer } from "./PianoPlayer";
 import { pianoNotes, pianoSong, type PianoEvent } from "./piano";
 import { EntryStory } from "../memorial/EntryStory";
 import { entryOf, useMemorial } from "../memorial/useMemorial";
-import { SOUVENIR_CASE, souvenirIds, type Placed, type RoomData } from "./rules";
+import { caseContents, DISPLAY_CASES, isDisplayCase, SOUVENIR_CASE, souvenirIds, type DisplayCaseId, type Placed, type RoomData } from "./rules";
 
 /**
  * 방에 놓인 전시품을 누르면 뜨는 시트 — 방이 근거 전시장이 되는 자리(docs/garden-miniroom.md §4.2).
@@ -92,6 +94,9 @@ export function RoomItemSheet({
   if (cartel) return <CartelCardSheet cartel={cartel} onClose={onClose} />;
   if (placed.it === SOUVENIR_CASE) {
     return <CaseSheet ids={souvenirIds(room)} guest={reader?.mode === "guest"} ownerNick={reader?.ownerNick} onClose={onClose} />;
+  }
+  if (isDisplayCase(placed.it)) {
+    return <DisplayCaseSheet caseId={placed.it} room={room} byId={byId} reader={reader} onClose={onClose} />;
   }
   if (placed.it === "piano") return <Sheet label="피아노 연주" title="피아노" onClose={onClose}><PianoPlayer key={placed.kb ?? 0} notes={pianoNotes(room.pianos?.[placed.kb ?? 0])} song={pianoSong(room.pianoSongs?.[placed.kb ?? 0])} onChange={onPianoNotes} onSave={onPianoSave} /></Sheet>;
   if (furniture && (furniture.story || activity || furniture.reading)) {
@@ -248,6 +253,121 @@ function CaseSheet({ ids, guest, ownerNick, onClose }: { ids: readonly string[];
                   </button>
                 </li>
               ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </Sheet>
+  );
+}
+
+const CASE_TEXT: Record<"jar" | "pot" | "book", { icon: string; what: string; empty: string }> = {
+  jar: { icon: "🍯", what: "잼 병", empty: "아직 담긴 잼 병이 없어요." },
+  pot: { icon: "🪴", what: "화분", empty: "아직 담긴 화분이 없어요." },
+  book: { icon: "📚", what: "책", empty: "아직 꽂힌 책이 없어요." },
+};
+
+/**
+ * 잼·화분·자서전 진열장 — 보관함에 있는 그 종류를 모두 보인다(rules.ts의 caseContents). 손님도 같다.
+ * 잼 병은 분야·변이가 같은 것끼리 묶어 몇 병인지, 화분은 하나하나 품종과 원본 페이지로, 책은 눌러 펼친다.
+ */
+function DisplayCaseSheet({
+  caseId,
+  room,
+  byId,
+  reader,
+  onClose,
+}: {
+  caseId: DisplayCaseId;
+  room: RoomData;
+  byId: ReadonlyMap<string, Species>;
+  reader?: { mode: "owner" | "guest"; ownerNick: string; gid: string | null; uid: string | null };
+  onClose: () => void;
+}) {
+  const [book, setBook] = useState<RoomBook | null>(null);
+  const what = DISPLAY_CASES[caseId];
+  const text = CASE_TEXT[what];
+  const items = caseContents(room, caseId);
+  const guest = reader?.mode === "guest";
+  const label = FURNITURE_BY_ID.get(caseId)?.label ?? "진열장";
+  useEffect(() => {
+    track("souvenir_tap", { slug: caseId, guest });
+  }, [caseId, guest]);
+  if (book && reader) {
+    return <BookSheet book={book} room={room} mode={reader.mode} ownerNick={reader.ownerNick} gid={reader.gid} uid={reader.uid} catalog={[...byId.values()]} onClose={() => setBook(null)} />;
+  }
+  // 잼 병은 분야·변이가 같으면 한 칸에 몇 병으로.
+  const jars = new Map<string, { species: string; mut: NonNullable<(typeof items)[number]["mut"]>; n: number }>();
+  if (what === "jar") {
+    for (const x of items) {
+      const mut = MUTATION_ORDER.filter((m) => x.mut?.includes(m));
+      const key = `${x.species}~${mut.join("~")}`;
+      const had = jars.get(key);
+      jars.set(key, { species: x.species ?? "", mut, n: (had?.n ?? 0) + 1 });
+    }
+  }
+  const cell = "flex min-h-[104px] w-full flex-col items-center gap-1 rounded-2xl border border-stone bg-white px-1.5 py-2 text-center";
+  return (
+    <Sheet label={label} title={`${text.icon} ${guest && reader?.ownerNick ? `${reader.ownerNick}의 ` : ""}${label}`} onClose={onClose}>
+      <div className="mt-3">
+        {items.length === 0 ? (
+          <p className="text-[13px] leading-relaxed text-smoke">
+            {text.empty}
+            {!guest && ` 방에 놓인 ${text.what}을 ✏️ 꾸미기에서 「넣기」로 보관함에 넣으면 이 진열장 안에 진열돼요.`}
+          </p>
+        ) : (
+          <>
+            <p className="text-[12.5px] leading-relaxed text-smoke">
+              {what === "jar" ? "잼" : text.what} {items.length}{what === "book" ? "권" : what === "jar" ? "병" : "개"}이 진열돼 있어요.
+              {what === "pot" ? " 누르면 그 품종의 원본 페이지로 가요." : what === "book" ? " 누르면 책을 펼쳐요." : ""}
+              {!guest && ` 방에 꺼내 놓으려면 ✏️ 꾸미기의 보관함에서 눌러요.`}
+            </p>
+            <ul className="mt-2 grid grid-cols-3 gap-2">
+              {what === "jar" &&
+                [...jars.entries()].map(([key, j]) => (
+                  <li key={key} className={cell}>
+                    <svg viewBox="0 0 40 46" width="40" height="46" aria-hidden="true">
+                      <JarArt region={j.species} mut={j.mut} w={40} h={46} rainbow="#f47b20" />
+                    </svg>
+                    <span className="text-[11.5px] font-semibold leading-tight">{REGION_LABEL[j.species] ?? "분야"} 잼 ×{j.n}</span>
+                    {j.mut.length > 0 && <MutationChips mutations={j.mut} size="xs" />}
+                  </li>
+                ))}
+              {what === "pot" &&
+                items.map((x) => {
+                  const species = x.species ? byId.get(x.species) : undefined;
+                  const shown = room.shown.find((s) => s.id === x.id);
+                  const body = (
+                    <>
+                      {shown && <ShownIcon shown={shown} byId={byId} size={48} />}
+                      <span className="line-clamp-2 text-[11.5px] font-semibold leading-tight">{species?.title ?? "빠진 품종"}</span>
+                      {(x.mut?.length ?? 0) > 0 && <MutationChips mutations={x.mut ?? []} size="xs" />}
+                    </>
+                  );
+                  return <li key={x.id}>{species ? <Link href={species.href} className={cell}>{body}</Link> : <span className={cell}>{body}</span>}</li>;
+                })}
+              {what === "book" &&
+                items.map((x) => {
+                  const b = roomBookOf(x.id);
+                  const f = FURNITURE_BY_ID.get(x.id);
+                  const body = (
+                    <>
+                      <FurnitureIcon id={x.id} size={44} />
+                      <span className="line-clamp-2 text-[11.5px] font-semibold leading-tight">{f?.label ?? "책"}</span>
+                    </>
+                  );
+                  return (
+                    <li key={x.id}>
+                      {b && reader ? (
+                        <button type="button" className={cell} onClick={() => { track("souvenir_tap", { slug: x.id, guest }); setBook(b); }}>{body}</button>
+                      ) : f?.reading ? (
+                        <Link href={f.reading.href} className={cell}>{body}</Link>
+                      ) : (
+                        <span className={cell}>{body}</span>
+                      )}
+                    </li>
+                  );
+                })}
             </ul>
           </>
         )}

@@ -15,7 +15,7 @@ import { FurnitureStory } from "../room/FurnitureStory";
 import { STORY_COLLECTIONS, STORY_LABEL, STORY_SOURCES, type StoryCollection } from "../room/stories";
 import { activityOf } from "../room/activities";
 import { FurnitureIcon, RoomScene } from "../room/RoomArt";
-import { ANNEX_PRICES, firstOpenSpot, HALL_SLOTS, hasSurface, nextAnnexPrice, nextRoomSize, OWN_MAX, ROOM_SIZES, roomCount, onSale, stowedCount, weekLeft, weeklyPicks, type BuyRefusal } from "../room/rules";
+import { ANNEX_PRICES, DISPLAY_CASES, firstOpenSpot, HALL_SLOTS, isDisplayCase, hasSurface, nextAnnexPrice, nextRoomSize, OWN_MAX, ROOM_SIZES, roomCount, onSale, stowedCount, weekLeft, weeklyPicks, type BuyRefusal } from "../room/rules";
 import { GACHA_ID } from "../slot/rules";
 import { SELL_RATE, sellPrice } from "../slot/gift";
 import { useGarden, type GardenData } from "../store";
@@ -33,6 +33,9 @@ const GROUPS: Array<{ title: string; kinds: Furniture["kind"][] }> = [
   { title: "벽에 거는 것", kinds: ["wall", "frame-blank"] },
   { title: "창문", kinds: ["window"] },
 ];
+
+/** 진열장이 담는 것(상점 카드의 한 줄). */
+const CASE_WHAT = { jar: "잼 병", pot: "화분", book: "책" } as const;
 
 const REFUSAL: Record<BuyRefusal, string> = {
   unknown: "없는 물건이에요",
@@ -89,7 +92,7 @@ export function RoomShop({
         art={<FurnitureIcon id={f.id} size={56} />}
         title={f.label}
         badge={isNew(f) ? "NEW" : undefined}
-        sub={owned ? "가지고 있어요" : have > 0 ? `가진 것 ${have}개` : f.id === "piano" ? "15초 작곡 · 방문자는 감상" : activityOf(f.id)?.clips ? "▶ 실제 목소리 듣기" : activityOf(f.id) ? "누르면 움직여요" : f.story ? STORY_LABEL[f.story.kind] : f.reading ? "누르면 자서전 읽기" : f.shortcut ? "누르면 바로가기" : f.kind === "window" ? "벽 2칸 · 창밖은 지금 날씨" : f.size === 2 ? "2칸짜리" : "1칸짜리"}
+        sub={owned ? "가지고 있어요" : have > 0 ? `가진 것 ${have}개` : isDisplayCase(f.id) ? `보관함의 ${CASE_WHAT[DISPLAY_CASES[f.id]]}을 담아요` : f.id === "piano" ? "15초 작곡 · 방문자는 감상" : activityOf(f.id)?.clips ? "▶ 실제 목소리 듣기" : activityOf(f.id) ? "누르면 움직여요" : f.story ? STORY_LABEL[f.story.kind] : f.reading ? "누르면 자서전 읽기" : f.shortcut ? "누르면 바로가기" : f.kind === "window" ? "벽 2칸 · 창밖은 지금 날씨" : f.size === 2 ? "2칸짜리" : "1칸짜리"}
         buyLabel={owned ? "가짐" : priceText(f.price)}
         buyDisabled={owned || data.jam < f.price || have >= OWN_MAX}
         onOpen={() => { gardenFeedback("tap"); setOpen(f.id); }}
