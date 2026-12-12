@@ -13,7 +13,7 @@ import { footprint, isoSpecOf, isWallPos, WALL_H, type IsoPos } from "./isoPlace
 import { isoGeom } from "./IsoRoom";
 import { avatarAtFor, avatarBlocked, avatarPoint } from "../avatar/rules";
 import { FurnitureIcon, itemName, posLabel, RoomScene, ShownIcon, type SceneEdit } from "./RoomArt";
-import { applySurface, facingDir, firstOpenSpot, hasSurface, isShownId, move, movedIndex, place, recordingCleanup, stow, stowedCount, turn, type RoomData } from "./rules";
+import { applySurface, facingDir, firstOpenSpot, hasSurface, isShownId, move, movedIndex, place, recordingCleanup, roomCount, roomView, stow, stowedCount, turn, withRoomView, type RoomData } from "./rules";
 
 /**
  * 꾸미기 (docs/garden-miniroom-iso.md §7). 손가락 기준이다.
@@ -160,18 +160,21 @@ function stepPos(pos: IsoPos, key: string): IsoPos | null {
 
 export function RoomEditor({
   data,
+  which = 0,
   byId,
   now,
   onDone,
   say,
 }: {
   data: GardenData;
+  /** 꾸밀 방(0 = 첫 방). 방 하나를 떼어 꾸민다(rules.ts의 roomView) — 다른 방·복도에 놓인 것은 보관함에서 빠진다. */
+  which?: number;
   byId: ReadonlyMap<string, Species>;
   now: number;
   onDone: () => void;
   say: (text: string) => void;
 }) {
-  const [draft, setDraft] = useState<RoomData>(data.room);
+  const [draft, setDraft] = useState<RoomData>(() => roomView(data.room, which));
   const [hist, setHist] = useState<RoomData[]>([]);
   const [chip, setChip] = useState<Chip>("all");
   /** 고른 놓인 물건의 순번(돌리기 · 넣기). */
@@ -342,7 +345,7 @@ export function RoomEditor({
   };
 
   const finish = () => {
-    if (!useGarden.getState().saveRoom(draft)) {
+    if (!useGarden.getState().saveRoom(draft, which)) {
       say("방을 저장하지 못했어요. 다시 해 보세요");
       return;
     }
@@ -392,7 +395,7 @@ export function RoomEditor({
   return (
     <div ref={top} className="garden-room-editor">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[13px] font-bold text-[#2f9bd8]">✏️ 꾸미는 중</p>
+        <p className="text-[13px] font-bold text-[#2f9bd8]">✏️ {roomCount(data.room) > 1 ? `방 ${which + 1} ` : ""}꾸미는 중</p>
         <div className="flex gap-2">
           <button
             type="button"
@@ -422,12 +425,12 @@ export function RoomEditor({
           ? `${itemName(focused.it, draft, byId)} · ${posLabel(draft, focused)} — 끌어서 옮겨요.`
           : `물건을 끌어서 옮기고, 눌러서 돌리거나 넣어요. 작은 물건은 책상·탁자 위에 올라가요. 놓인 물건 ${draft.placed.length}개.`}
       </p>
-      {recordingCleanup({ ...data.room, placed: draft.placed }, true).targets.length > 0 && (
+      {recordingCleanup(withRoomView(data.room, which, draft), true).targets.length > 0 && (
         <p className="garden-key-note mt-1.5" role="status">키보드를 보관함에 넣고 완료하면 키에 녹음한 목소리가 지워져요. 그림은 남아요.</p>
       )}
 
       <div className="mt-2">
-        <RoomScene room={shown} byId={byId} now={now} label="꾸미는 중인 내 방" edit={{ ...edit, toolbar: tools }} />
+        <RoomScene room={shown} byId={byId} now={now} label={`꾸미는 중인 내 방${roomCount(data.room) > 1 ? ` ${which + 1}` : ""}`} edit={{ ...edit, toolbar: tools }} />
       </div>
 
       {/* 보관함 판이 방을 가리지 않게 아래에 자리를 비워 둔다. */}

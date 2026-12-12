@@ -826,3 +826,11 @@ keys: Array<{ f: string; s: string; v?: number /* s가 "rec"일 때만 */ }>
 - 책에게 묻기는 요청 때 요약 파일을 읽으므로 `next.config.ts`의 `outputFileTracingIncludes`로 배포본에 싣는다. 모델은 `BOOK_ASK_MODEL` → `WIKI_ASK_MODEL` 순.
 - 규칙 변경: `gardens/{gid}/reads/{uid}`, 공개 칭호의 `read`·`lib`. 점검은 `pnpm check:library-rules`(에뮬레이터 16건). 배포는 규칙 먼저.
 - 확인한 것: 모델 실호출 두 번(답할 수 있는 질문 → 〔1·2·3장〕 근거, 책에 없는 질문 → grounded false), Firestore REST의 "바뀌지 않았을 때만 쓰기", 로컬 독서대(도장·문장·씨앗·세트·칭호), 장 카드 그림. 확인하지 못한 것: 운영에서 로그인한 사람의 책에게 묻기 한 바퀴, 휴대폰의 낭독 목소리, 실제 손님의 빌려 읽기.
+
+### 방 늘리기 · 복도 (2026-12-12)
+
+- 상점 「가구」 맨 위에 **방 늘리기** — 둘째 방 100,000잼, 셋째 방 1,000,000잼(`room/rules.ts`의 `ANNEX_PRICES`). 더 산 방은 첫 방과 같은 크기이고, 방 넓히기를 하면 함께 넓어진다. 벽지·바닥재·배치는 방마다, 꼬마는 첫 방에만.
+- 방이 둘 이상이면 내 방·손님 방이 **방 1 · 복도 · 방 2 · 복도 · 방 3**을 옆으로 오간다(`room/House.tsx`). 갈 곳이 있다는 표시는 셋 — 위의 자리 표, 그림 양옆의 ‹ › 화살표(갈 곳 이름과 함께), 손가락으로 밀기.
+- 복도(`room/HallArt.tsx`)는 한 점 투시의 작은 갤러리. 왼쪽 벽 셋 · 막다른 벽 둘 · 오른쪽 벽 셋, 여덟 자리에 벽에 거는 것(벽걸이·액자·박제·기념품·카르텔 카드)만 건다. 꾸미기는 누르기만(`room/HallEditor.tsx`).
+- 장부: `RoomData.annex`(방마다 wall·floor·placed)와 `RoomData.hall`(한 줄 목록에 복도 번호 g — Firestore가 배열 안 배열을 받지 않는다). 방 하나를 꾸밀 때는 `roomView`로 떼어 기존 규칙을 그대로 쓰고, 보관함 수·키보드 번호는 집 전체로 센다(`allPlaced`).
+- **배포 순서**: `firestore.rules`의 `publicRoom()`에 `annex`·`hall`을 더했다. 규칙을 먼저 배포해야 한다 — 화면이 먼저 나가면 방을 늘린 사람의 공개 정원 올리기가 거절된다.
