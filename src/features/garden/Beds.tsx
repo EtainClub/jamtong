@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 
 import { track } from "@/lib/analytics";
 
+import { plantingPlan, DEW_CUT } from "./tending";
+import { PLAZA_SPEED, ripeTime } from "./rules";
 import { PlantArt } from "./GardenArt";
 import { parseRareKey, RARE_BY_ID, rareImage } from "./slot/rare";
 import { SeedSlot } from "./slot/SeedSlot";
@@ -52,6 +54,11 @@ export function Beds({
   say: (text: string) => void;
 }) {
   const { plant, harvest, dig, sell, shine, feed, showFruit } = useGarden.getState();
+  const [planning, setPlanning] = useState(false);
+  const [fast, setFast] = useState(false);
+  const emptyCount = data.beds.filter(p => !p).length;
+  const growing = data.beds.filter(p => p && p.ripeAt > now).length;
+  const plan = planning ? plantingPlan(data, catalog, fast) : [];
   const [picking, setPicking] = useState<number | null>(null);
   // 잼공 판 끝의 "슬롯 무료 한 번"으로 왔으면 바로 연다(slot/pending.ts).
   const [slotOpen, setSlotOpen] = useState(() => takeSlotRequest("seed"));
@@ -73,6 +80,11 @@ export function Beds({
   const ripe = data.beds
     .map((p, i) => (p && p.ripeAt <= now ? i : -1))
     .filter((i) => i >= 0);
+
+  const soonest = data.beds.reduce<number>((best, p, i) =>
+    p && (best < 0 || p.ripeAt < data.beds[best]!.ripeAt) ? i : best, -1);
+  const nextPlant = data.beds[soonest];
+  const remaining = nextPlant ? Math.max(0, nextPlant.ripeAt - now) : 0;
 
   const onHarvest = (i: number) => {
     const p = data.beds[i];
@@ -136,7 +148,7 @@ export function Beds({
 
   return (
     <div>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-y-2">
         <h2 className="text-[15px] font-bold">내 텃밭</h2>
         <button
           type="button"
@@ -177,6 +189,55 @@ export function Beds({
         )}
       </div>
 
+      {!yardEdit && <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl bg-[#edf4db] px-3 py-2 text-xs font-bold text-[#3e5929]">
+        <span className="mr-auto">🌱 성장 {growing} · 수확 {ripe.length} · 빈 밭 {emptyCount}</span>
+        {emptyCount > 0 && <button type="button" className="min-h-10 rounded-xl bg-[#385c34] px-3 text-white"
+          onClick={() => { setFast(false); setPlanning(true); }}>추천 심기</button>}
+        {!!data.dew && <button type="button" className="w-full rounded-xl bg-[#d7f1ff] px-2 py-3 text-[#155572] disabled:opacity-70"
+          disabled={!growing} onClick={() => {
+            if (useGarden.getState().useDew()) {
+              gardenFeedback("plant");
+              say(`💧 자라는 작물 ${growing}칸에 별빛 이슬을 뿌렸어요!`);
+            }
+          }}>💧 별빛 이슬 ×{data.dew} · {growing ? `${growing}칸 남은 시간 −${DEW_CUT * 100}%` : "심은 뒤에 사용해요"}</button>}
+      </div>}
+      {planning && <Sheet label="추천 심기" onClose={() => setPlanning(false)}>
+        <p className="my-3 text-[13px]">가진 일반 씨앗으로 빈 밭을 채워요. 연작으로 잼이 줄어드는 자리와 희귀 씨앗은 남겨 둬요.</p>
+        <div className="flex gap-2">
+          {["🌿 돌려짓기 우선", "⏱ 빠른 수확 우선"].map((label, i) =>
+            <button type="button" key={label} aria-pressed={fast === !!i} onClick={() => setFast(!!i)}
+              className="min-h-11 flex-1 rounded-xl border border-stone text-[13px] font-bold aria-pressed:bg-[#385c34] aria-pressed:text-white">{label}</button>)}
+        </div>
+        <ul className="my-3 space-y-2">{plan.map(({ i, species, rot, minutes }) =>
+          <li key={i} className="flex items-center gap-3 rounded-xl bg-[var(--g-panel)] p-3">
+            <span className="text-xl">{fruitIcon(species)}</span>
+            <span><b>{i+1}번 밭 · {species.title}</b>
+              <span className="block text-xs">{formatLeft(ripeTime(now, minutes, PLAZA_SPEED[plaza]) - now)} 뒤 수확 {rotationLabel(rot)}</span>
+            </span>
+          </li>)}</ul>
+        {plan.length ? <button type="button" className="min-h-12 w-full rounded-xl bg-[#385c34] font-bold text-white" onClick={() => {
+          for (const { i, species, rot } of plan) {
+            plant(i, species, plaza);
+            track("garden_plant", { tier: species.tier, rot });
+          }
+          gardenFeedback("plant");
+          setPlanning(false);
+          say(`🌱 ${plan.length}칸에 심었어요!`);
+        }}>{plan.length}칸에 한 번에 심기</button> : <p>추천할 일반 씨앗이 없어요. 빈 밭에서 직접 고르거나 온실에서 씨앗을 받아 보세요.</p>}
+      </Sheet>}
+      {!yardEdit && nextPlant && (
+        <button type="button" className="mt-2 block w-full rounded-xl border border-[#a1c781] bg-[#fbffec] px-3 py-2 text-left text-xs text-[#365630]"
+          onClick={() => remaining ? setSelected(soonest) : onHarvest(soonest)}>
+          <span className="flex justify-between gap-1 font-bold">
+            <span>{remaining ? "🌱 다음 수확" : "🧺 수확 준비 완료"} · {soonest + 1}번 밭</span>
+            <span>{remaining ? (remaining < MINUTE ? Math.ceil(remaining / 1000) + "초" : formatLeft(remaining)) + " 뒤 ›" : "지금 거두기 →"}</span>
+          </span>
+          <span className="mt-1 block truncate">{byId.get(nextPlant.speciesId)?.title}</span>
+          <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-[#dfeac9]">
+            <span className="block h-full rounded-full bg-[#54a269]" style={{ width: Math.max(0, 1 - remaining / Math.max(1, nextPlant.ripeAt - nextPlant.plantedAt)) * 100 + "%" }} />
+          </span>
+        </button>
+      )}
       <div className="garden-field mt-3">
         <IsoYard
           plots={data.beds.map((p) => {

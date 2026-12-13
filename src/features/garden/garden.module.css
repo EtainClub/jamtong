@@ -399,7 +399,7 @@
 @keyframes raid-beat-ring { 0% { transform: scale(.68); opacity: 1; } 12% { transform: scale(.68); opacity: 0; } 30% { transform: scale(1.15); opacity: 0; } 100% { transform: scale(.68); opacity: 1; } }
 
 /* 3형 — 전체 화면 무대. 탭과 광장을 덮는다. 나가는 단추가 늘 있다. */
-.game :global(.raid-stage-toggle) { position: absolute; right: 10px; top: -14px; z-index: 12; min-height: 32px; padding: 4px 12px; border-radius: 999px; background: #000c; box-shadow: inset 0 0 0 1.5px #fff8; color: #fff; font-size: 12px; font-weight: 800; }
+.game :global(.raid-stage-toggle) { position: relative; display: block; margin: 0 0 8px auto; z-index: 12; min-height: 32px; padding: 4px 12px; border-radius: 999px; background: #000c; box-shadow: inset 0 0 0 1.5px #fff8; color: #fff; font-size: 12px; font-weight: 800; }
 .game :global(.raid-arena.is-staged) { position: fixed; inset: 0; z-index: 60; margin: 0; overflow: hidden auto; overscroll-behavior: contain; border-radius: 0; padding: calc(18px + env(safe-area-inset-top)) max(16px, calc(50vw - 264px)) calc(28px + env(safe-area-inset-bottom)); animation: raid-stage-in .5s ease-out; }
 .game :global(.raid-arena.is-staged .raid-stage-toggle) { position: sticky; top: 0; display: block; margin: -6px 0 8px auto; }
 .game :global(.raid-arena.is-staged .raid-boss-box) { margin-bottom: 14px; }
@@ -940,4 +940,13 @@
 @media (prefers-reduced-motion: reduce) {
   .game :global(.garden-slot-cell.is-win > *), .game :global(.garden-slot-result), .game :global(.garden-slot-lever img.is-pulled),
   .game :global(.garden-slot-cabinet.is-busy), .game :global(.garden-slot-cabinet.is-win), .game :global(.garden-slot-sparks i), .game :global(.garden-slot-bulbs) { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .game :global(.raid-drop-pop) { animation: raid-drop .48s ease-out; }
+}
+@keyframes raid-drop {
+  from { opacity: 0; transform: translateY(26px) scale(.6); }
+  65% { transform: translateY(-6px) scale(1.08); }
+  to { opacity: 1; transform: none; }
 }

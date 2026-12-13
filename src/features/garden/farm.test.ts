@@ -3,6 +3,9 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { investigation } from "./clueLayout";
+import { bossSeed, earnDrops, plantingPlan, sprinkle } from "./tending";
+import { RAID_KINDS } from "./rules";
 
 import {
   baseJam,
@@ -167,4 +170,56 @@ test("마당 꾸미기: 잼으로 사서 정해진 자리에 놓고, 가진 수�
   assert.deepEqual(fixed.owned, { scarecrow: 1, well: YARD_OWN_MAX });
   assert.deepEqual(fixed.slots, ["scarecrow", null, null, "well", null]);
   assert.deepEqual(normalizeYard(undefined), freshYard());
+});
+
+test("추천 심기는 재고와 빈 칸을 지키고 연작을 피한다", () => {
+  const catalog = [sp("slow","a","flagship"), sp("fast","b","sprout")];
+  const data = { beds: [null, null, null], seeds: { slow: 1, fast: 1 }, plotLog: [{s:"old",r:"b"}] };
+  const plan = plantingPlan(data, catalog);
+  assert.deepEqual(plan.map(p => p.species.id), ["slow","fast"]);
+  assert.equal(plan[0].rot, ROTATION.other);
+  assert.equal(plantingPlan(data, catalog, true)[0].species.id, "fast");
+  assert.equal(plantingPlan({...data, beds:[null], plotLog:[{s:"fast",r:"b"}]}, [catalog[1]]).length, 0);
+  assert.deepEqual(data.seeds, { slow: 1, fast: 1 });
+});
+
+test("거대 잡초의 특별 보상은 물결별로 한 번, 한꺼번에 기준을 넘어도 두 가지 모두 지급", () => {
+  const pool = [sp("a","a","perennial"),sp("b","b","flagship"),sp("c","c","common")];
+  assert.equal(new Set(RAID_KINDS.map(k => bossSeed(k.id).id)).size, 6);
+  assert.equal(earnDrops({}, 100, 1, 9, pool), null);
+  const first = earnDrops({}, 100, 1, 10, pool)!.patch;
+  assert.equal(first.dew, 1);
+  assert.equal(earnDrops(first, 100, 1, 39, pool), null);
+  const both = {...first, ...earnDrops(first, 100, 1, 40, pool)!.patch};
+  assert.deepEqual(Object.values(both.rareSeeds!), [1]);
+  assert.deepEqual(earnDrops({}, 100, 1, 80, pool)!.patch, both);
+  assert.equal(earnDrops(both, 100, 1, 120, pool), null);
+  assert.equal(earnDrops(both, 100, 2, 10, pool)!.patch.dew, 2);
+});
+
+test("별빛 이슬은 자라는 작물에만 남은 시간 30% 단축, 빈 밭에서는 보존", () => {
+  const plant = { id: "1", speciesId: "a", plantedAt: 0, ripeAt: 100, speed: 1, harvests: 0 };
+  const data = { beds: [null, plant], dew: 1 };
+  assert.equal(sprinkle(data, 100), null);
+  const watered = sprinkle({...data, beds: [...data.beds, {...plant, ripeAt: 1100}]}, 100)!;
+  assert.deepEqual(watered.beds.map(p => p?.ripeAt), [undefined, 100, 800]);
+  assert.equal(sprinkle(watered, 100), null);
+});
+
+test("탐정 온실의 모든 사건에서 그림자 세 개에 해당하는 단서가 정확히 하나씩 놓인다", async () => {
+  const { buildCases } = await import("./catalog");
+  const cases = buildCases();
+  assert.ok(cases.length);
+  const layouts = new Set<string>();
+  for (const c of cases) {
+    const layout = investigation(c.id);
+    assert.deepEqual(layout, investigation(c.id));
+    assert.deepEqual([...layout.shelf].sort(), [0,1,2,3,4,5]);
+    assert.equal(layout.clues.length, c.options.length);
+    assert.equal(new Set(layout.clues).size, 3);
+    for (const id of layout.clues) assert.ok(layout.shelf.includes(id));
+    assert.equal(c.options.filter(o => o.answer).length, 1);
+    layouts.add(layout.shelf.join(""));
+  }
+  assert.ok(layouts.size > 1);
 });

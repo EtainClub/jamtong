@@ -556,7 +556,7 @@ export function GardenApp({
         </div>
       ) : (
         <div role="tabpanel" id={`garden-panel-${tab}`} aria-labelledby={`garden-tab-${tab}`} className={`garden-screen garden-screen-${seg} mt-3`}>
-          {(tab === "beds" || tab === "plaza") && (
+          {((tab === "beds" && seg !== "greenhouse") || tab === "plaza") && (
             <header className="garden-world-header is-band">
               <GardenScenery raining={isRaining(now)} />
               {/* 날씨(단비·별똥별·장마)는 텃밭에만 닿는다. 모든 탭의 머리에 두지 않고 텃밭 띠의 부제 자리에 건다 —
@@ -597,7 +597,7 @@ export function GardenApp({
           {tab !== "room" && (
             <div key={seg} className="garden-screen-body mt-4">
               {(seg === "beds" || seg === "shop") && coach}
-              {seg !== "beds" && tip && <div className="mt-4">{tip}</div>}
+              {seg !== "beds" && seg !== "greenhouse" && tip && <div className="mt-4">{tip}</div>}
               <div className="mt-4">
                 {seg === "beds" && (
                   <Beds
@@ -611,7 +611,7 @@ export function GardenApp({
                     say={say}
                   />
                 )}
-                {seg === "greenhouse" && <Greenhouse data={data} catalog={catalog} now={now} say={say} />}
+                {seg === "greenhouse" && <Greenhouse plaza={plaza.level} openBeds={() => go("beds")} data={data} catalog={catalog} now={now} say={say} />}
                 {seg === "flowers" && <FlowerBed data={data} catalog={catalog} blooms={flowers.blooms} uid={uid} now={now} say={say} />}
                 {seg === "plaza" && <PlazaView plaza={plaza} catalog={catalog} byId={byId} leaves={leaves} uid={uid} now={now} say={say} />}
                 {seg === "shop" && (

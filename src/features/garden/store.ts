@@ -2,6 +2,7 @@
 
 import { pianoNotes, pianoSong, type PianoEvent } from "./room/piano";
 
+import { earnDrops, sprinkle } from "./tending";
 import { create } from "zustand";
 
 import {
@@ -117,6 +118,8 @@ import type { Case, Fruit, Mutation, Plant, PlazaLevel, Species } from "./types"
  */
 
 export interface GardenData {
+  dew?: number;
+  raidDrops?: Record<string, number[]>;
   v: 1;
   jam: number;
   beds: Array<Plant | null>;
@@ -489,6 +492,8 @@ export interface WeedReward {
 }
 
 interface GardenState {
+  earnRaidDrops: (day: number, wave: number, hits: number, catalog: Species[]) => string | null;
+  useDew: () => boolean;
   data: GardenData | null;
   /** 첫 렌더 뒤에 부른다. localStorage는 서버 렌더에 없다. */
   boot: (catalog: Species[]) => void;
@@ -1200,6 +1205,24 @@ export const useGarden = create<GardenState>((set, get) => {
       return got.jam;
     },
 
+    earnRaidDrops: (day, wave, hits, catalog) => {
+      const d = get().data;
+      if (!d) return null;
+      const drop = earnDrops(d, day, wave, hits, catalog);
+      if (!drop) return null;
+      commit({ ...d, ...drop.patch });
+      return drop.message;
+    },
+
+    useDew: () => {
+      const d = get().data;
+      if (!d) return false;
+      const patch = sprinkle(d, Date.now());
+      if (!patch) return false;
+      commit({ ...d, ...patch });
+      return true;
+    },
+
     markRaidPart: (key, form) => {
       const d = get().data;
       const k = String(key);
@@ -1555,6 +1578,7 @@ export const useGarden = create<GardenState>((set, get) => {
         seeds,
         cases: {
           solved: [...d.cases.solved, c.id],
+          retried: firstTry ? d.cases.retried ?? [] : [...(d.cases.retried ?? []), c.id],
           missed: d.cases.missed.filter((id) => id !== c.id),
           day: today,
           today: [...(d.cases.day === today ? d.cases.today : []), c.id],

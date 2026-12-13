@@ -52,6 +52,8 @@ import {
   type RaidPool,
   type RaidRoleId,
 } from "./rules";
+import { bossSeed, DEW_AT, SEED_AT, DEW_CUT } from "./tending";
+import { rareImage } from "./slot/rare";
 import { useGarden } from "./store";
 import { aidActive, type CurrentRaid, type RaidState } from "./useRaid";
 
@@ -119,6 +121,16 @@ export function RaidArena({
   say: (text: string) => void;
 }) {
   const g = RAID_GIMMICKS[kind.id];
+  const prize = bossSeed(kind.id);
+  const damage = raid.me.hits;
+  const target = damage < DEW_AT ? DEW_AT : SEED_AT;
+  const rewardStage = damage >= SEED_AT ? 2 : damage >= DEW_AT ? 1 : 0;
+  const [seenReward, setSeenReward] = useState(rewardStage);
+  const [rewardUntil, setRewardUntil] = useState(0);
+  if (rewardStage > seenReward) {
+    setSeenReward(rewardStage);
+    setRewardUntil(now + 2400);
+  }
   const spent = raid.me.uses >= RAID_USES_PER_PERSON;
   const gap = raidGapWindow(now, r.spawnedAt, r.hp);
   const frenzy = raidFrenzy(r.spawnedAt, now);
@@ -162,9 +174,9 @@ export function RaidArena({
     if (form > formSeen) setMorphUntil(now + FORM_CUT_MS);
   }
   const morphing = now < morphUntil;
-  // 3형의 전체 화면 무대. 나가면 이 물결 동안은 다시 저절로 열리지 않는다.
-  const [stageOff, setStageOff] = useState(false);
-  const staged = form === 3 && !stageOff;
+  // 광장에 들어올 때 다른 잡초를 가리지 않도록 3형 무대는 직접 연다.
+  const [stageOpen, setStageOpen] = useState(false);
+  const staged = form === 3 && stageOpen;
   const [surgeSeen, setSurgeSeen] = useState(surge.count);
   const [surgeUntil, setSurgeUntil] = useState(0);
   if (surge.count !== surgeSeen) {
@@ -534,7 +546,7 @@ export function RaidArena({
     >
       {staged && <Invade kind={kind} />}
       {form === 3 && (
-        <button type="button" onClick={() => setStageOff(!stageOff)} className="raid-stage-toggle">
+        <button type="button" onClick={() => setStageOpen(!stageOpen)} className="raid-stage-toggle">
           {staged ? "↙ 광장으로" : "⛶ 전체 화면 무대"}
         </button>
       )}
@@ -558,6 +570,9 @@ export function RaidArena({
 
       {/* 커진 몸이 위로 솟을 자리를 조금 비워 둔다. 나머지는 위의 글 뒤로 겹친다. */}
       <div className="raid-boss-box relative mx-auto mt-2" style={{ width: box, height: box, marginTop: Math.round(box * (FORM_SCALE[form] - 1) * 0.55) + 8 }}>
+        {now < rewardUntil && <span key={seenReward} className="raid-drop-pop pointer-events-none absolute inset-x-0 top-1/3 z-10 mx-auto w-fit rounded-2xl border-2 border-white bg-[#fff3be] px-3 py-2 text-center text-sm font-black text-[#653d0d] shadow-lg">
+          {seenReward === 2 ? "💎 " + prize.label : "💧 별빛 이슬"} 획득!
+        </span>}
         <button
           type="button"
           aria-label={spent ? "이번 거대 잡초에 기력을 다 썼어요 — 아래 지원으로 도울 수 있어요" : `${kind.name} 때리기 (체력 ${left} 남음)`}
@@ -686,6 +701,23 @@ export function RaidArena({
         )}
       </div>
 
+      <div className="relative z-10 mt-2 flex items-center gap-2 rounded-2xl border border-amber-200 bg-[#fff6dc] px-3 py-2 text-[#59371b]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={rareImage(prize.id)} width={44} height={44} alt="" className="rounded-xl" />
+        <div className="min-w-0 flex-1 text-[11.5px] leading-snug">
+          <div className="flex justify-between gap-1 font-bold">
+            <span>내 기여 {damage}</span>
+            <span>{damage >= SEED_AT ? "🎉 두 선물 모두 획득!" : (target - damage) + " 더 치면 " + (target === DEW_AT ? "별빛 이슬" : prize.label)}</span>
+          </div>
+          <div className="my-1 h-2 overflow-hidden rounded-full bg-[#e9d5ab]">
+            <div className="h-full rounded-full bg-[#ca781b] transition-[width]" style={{width: Math.min(100, damage / SEED_AT * 100) + "%"}} />
+          </div>
+          <span>{damage >= DEW_AT ? "✓" : DEW_AT} 💧 별빛 이슬　{damage >= SEED_AT ? "✓" : SEED_AT} 💎 {prize.label}</span>
+          <details><summary className="cursor-pointer py-1">이번 잡초의 선물 효과</summary>
+            쓰러뜨리지 못해도 물결마다 한 번씩 받아요. 이슬은 모든 작물의 남은 시간을 {DEW_CUT * 100}% 줄여요. {prize.hint}
+          </details>
+        </div>
+      </div>
       {/* 싸움 HUD — 보스 바로 아래, 화면 아래쪽에 붙는다. 치는 동안 보스 게이지와 내 기력이 한눈에. */}
       <div className="raid-hud sticky bottom-2 z-20 mt-2 rounded-2xl px-2.5 py-2" aria-label="싸움 현황">
         <div className="flex items-center justify-between gap-2 px-1.5 text-[11px] font-bold">

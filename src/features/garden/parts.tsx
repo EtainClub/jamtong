@@ -15,7 +15,7 @@ import type { Mutation, Note, NoteKind } from "./types";
  *   정원 안에서 쪽지만은 사이트 색을 따른다 — 쪽지는 자료이기 때문이다.
  */
 
-const KIND_LABEL: Record<NoteKind, string> = {
+export const KIND_LABEL: Record<NoteKind, string> = {
   FACT: "사실",
   CLAIM: "주장",
   INTERPRETATION: "해석",

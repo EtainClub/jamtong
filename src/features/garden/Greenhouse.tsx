@@ -1,15 +1,18 @@
 "use client";
 
-import Link from "next/link";
+import { DetectiveBadge } from "./DetectiveArt";
+import { Investigation } from "./Investigation";
+import css from "./detective.module.css";
 import { useEffect, useState } from "react";
 
 import { track } from "@/lib/analytics";
 
 import { gardenFeedback } from "./feedback";
 import { NoteCard } from "./parts";
-import { CASE_BOX_EVERY, CASE_JAM, kstDay, todaysCases } from "./rules";
+import { CASE_BOX_EVERY, CASE_JAM, rotationLabel, todaysCases } from "./rules";
 import { useGarden, type GardenData } from "./store";
-import type { Case, Species } from "./types";
+import { plantingPlan } from "./tending";
+import type { Case, Species, PlazaLevel } from "./types";
 
 /**
  * 탐정 온실 — SNS에서 도는 주장에 답하는 내용을 찾는 선택 구역. 설계는 docs/garden-game.md §4.
@@ -33,17 +36,23 @@ function loadCases(): Promise<Case[]> {
 }
 
 export function Greenhouse({
+  plaza, openBeds,
   data,
   catalog,
   now,
   say,
 }: {
+  plaza: PlazaLevel; openBeds: () => void;
   data: GardenData;
   catalog: Species[];
   now: number;
   say: (text: string) => void;
 }) {
   const [cases, setCases] = useState<Case[] | null>(null);
+  const [selected, setSelected] = useState("");
+  const [search, setSearch] = useState("");
+  const [archive, setArchive] = useState(false);
+  const [onlyRetry, setOnlyRetry] = useState(false);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let alive = true;
@@ -69,55 +78,83 @@ export function Greenhouse({
 
   const today = todaysCases(cases, data.cases, now);
   const solved = new Set(data.cases.solved);
-  const doneToday = data.cases.day === kstDay(now) ? data.cases.today.length : 0;
-  const toBox = CASE_BOX_EVERY - (data.cases.solved.length % CASE_BOX_EVERY);
-
+  const doneToday = today.filter(c => solved.has(c.id)).length;
+  const toBox = CASE_BOX_EVERY - (solved.size % CASE_BOX_EVERY);
+  const current = today.find(c => c.id === selected) ?? today.find(c => !solved.has(c.id)) ?? today[0];
+  const index = new Map(cases.map(c => [c.id, c]));
+  const review = [...(onlyRetry ? data.cases.retried ?? [] : data.cases.solved)].reverse()
+    .map(id => index.get(id)).filter((c): c is Case => !!c && (c.policyTitle + c.rumor).includes(search.trim()));
+  const next = today.find(c => !solved.has(c.id));
+  const species = catalog.find(s => s.id === current?.speciesId);
+  const site = species && data.seeds[species.id] ? plantingPlan(data, [species])[0] : undefined;
   return (
     <section aria-labelledby="greenhouse-title">
-      <div className="rounded-2xl bg-[var(--g-panel)] px-4 py-3">
-        <h2 id="greenhouse-title" className="text-[15px] font-bold">
-          🔍 탐정 온실
-        </h2>
-        <p className="mt-1 text-[12.5px] leading-relaxed text-graphite">
-          SNS에서 도는 말에 답하는 내용을 셋 중에서 찾아요. 틀려도 잃는 건 없어요. 풀면 그 정책의 씨앗과 잼(처음에
-          맞히면 {CASE_JAM.first}, 아니면 {CASE_JAM.later})을 받고, {CASE_BOX_EVERY}건마다 🎁 온실 상자가 열려요.
-        </p>
-        <p className="mt-2 text-[12px] font-semibold text-graphite tabular-nums">
-          오늘 사건 {doneToday}/{today.length} · 푼 사건 {solved.size}건 · 온실
-          상자까지 {toBox}건
-        </p>
+      <div className={css.mast}>
+        <h2 id="greenhouse-title">탐정 온실</h2>
+        <span aria-label={`오늘 ${today.length}건 중 ${doneToday}건 해결`}>{doneToday}/{today.length} 해결</span>
+        <button type="button" aria-pressed={archive} onClick={() => setArchive(!archive)}>
+          {archive ? "← 오늘의 사건" : "수사 노트 · " + solved.size}
+        </button>
       </div>
-
-      <div className="mt-3 space-y-3">
-        {today.map((c) => (
-          <CaseCard key={c.id} c={c} solved={solved.has(c.id)} catalog={catalog} say={say} />
-        ))}
-      </div>
-
-      {today.length > 0 && today.every((c) => solved.has(c.id)) && (
-        <p className="mt-4 text-center text-[13px] text-smoke">오늘 사건을 다 풀었어요. 내일 새 사건이 와요.</p>
-      )}
-      {today.length === 0 && (
-        <p className="mt-4 text-center text-[13px] text-smoke">
-          {cases.length ? "온실의 사건을 모두 풀었어요. 새 정책이 들어오면 사건도 늘어요." : "아직 사건이 없어요."}
-        </p>
-      )}
+      {archive ? <>
+        <input type="search" aria-label="수사 노트 검색" placeholder="정책 이름이나 도는 말 검색" value={search}
+          onChange={e => setSearch(e.target.value)} className="w-full rounded-xl border border-stone bg-canvas p-3 text-base" />
+        <label className="flex min-h-11 items-center gap-2 text-[13px]"><input type="checkbox" checked={onlyRetry} onChange={e => setOnlyRetry(e.target.checked)} />다시 골라 푼 사건만 보기</label>
+        {!review.length && <p className="py-4 text-center text-sm">해당하는 사건이 없어요.</p>}
+        {review.map(c => <details key={c.id} className="mb-2 rounded-2xl bg-[var(--g-panel)] p-3">
+          <summary className="cursor-pointer text-sm font-bold">{c.policyTitle}</summary>
+          <CaseCard c={c} solved catalog={catalog} say={say} />
+        </details>)}
+      </> : null}
+      {!current ? archive ? null : <p className="py-4 text-center text-sm">지금 풀 사건이 없어요. 수사 노트에서 근거를 다시 볼 수 있어요.</p> : <div hidden={archive}>
+        <div className={css.files}>
+          {today.map((c,i) => <button type="button" key={c.id} aria-pressed={current.id === c.id}
+            onClick={() => { setSelected(c.id); gardenFeedback("tap"); }}>
+            {solved.has(c.id) ? "✓ 해결" : "사건"} 0{i+1}</button>)}
+        </div>
+        {today.map((c,i) => <div key={c.id} hidden={current.id !== c.id}>
+          <CaseCard c={c} variant={i} solved={solved.has(c.id)} catalog={catalog} say={say}
+            onSolved={() => setSelected(c.id)} />
+        </div>)}
+        <div className={css.rewards}>
+          <span>🍯 {data.cases.missed.includes(current.id) || data.cases.retried?.includes(current.id) ? CASE_JAM.later : CASE_JAM.first} 잼{!data.cases.missed.includes(current.id) && !solved.has(current.id) && " · 첫 시도"}</span>
+          {Array.from({length: CASE_BOX_EVERY}, (_,i) => <i key={i} data-on={i < CASE_BOX_EVERY - toBox}/>)}
+          <span>🎁 {toBox}건 뒤</span>
+        </div>
+        {solved.has(current.id) && <div className="mt-3 space-y-2 text-[13px]">
+          <div className="rounded-2xl bg-[var(--g-panel)] p-3">
+            <p className="font-bold">🌱 {current.policyTitle} · 보유 {data.seeds[current.speciesId] ?? 0}개</p>
+            {site && species ? <button type="button" className="mt-2 min-h-11 w-full rounded-xl bg-[#315741] px-3 font-bold text-white" onClick={() => {
+              useGarden.getState().plant(site.i, species, plaza);
+              track("garden_plant", {tier: species.tier, rot: site.rot});
+              gardenFeedback("plant");
+              say(`🌱 ${site.i+1}번 밭에 정책 씨앗을 심었어요!`);
+            }}>{site.i+1}번 밭에 바로 심기 {rotationLabel(site.rot)}</button> :
+            <button type="button" onClick={openBeds} className="min-h-10 font-semibold underline">내 텃밭 보기 →</button>}
+          </div>
+          {next ? <button type="button" onClick={() => setSelected(next.id)} className="min-h-11 w-full rounded-xl border border-stone font-bold">다음 미해결 사건 →</button> :
+            <p className="text-center font-bold">🎉 오늘의 사건을 모두 해결했어요!</p>}
+        </div>}
+      </div>}
     </section>
   );
 }
 
 function CaseCard({
+  variant = 0,
+  onSolved,
   c,
   solved,
   catalog,
   say,
 }: {
   c: Case;
+  variant?: number;
+  onSolved?: () => void;
   solved: boolean;
   catalog: Species[];
   say: (text: string) => void;
 }) {
-  const [tried, setTried] = useState<number[]>([]);
   const answer = c.options.find((o) => o.answer);
 
   const pick = (index: number) => {
@@ -125,17 +162,15 @@ function CaseCard({
     const garden = useGarden.getState();
     if (!o.answer) {
       gardenFeedback("tap");
-      setTried((t) => [...t, index]);
       garden.missCase(c.id);
       return;
     }
     const result = garden.solveCase(c, catalog);
     if (!result) return;
+    onSolved?.();
     track("case_solve", { first_try: result.firstTry });
     gardenFeedback("reward");
-    const parts = [`🍯 +${result.jam}`];
-    if (result.seed) parts.push(`🌱 「${result.seed.title}」`);
-    say(`🔍 찾았어요! ${parts.join(" · ")}`);
+    say(`수사 완료! 🍯 +${result.jam}${result.seed ? " · 🌱 씨앗 +1" : ""}`);
     if (result.box) {
       const box = result.box;
       setTimeout(() => say(`🎁 온실 상자: 「${box.title}」 씨앗`), 2400);
@@ -143,58 +178,19 @@ function CaseCard({
   };
 
   return (
-    <article className="rounded-2xl border border-stone bg-eggshell px-3.5 py-3 text-ink">
-      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-smoke">
-        <span className="rounded bg-canvas px-1.5 py-0.5">도는 주장</span>
-        {/* 정책 이름은 풀고 나서 보인다. 먼저 보이면 같은 이름이 붙은 보기를 고르는 놀이가 된다. */}
-        {solved && (
-          <Link href={c.href} className="truncate underline-offset-2 hover:text-ink hover:underline">
-            「{c.policyTitle}」
-          </Link>
-        )}
-      </p>
-      <p className="mt-1.5 text-[14px] font-semibold leading-relaxed">“{c.rumor}”</p>
-
-      {solved && answer ? (
-        <div className="mt-3">
-          <p className="mb-1.5 text-[12px] font-semibold text-graphite">이 말에 답하는 내용</p>
-          <NoteCard
-            note={answer.note}
-            pageHref={answer.href}
-            onSource={() => track("evidence_open", { source: "garden", note_id: answer.note.id })}
-          />
+    <article className={css.file}>
+      <div className={css.pin}>
+        <div><b>도는 주장</b> {solved ? "어떤 근거를 찾았을까요?" : "이 말에 답하는 근거는?"}</div>
+        <p>“{c.rumor}”</p>
+      </div>
+      {solved && answer ? <div className={css.solved}>
+        <div className={css.badge}>
+          <DetectiveBadge />
+          <div className={css.stamp}>수사 완료</div>
         </div>
-      ) : (
-        <>
-          <p className="mt-3 text-[12px] font-semibold text-graphite">이 말에 답하는 내용은 무엇일까요?</p>
-          <ul className="mt-1.5 space-y-2">
-            {c.options.map((o, i) => {
-              const wrong = tried.includes(i);
-              return (
-                <li key={o.note.id}>
-                  <button
-                    type="button"
-                    disabled={wrong}
-                    onClick={() => pick(i)}
-                    className="block w-full rounded-xl border border-stone bg-canvas px-3 py-2.5 text-left text-[13px] leading-relaxed hover:border-graphite disabled:opacity-60"
-                  >
-                    {o.note.text}
-                  </button>
-                  {wrong && (
-                    <p className="mt-1 px-1 text-[11.5px] text-smoke">
-                      이건{" "}
-                      <Link href={o.href} className="underline underline-offset-2">
-                        「{o.policyTitle}」
-                      </Link>{" "}
-                      이야기예요. 다른 보기를 골라 보세요.
-                    </p>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
+        <NoteCard note={answer.note} pageHref={answer.href}
+          onSource={() => track("evidence_open", { source: "garden", note_id: answer.note.id })} />
+      </div> : <Investigation c={c} variant={variant} pick={pick} />}
     </article>
   );
 }

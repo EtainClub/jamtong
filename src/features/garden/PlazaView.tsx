@@ -11,6 +11,7 @@ import { firebaseConfigured } from "@/lib/firebase/client";
 import { watchMine, watchRaidWave, type Raid, type RaidMine } from "@/lib/firebase/raid";
 
 import { GroundDetails, WeedArt } from "./GardenArt";
+import { bossSeed, DEW_AT, SEED_AT } from "./tending";
 import { RaidArena } from "./RaidArena";
 import { RaidBell } from "./raid/RaidBell";
 import { RaidJam } from "./raid/Rewards";
@@ -138,6 +139,7 @@ export function PlazaView({
       say("🍄 포자를 다 뽑았어요! 다음 빈틈 동안 문지르기가 절반이에요");
     } else say(`🍄 포자 ${cells.filter((c) => sporeAt.includes(c)).length}/${SPORE_COUNT}`);
   };
+  const meadow = useRef<HTMLDivElement>(null);
   const weedByCell = new Map(plaza.weeds.map((w) => [w.cell, w]));
   // 시든 잎. 두 시간에 한 장, 잡초가 없는 칸에 떨어진다. 다 덮였으면 뽑아야 보인다.
   const leafLedger = useGarden((s) => s.data?.leaves);
@@ -208,6 +210,16 @@ export function PlazaView({
           {plaza.level === "clean" ? " 수확할 때 15% 확률로 광장의 축복(×2)이 붙어요." : ""}
           {" "}새로 심는 씨앗부터 적용돼요.
         </p>
+        <div className="mt-2 flex items-center justify-between gap-2 text-xs font-bold">
+          <span>{need ? `전광판을 열려면 ${need}포기 더!` : "✨ 오늘의 전광판 열림"}</span>
+          <button type="button" className="min-h-10 rounded-xl bg-white/85 px-3 text-[#335232]"
+            onClick={() => (need ? meadow.current : document.getElementById("billboard"))?.scrollIntoView({ block: "center" })}>
+            {need ? "잡초 뽑으러 가기" : "오늘의 카드 보기"} ↓
+          </button>
+        </div>
+        <div className="mt-1 h-2 overflow-hidden rounded-full bg-black/10">
+          <div className="h-full rounded-full bg-[#4b9358]" style={{ width: (1 - need / (PLAZA_CELLS - CLEAN_MAX)) * 100 + "%" }} />
+        </div>
       </div>
 
       {oxQuiz && <WeedQuiz quiz={oxQuiz} onClose={() => setOxQuiz(null)} say={say} />}
@@ -215,7 +227,7 @@ export function PlazaView({
       <RaidPanel raid={raid} catalog={catalog} byId={byId} uid={uid} now={now} sporeBoost={sporeBoost} say={say} />
       <RaidBell say={say} />
 
-      <div className="garden-plaza mt-3 rounded-3xl">
+      <div ref={meadow} className="garden-plaza mt-3 rounded-3xl">
         <GroundDetails />
         <div className="garden-field-sign" aria-hidden="true">TOWN GARDEN <span>우리 손으로 가꾸는 정원</span></div>
         <div className="garden-plaza-grid grid grid-cols-6">
@@ -423,6 +435,17 @@ function useRub(rub: () => void) {
   };
 }
 
+function useRaidDrops(day: number, wave: number | undefined, hits: number, catalog: Species[], say: (text: string) => void) {
+  useEffect(() => {
+    if (!wave) return;
+    const message = useGarden.getState().earnRaidDrops(day, wave, hits, catalog);
+    if (message) {
+      gardenFeedback("reward");
+      say(message + " · 텃밭에서 사용해요!");
+    }
+  }, [day, wave, hits, catalog, say]);
+}
+
 /**
  * 거대 잡초. 광장이 무성해지면 하루 RAID_PER_DAY번까지 나타나고, 다 같이 쳐서 쓰러뜨린다.
  * 한 사람은 물결마다 기력 RAID_USES_PER_PERSON번까지(빈틈이면 한 번이 두 배) — 혼자서는 쓰러뜨리지 못한다.
@@ -448,6 +471,7 @@ function RaidPanel({
 }) {
   const r = raid.raid;
   const spent = raid.me.uses >= RAID_USES_PER_PERSON;
+  useRaidDrops(raid.day, r?.wave, raid.me.hits, catalog, say);
 
   // 싸우는 모습을 보던 중에 쓰러지면 피날레를 잠깐 보여 준다. 처음부터 쓰러진 것을 연 사람에게는 보이지 않는다.
   const [seen, setSeen] = useState<{ id: string; phase: string } | null>(r ? { id: r.id, phase: r.phase } : null);
@@ -495,6 +519,7 @@ function RaidPanel({
   const odds = (p: number) => `${TIER_LABEL.flagship} ${Math.round((1 - p) * 100)}% · ${TIER_LABEL.perennial} ${Math.round(p * 100)}%`;
   return (
     <RaidArena
+      key={r.id}
       raid={raid}
       r={r}
       kind={kind}
@@ -582,6 +607,10 @@ function RaidRewardCard({
   const odds = (p: number) => `${TIER_LABEL.flagship} ${Math.round((1 - p) * 100)}% · ${TIER_LABEL.perennial} ${Math.round(p * 100)}%`;
   const order = `${day === kstDayNumber(now) ? "오늘" : "어제"} ${raidSlotLabel(r.wave)} 거대 잡초${r.v3 ? " · 🌀 변신하는 거대 잡초" : ""}`;
 
+  const drops = useGarden(st => st.data?.raidDrops?.[key]);
+  const extras = drops?.includes(DEW_AT) && <p className="mt-2 rounded-xl bg-white/70 px-3 py-2 text-xs font-bold text-[#41572d]">
+    내 기여 보상 · 💧 별빛 이슬{drops.includes(SEED_AT) && " · 💎 " + bossSeed(kind.id).label} 지급 완료
+  </p>;
   if (won) {
     const loot = raidLoot("defeated", stars, mine);
     const sample = Math.min(SAMPLES_PER_TROPHY, (samples?.[kind.id] ?? 0) + (claimed ? 0 : 1));
@@ -594,6 +623,7 @@ function RaidRewardCard({
         <p className="text-[11.5px] opacity-75">
           {order} · {r.spawnedAt !== null && r.defeatedAt !== null ? `${Math.max(1, Math.round((r.defeatedAt - r.spawnedAt) / 60_000))}분 만에` : ""}
         </p>
+        {extras}
         <RollCall names={r.names ?? []} fighters={r.fighters} />
         {r.v3 && <RaidJam raidKey={key} cleared={stars} ended lastForm={me.form} say={say} />}
         {part && !claimed && (
@@ -639,6 +669,7 @@ function RaidRewardCard({
       <h3 className="text-[14px] font-bold">💨 {kind.escaped}</h3>
       <p className="text-[11.5px] opacity-75">{order}</p>
       {r.v3 && <RaidJam raidKey={key} cleared={0} ended lastForm={me.form} say={say} />}
+      {extras}
       <p className="mt-0.5 text-[12px] opacity-85">
         {r.fighters.toLocaleString()}명이 {(total - left).toLocaleString()}/{total.toLocaleString()}만큼 쳤지만 쓰러뜨리지 못했어요.{" "}
         {r.v3 ? `빈틈에 모이면 ${need.least}명, 아니면 ${need.most}명이 필요해요.` : `${need.most}명이 기력을 다 쓰면 잡혀요.`}
@@ -737,6 +768,7 @@ function OwedWave({
   const me: RaidMine = (firebaseConfigured ? mineRemote : local?.mine) ?? { hits: 0, uses: 0, aids: 0, aidAt: null, role: null, form: 0 };
 
   const ledger = useGarden((st) => st.data);
+  useRaidDrops(day, wave, me.hits, catalog, say);
   if (!base || !ledger) return null;
   const phase = raidPhase(base, now);
   if (phase === "active") return null;

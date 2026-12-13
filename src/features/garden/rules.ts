@@ -1245,6 +1245,8 @@ export const CASE_JAM = { first: 20, later: 10 } as const;
 export const CASE_BOX_EVERY = 3;
 
 export interface CaseLedger {
+  /** 한 번 이상 다시 골라 해결한 사건. 복습용. */
+  retried?: string[];
   /** 푼 사건 id. */
   solved: string[];
   /** 한 번이라도 틀린 사건 id. 새로고침으로 "처음에 맞힘"을 다시 받지 못하게. */

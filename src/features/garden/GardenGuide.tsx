@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { ROOM_PITY, ROOM_SPIN_COST, SEED_PITY, SEED_SPIN_COST, SEED_TABLE, SLOT_SPINS_PER_DAY } from "./slot/rules";
 
+import { bossSeed, DEW_AT, DEW_CUT, SEED_AT } from "./tending";
 import { FRAME_BLANK, FURNITURE_BY_ID } from "./room/catalog";
 import { ROOM_SIZES } from "./room/rules";
 import { giftPool } from "./memorial/ox";
@@ -304,6 +305,7 @@ export function GardenGuide({ section, onClose }: { section: string; onClose: ()
               🎰 슬롯머신 두 대 — 텃밭은 🍯{SEED_SPIN_COST}로 씨앗(희귀 씨앗 {pct(SEED_TABLE.filter((r) => r.outcome.kind === "rare").reduce((a, r) => a + r.p, 0))}, 천장 {SEED_PITY}번), 방은 🍯{ROOM_SPIN_COST}로 오늘의 진열(가구·벽지·바닥재·음원) 가운데 하나(천장 {ROOM_PITY}번).
               각각 하루 {SLOT_SPINS_PER_DAY}번까지이고, 칸마다의 확률은 슬롯의 「확률 보기」에 있어요. 평균으로 받는 값은 내는 잼보다 적어요 — 놀이로 즐겨 주세요.
             </li>
+            <li>🌱 텃밭의 추천 심기는 일반 씨앗으로 빈 칸을 채워요. 돌려짓기와 빠른 수확 중 원하는 기준을 고르면 연작할 자리는 비워 둬요.</li>
             <li>
               광장 상태에 따라 새로 심는 작물이 빨리 자라요:{" "}
               {(Object.keys(PLAZA_SPEED) as Array<keyof typeof PLAZA_SPEED>).map((k) => `${PLAZA_LABEL[k]} ×${PLAZA_SPEED[k]}`).join(" · ")}.
@@ -312,6 +314,11 @@ export function GardenGuide({ section, onClose }: { section: string; onClose: ()
               거대 잡초는 하루 {RAID_PER_DAY}번 — {RAID_SLOTS.map((x) => `${x.label} ${x.open}–${x.close}시`).join(" · ")} — 나타나요. 다음 시간대가 열릴 때까지
               머물러서, 그 사이 언제 와서 쳐도 다 쌓여요. 보통 거대 잡초는 체력 하나뿐이고 반격도 역할도 없어요 — 둘·셋이 기력을 다 쓰면 잡혀요:{" "}
               {RAID_KINDS.map((k) => `${k.name} ${k.light}`).join(" · ")}. 다음 거대 잡초가 나와도 지난 거대 잡초의 보상은 광장 위에 남아 있어요.
+            </li>
+            <li>
+              거대 잡초 한 마리에게 입힌 피해가 {DEW_AT}에 닿으면 💧 별빛 이슬, {SEED_AT}에 닿으면 💎 희귀 씨앗이 자동으로 들어와요.
+              이슬을 텃밭에 뿌리면 자라는 작물 전체의 남은 시간이 {DEW_CUT * 100}% 줄어요.
+              잡초별 씨앗은 {RAID_KINDS.map(k => k.name + " → " + bossSeed(k.id).label).join(" · ")} 순이에요.
             </li>
             <li>
               🌀 주에 한 번, 어느 날 어느 시간대에 <b>변신하는 거대 잡초</b>가 대신 나와요. 이것만 아래처럼 세 번 변신하고, {duration(RAID_LIFE / MINUTE)}이 지나면
@@ -379,10 +386,11 @@ export function GardenGuide({ section, onClose }: { section: string; onClose: ()
 
         <Section id="greenhouse" title="탐정 온실">
           <ul>
-            <li>SNS에서 도는 주장 하나에, 그 말에 답하는 내용을 카드 셋 중에서 찾아요.</li>
+            <li>그림자와 같은 물건을 온실에서 찾아 눌러요. 찾은 단서를 하나씩 읽고 도는 주장에 답하는 근거를 제출해요. 그림자를 누르면 위치가 반짝여요.</li>
             <li>
               하루 {CASE_PER_DAY}건. 처음에 맞히면 잼 {CASE_JAM.first}, 다시 골라 맞히면 {CASE_JAM.later}. 틀려도 잃는 건 없어요.
             </li>
+            <li>해결한 사건에서 받은 정책 씨앗을 바로 심을 수 있어요. 수사 노트에서 지난 근거를 검색하거나 다시 골라 푼 사건만 모아 볼 수도 있어요.</li>
             <li>
               사건 {CASE_BOX_EVERY}건을 풀 때마다 온실 상자가 열려요(
               {RAID_BOX.odds.map((o) => `${TIER_LABEL[o.tier]} ${pct(o.p)}`).join(" · ")}).
