@@ -12,9 +12,9 @@ import { cartelSchema, type CartelEntry, type CartelInput } from "./schema";
  *   공포와 동시에 시행됐고, 대법관 증원은 2028년부터다. 업적 하나를 한 칸으로
  *   세면 "완료"로 칠할지 "추진 중"으로 칠할지부터 거짓이 된다.
  *
- * ★ 수사·기소 분리는 시행일이 지났지만 「추진 중」으로 둔다.
- *   근거가 말하는 것은 "시행일은 2026년 10월 2일"까지다. 그날 기관이 실제로
- *   문을 열었는지를 확인한 자료가 아직 업적에 없다.
+ * ★ 수사·기소 분리는 2026-12-13 「완료」로 옮겼다.
+ *   업적 `prosecution-reform`에 10월 2일 두 기관이 실제로 출범했다는 claim(`claim-launch`)이
+ *   생겼기 때문이다. 다만 중수청이 정원의 66.1%로 출발했다는 것도 같은 카드에 적는다.
  *
  * ★ "무엇이 문제인가"는 아직 비어 있다.
  *   유전무죄 무전유죄가 실제로 어느 정도인지를 말하려면 통계가 필요한데
@@ -59,11 +59,11 @@ const raw: CartelInput = {
     {
       id: "rd-split",
       title: "수사·기소 분리, 검찰청 폐지",
-      status: "ongoing",
-      date: "2026-03-24",
+      status: "done",
+      date: "2026-10-02",
       datePrecision: "day",
-      ref: "prosecution-reform#claim-law",
-      note: "중대범죄수사청법과 공소청법이 공포됐고 시행일은 2026년 10월 2일입니다. 그날 두 기관이 실제로 출범했는지는 아직 확인하지 못했습니다.",
+      ref: "prosecution-reform#claim-launch",
+      note: "2026년 10월 2일 중대범죄수사청과 공소청이 출범하고 검찰청이 폐지됐습니다. 중수청은 정원의 66.1%인 1,900명으로, 청장 없이 출발했습니다.",
     },
   ],
   openQuestions: [
@@ -72,7 +72,7 @@ const raw: CartelInput = {
   ],
   sourceNote:
     "여기 모인 두 업적은 각자의 근거를 들고 있습니다. 이 페이지가 따로 더하는 " +
-    "주장은 없습니다. 2026년 9월 21일 기준입니다.",
+    "주장은 없습니다. 2026년 12월 13일 기준입니다.",
 };
 
 export const revolvingDoor: CartelEntry = {

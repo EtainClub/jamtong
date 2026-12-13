@@ -377,3 +377,134 @@ export const KHAN_REMICON_2026: Source = {
   type: "press",
   license: "link-only",
 };
+
+export const NEWSIS_RESTAREA_REFORM_2026: Source = {
+  id: "src-newsis-restarea-reform-2026",
+  title: "비싼 휴게소 음식값 잡는다…다단계 운영 구조 대수술",
+  url: "https://mobile.newsis.com/view/NISX20260709_0003702881",
+  publisher: "뉴시스",
+  publishedAt: "2026-07-09",
+  type: "press",
+  license: "link-only",
+};
+
+export const MTN_RESTAREA_FEE_2026: Source = {
+  id: "src-mtn-restarea-fee-2026",
+  title: "고속도로 휴게소 10만원어치 팔면 6만원이 수수료?",
+  url: "https://news.mtn.co.kr/news-detail/2026100610241821352",
+  publisher: "머니투데이방송",
+  publishedAt: "2026-10-06",
+  type: "press",
+  license: "link-only",
+};
+
+export const MOLIT_RESTAREA_PILOT_2026: Source = {
+  id: "src-molit-restarea-pilot-2026",
+  title: "고속도 휴게소 직계약 시범사업 착수…음식·편의 '가성비' 기대",
+  url: "https://www.korea.kr/news/policyNewsView.do?newsId=148974638",
+  publisher: "국토교통부 · 정책브리핑",
+  publishedAt: "2026-10-30",
+  type: "official",
+  license: "public",
+};
+
+export const MTN_KTB_FINE_2026: Source = {
+  id: "src-mtn-ktb-fine-2026",
+  title: "“타사랑 비슷하게 써야겠네”…공정위, 국고채 담합 15개 금융사에 과징금 1조6266억원",
+  url: "https://news.mtn.co.kr/article/2026111109423071344",
+  publisher: "머니투데이방송",
+  publishedAt: "2026-11-11",
+  type: "press",
+  license: "link-only",
+};
+
+export const INVESTCHOSUN_KTB_2026: Source = {
+  id: "src-investchosun-ktb-2026",
+  title: "공정위, 국고채 PD 담합에 과징금 1.6조 부과",
+  url: "https://www.investchosun.com/site/data/html_dir/2026/11/11/2026111180086.html",
+  publisher: "인베스트조선",
+  publishedAt: "2026-11-11",
+  type: "press",
+  license: "link-only",
+};
+
+export const NEWSIS_STARCH_2026: Source = {
+  id: "src-newsis-starch-2026",
+  title: "대상 등 전분당 4개사, 가격담합에 과징금 7476억 부과",
+  url: "https://www.newsis.com/view/NISX20260707_0003698867",
+  publisher: "뉴시스",
+  publishedAt: "2026-07-07",
+  type: "press",
+  license: "link-only",
+};
+
+export const NEWSIS_EGG_2026: Source = {
+  id: "src-newsis-egg-2026",
+  title: "생산비 줄었는데도 계란값 올렸다…대한산란계협회 과징금 5.9억",
+  url: "https://www.newsis.com/view/NISX20260514_0003629235",
+  publisher: "뉴시스",
+  publishedAt: "2026-05-14",
+  type: "press",
+  license: "link-only",
+};
+
+export const FN_FTC_CASES_2026: Source = {
+  id: "src-fn-ftc-cases-2026",
+  title: "공정위, 대형사건 심의 속도… 네이버 결합·정유사 담합 결과에 촉각",
+  url: "https://www.fnnews.com/news/202611251819547942",
+  publisher: "파이낸셜뉴스",
+  publishedAt: "2026-11-25",
+  type: "press",
+  license: "link-only",
+};
+
+export const NGET_REFINERY_2026: Source = {
+  id: "src-nget-refinery-2026",
+  title: "정유사 담합 의혹 심의 내년으로…HD현대오일뱅크 기한 연장 요청",
+  url: "https://www.ngetnews.com/news/articleView.html?idxno=556478",
+  publisher: "뉴스저널리즘",
+  publishedAt: "2026-12-01",
+  type: "press",
+  license: "link-only",
+};
+
+export const TOMATO_QOS_2026: Source = {
+  id: "src-tomato-qos-2026",
+  title: "하반기 이동통신 결합할인은 싹둑, QoS는 전구간 도입",
+  url: "https://newstomato.com/ReadNews.aspx?no=1306077",
+  publisher: "뉴스토마토",
+  publishedAt: "2026-07-03",
+  type: "press",
+  license: "link-only",
+};
+
+export const DAILYMEDI_REGIONAL_2026: Source = {
+  id: "src-dailymedi-regional-2026",
+  title: "첫 선발 지역의사제 '인기'…5076명 지원",
+  url: "https://dailymedi.com/news/news_view.php?wr_id=940491",
+  publisher: "데일리메디",
+  publishedAt: "2026-09-14",
+  type: "press",
+  license: "link-only",
+};
+
+export const SBS_CONSTRUCTION_PROBE_2026: Source = {
+  id: "src-sbs-construction-probe-2026",
+  title: "공정위, 계룡·금호건설 등 6개사 현장조사…공공공사 '입찰담합' 겨냥",
+  url: "https://biz.sbs.co.kr/amp/article/20000342708",
+  publisher: "SBS Biz",
+  publishedAt: "2026-10-28",
+  type: "press",
+  license: "link-only",
+};
+
+export const MT_UNIFORM_GWANGJU_2026: Source = {
+  id: "src-mt-uniform-gwangju-2026",
+  title: "이 대통령 '등골브레이커' 지적 교복값.....“짬짜미 진짜 있었다” 입찰 담합 제재",
+  url: "https://www.mt.co.kr/economy/2026/03/18/2026031808480577340",
+  publisher: "머니투데이",
+  publishedAt: "2026-03-18",
+  type: "press",
+  license: "link-only",
+};
+

@@ -7,6 +7,9 @@ import {
 } from "@/content/schema";
 import {
   EX_RESTAREA_2026,
+  MOLIT_RESTAREA_PILOT_2026,
+  MTN_RESTAREA_FEE_2026,
+  NEWSIS_RESTAREA_REFORM_2026,
   FTC_UNIFORM_2026,
   HK_RAIL_2026,
   INSIGHT_STAY_2026,
@@ -27,6 +30,16 @@ import {
   LAW_REGIONAL_DOCTOR_2025,
   MOHW_REGIONAL_PICK_2026,
   MSIT_QOS_2026,
+  MTN_KTB_FINE_2026,
+  INVESTCHOSUN_KTB_2026,
+  NEWSIS_STARCH_2026,
+  NEWSIS_EGG_2026,
+  FN_FTC_CASES_2026,
+  NGET_REFINERY_2026,
+  TOMATO_QOS_2026,
+  DAILYMEDI_REGIONAL_2026,
+  SBS_CONSTRUCTION_PROBE_2026,
+  MT_UNIFORM_GWANGJU_2026,
 } from "@/content/sources";
 
 /**
@@ -55,6 +68,13 @@ import {
  *   집행정지를 받았다. 그 사실을 카드에 함께 적는다. 정유사 기소와 국고채·
  *   정유사 심의는 결론이 나지 않았으므로 추진 중이다. 토착비리 2차 단속은
  *   2026년 11월 1일 시작이라 이 글을 쓰는 날(10월 31일)에는 아직 계획이다.
+ *
+ * ★ 2026년 12월 13일 갱신.
+ *   국고채 입찰 담합은 11월 11일 과징금이 나와 완료로 옮겼다. 앞서 빠져 있던 전분당(7월)·계란(5월)
+ *   담합 처분을 더했고, 밀가루 부산물 담합(심사보고서)과 LH 공공공사 입찰담합 현장조사는 결론 전이라
+ *   추진 중으로 둔다. QoS 전면 적용은 7월 보도로 확인해 완료로 옮겼다. 토착비리 2차 단속은 11월 1일
+ *   시작일이 지나 추진 중으로 옮겼지만 실적 발표는 찾지 못했다. 공공입찰 제한 지침은 행정예고 뒤
+ *   확정 여부를 1차 자료로 확인하지 못해 계획에 둔다. 휴게소는 국토부 개편안과 시범사업 착수를 더했다.
  *
  * ★ 1차 자료가 아닌 것이 섞여 있다.
  *   공정위 업무계획과 도로공사 발표의 원문을 찾지 못해 보도로 대신했다.
@@ -86,6 +106,61 @@ const claims: Claim[] = [
     "ct-cartel-stay",
     "설탕·밀가루 담합 과징금 일부는 법원에서 집행이 멈췄다. 2026년 9월 서울고등법원 등은 삼양사·사조동아원·대한제분의 밀가루 담합 과징금 집행정지 신청을 인용했고, 삼양사와 대한제당의 설탕 담합 과징금도 집행이 정지됐다. 집행정지는 임시 조치이며 처분이 적법한지는 본안 소송에서 가려진다.",
     INSIGHT_STAY_2026.id,
+  ),
+  claim(
+    "ct-starch",
+    "공정거래위원회는 2026년 7월 7일 대상·사조씨피케이·삼양사·CJ제일제당 등 전분·전분당 제조사 4곳이 2018년 5월부터 2025년 10월까지 7년 5개월 동안 13차례 가격을 담합했다며 과징금 7,476억 원을 부과했다. 담합 전 수준으로 가격을 다시 정하라는 가격 재결정 명령을 내리고, 앞으로 3년간 반기마다 그 결과를 보고하게 했다. 4개사는 기업 간 거래 전분당 시장의 약 90%를 차지한다.",
+    NEWSIS_STARCH_2026.id,
+  ),
+  claim(
+    "ct-egg",
+    "공정거래위원회는 2026년 5월 14일 대한산란계협회가 2023년 1월부터 2026년 1월까지 계란 기준가격을 정해 회원 농가에 알린 행위에 시정명령과 과징금 5억 9,400만 원을 부과했다. 원란 30개 생산비가 4,060원에서 3,856원으로 줄어드는 동안 수도권 기준가격은 4,841원에서 5,296원으로 9.4% 올랐다.",
+    NEWSIS_EGG_2026.id,
+  ),
+  claim(
+    "ct-flour-byproduct",
+    "공정거래위원회 심사관은 2026년 10월 13일 대한제분·사조동아원·사조대림·삼양사·CJ제일제당·한탑 등 6개사가 2017년 4월부터 2025년 10월까지 밀가루 부산물 거래에서 담합한 혐의에 대한 심사보고서를 제출했다. 관련 매출액은 약 1조 4,000억 원이고 위원회 결론은 나오지 않았다.",
+    FN_FTC_CASES_2026.id,
+  ),
+  claim(
+    "ct-ktb-fine",
+    "공정거래위원회는 2026년 11월 11일 증권사 10곳과 은행 5곳 등 국고채 전문딜러 15곳이 2020년 1월부터 2023년 6월까지 국고채 경쟁입찰 145건에서 투찰금리나 물량을 합의했다며 시정명령과 과징금 1조 6,265억 7,500만 원을 부과했다. 미래에셋·NH투자·KB·키움·한국투자증권과 IBK기업은행·한국산업은행 7곳은 중대범죄수사청에 고발하기로 했다. 회사별로는 KB증권이 3,321억 원으로 가장 많았다.",
+    [MTN_KTB_FINE_2026.id, INVESTCHOSUN_KTB_2026.id],
+  ),
+  claim(
+    "ct-refinery-delay",
+    "HD현대오일뱅크가 정유사 가격담합 심사보고서에 대한 의견서 제출 기한(12월 2일) 연장을 공정거래위원회에 요청해, 제재 여부를 정할 전원회의는 2027년에 열릴 전망이라고 2026년 12월 1일 보도됐다. 회사는 교환한 정보가 공개됐거나 다른 경로로 얻을 수 있던 것이라며 혐의를 부인한다.",
+    NGET_REFINERY_2026.id,
+  ),
+  claim(
+    "ct-telecom-qos-done",
+    "2026년 7월 보도에 따르면 통신 3사는 모든 요금제에 QoS를 적용해, 기본 데이터를 다 쓴 뒤에도 요금제에 따라 최소 400kbps에서 최대 5Mbps로 데이터를 쓸 수 있게 했다.",
+    TOMATO_QOS_2026.id,
+  ),
+  claim(
+    "ct-medical-apply",
+    "종로학원이 분석한 2027학년도 수시모집 결과, 31개 의대 지역의사제 전형 458명 모집에 5,076명이 지원해 평균 경쟁률은 11.08대 1이었다. 지방권 27개 의대만 보면 11.20대 1로, 같은 지방권 의대의 지역인재전형(10.52대 1)보다 높았다. 지원자 수이며 합격자 수가 아니다.",
+    DAILYMEDI_REGIONAL_2026.id,
+  ),
+  claim(
+    "ct-construction-lh",
+    "공정거래위원회는 2026년 10월 28일 한국토지주택공사(LH)가 종합심사제로 발주한 공공공사 입찰에서 담합이 있었는지 확인하려고 계룡건설·금호건설·코오롱글로벌·케이알산업·진흥기업·이수건설 6개 건설사를 현장조사했다. 10월 새로 만든 건설에너지카르텔조사과의 첫 공식 조치다. 조사 단계이며 혐의가 확정된 것은 아니다.",
+    SBS_CONSTRUCTION_PROBE_2026.id,
+  ),
+  claim(
+    "ct-uniform-gwangju",
+    "공정거래위원회는 2026년 3월 18일 광주광역시 중·고등학교가 2021~2023학년도에 발주한 교복 구매 입찰 260건에서 낙찰자와 투찰가격을 짠 27개 교복 판매 사업자에게 시정명령과 과징금 총 3억 2,100만 원을 부과했다. 260건 가운데 226건이 합의대로 낙찰됐다.",
+    MT_UNIFORM_GWANGJU_2026.id,
+  ),
+  claim(
+    "ct-uniform-probe",
+    "대통령이 교복값을 지적한 뒤 2026년 2월 공정거래위원회 본부와 5개 지방사무소가 4개 교복 제조사와 전국 40여 개 대리점을 대상으로 담합 조사를 시작했다. 조사 결과는 나오지 않았다.",
+    MT_UNIFORM_GWANGJU_2026.id,
+  ),
+  claim(
+    "ct-uniform-monitor",
+    "공정거래위원회는 2026년 5월부터 16개 시·도교육청과 협의해 교복 입찰 정보를 공정위가 운영하는 입찰담합징후분석시스템과 연계해 교복대리점의 담합 징후를 집중 모니터링하고 있다고 밝혔다.",
+    FTC_UNIFORM_2026.id,
   ),
   claim(
     "ct-ftc-repeat-bill",
@@ -166,6 +241,21 @@ const claims: Claim[] = [
     "ct-restarea-direct",
     "한국도로공사는 고속도로 휴게소의 다단계 임대 구조를 줄이려고 공사가 입점매장과 직접 계약하는 방식을 여덟 곳에서 시범 운영한다. 여주(인천 방향)·대천(양방향)·군위(부산 방향)·장유(부산 방향)가 운영 중이고 합천호(양방향)·월출산(통합)이 개장을 준비하고 있다. 수수료 부담이 줄어 음식 판매가격이 낮아질 것으로 기대한다고 밝혔다.",
     EX_RESTAREA_2026.id,
+  ),
+  claim(
+    "ct-restarea-reform",
+    "국토교통부는 2026년 7월 9일 고속도로 휴게소의 다단계 운영 구조를 없애고 공공관리회사가 입점업체와 직접 계약하는 방식으로 바꾸는 개편안을 발표했다. 입점업체의 매출 대비 수수료 부담은 평균 33% 수준에서 8~9% 수준으로 낮아진다. 공공관리회사는 2027년 초 설립할 예정이고, 직계약 휴게소를 2027년 100여 곳까지 늘릴 계획이다. 한국도로공사 퇴직자 단체인 도성회와 그 자회사는 앞으로 휴게소 사업에 참여하지 못하게 하고, 운영 중인 6곳은 즉시 매각하도록 도성회 정관을 개정한다고 밝혔다.",
+    NEWSIS_RESTAREA_REFORM_2026.id,
+  ),
+  claim(
+    "ct-restarea-fee",
+    "더불어민주당 조인철 의원이 한국도로공사 자료를 분석한 결과, 2026년 기준 직영 등을 제외한 전국 203개 휴게소의 평균 수수료율은 33.2%였고 40%를 넘는 곳이 28곳, 가장 높은 대천(서울방향)은 59.1%였다. 휴게소 돈가스 평균 판매가는 2021년 8,984원에서 2026년 8월 1만 1,454원으로 27.5% 올랐다.",
+    MTN_RESTAREA_FEE_2026.id,
+  ),
+  claim(
+    "ct-restarea-pilot",
+    "국토교통부는 2026년 10월 30일 여주·군위·장유·대천(상·하행)·월출산·합천호(상·하행) 등 8개 휴게소의 직계약 시범사업에 착수해 식당·간식매장·카페·편의점 10개 사업자를 모집했다. 수수료율은 기존 약 33%에서 8~9%(관리비 별도) 수준이 된다. 사업자 선정은 12월 초 마무리하고 시설개선과 영업준비를 거쳐 2027년 설 연휴부터 달라진 서비스를 선보일 계획이다.",
+    MOLIT_RESTAREA_PILOT_2026.id,
   ),
   claim(
     "ct-medical-law",
@@ -250,15 +340,15 @@ const raw: MilestoneInput[] = [
   },
   {
     id: "ct-telecom-qos",
-    title: "모든 데이터 요금제에 QoS 도입 합의",
+    title: "모든 데이터 요금제에 QoS 적용",
     summary:
-      "월 데이터를 다 써도 400Kbps로 계속 쓸 수 있게 한다. 부처와 사업자의 합의이고 상반기 중 마무리하기로 했다. 아래 금액은 통신 3사의 추산이지 측정값이 아니다.",
+      "4월 부처와 사업자가 합의했고, 7월 통신 3사가 모든 요금제에 적용했다. 월 데이터를 다 써도 최소 400kbps로 계속 쓸 수 있다. 아래 금액은 통신 3사의 추산이지 측정값이 아니다.",
     categories: ["economy"],
     audiences: ["이동통신 이용자"],
-    status: "ongoing",
-    date: "2026-04-09",
+    status: "done",
+    date: "2026-07-03",
     datePrecision: "day",
-    claimIds: ["ct-telecom-qos"],
+    claimIds: ["ct-telecom-qos-done", "ct-telecom-qos"],
     highlight: { value: "연 3,221억 원", label: "717만 명 절감 추산" },
   },
   {
@@ -291,10 +381,10 @@ const raw: MilestoneInput[] = [
     id: "ct-local-second",
     title: "지역 유착 5대 비리 특별단속 — 지역 공직사회 전반으로",
     summary:
-      "2차 단속이다. 대상을 법조·군·경찰·교정·세무·소방·교육으로 넓히고 인사비리와 재건축·재개발 조합비리를 더한다. 2026년 11월 1일 시작한다.",
+      "2차 단속이다. 대상을 법조·군·경찰·교정·세무·소방·교육으로 넓히고 인사비리와 재건축·재개발 조합비리를 더했다. 2026년 11월 1일 시작하기로 했고, 시작 뒤 실적 발표는 아직 찾지 못했다.",
     categories: ["region"],
     audiences: ["지역 주민"],
-    status: "planned",
+    status: "ongoing",
     date: "2026-11-01",
     datePrecision: "day",
     claimIds: ["ct-local-second"],
@@ -315,13 +405,13 @@ const raw: MilestoneInput[] = [
     id: "ct-refinery-ftc",
     title: "공정위, 정유사 2곳 기름값 담합 심의 시작",
     summary:
-      "심사관이 과징금 부과 의견을 낸 단계다. 위원회가 결론을 내리지 않았다.",
+      "심사관이 과징금 부과 의견을 낸 단계다. 회사가 의견서 기한 연장을 요청해 위원회 결론은 2027년으로 넘어갈 전망이다.",
     categories: ["economy"],
     audiences: ["운전자", "주유소"],
     status: "ongoing",
     date: "2026-10-07",
     datePrecision: "day",
-    claimIds: ["ct-refinery-ftc"],
+    claimIds: ["ct-refinery-ftc", "ct-refinery-delay"],
     highlight: { value: "약 44조 원", label: "관련 매출액" },
   },
   {
@@ -339,16 +429,16 @@ const raw: MilestoneInput[] = [
   },
   {
     id: "ct-ktb-bid",
-    title: "국고채 입찰 담합 — 15개 전문딜러 제재 절차",
+    title: "국고채 입찰 담합 15개사 과징금 1조 6,266억 원",
     summary:
-      "심사보고서를 보낸 단계이고 전원회의 결론은 아직이다.",
+      "증권사 10곳과 은행 5곳이 3년 반 동안 국고채 입찰 145건에서 금리와 물량을 맞췄다고 본 처분이다. 7곳은 중대범죄수사청에 고발했다. 처분은 소송에서 다퉈질 수 있다.",
     categories: ["economy"],
     audiences: ["국가 재정"],
-    status: "ongoing",
-    date: "2026-08-06",
+    status: "done",
+    date: "2026-11-11",
     datePrecision: "day",
-    claimIds: ["ct-ktb-bid"],
-    highlight: { value: "약 76조 원", label: "혐의 대상 입찰 규모" },
+    claimIds: ["ct-ktb-fine", "ct-ktb-bid"],
+    highlight: { value: "1조 6,266억 원", label: "국고채 전문딜러 15곳 과징금" },
   },
   {
     id: "ct-rail-revolving",
@@ -391,16 +481,29 @@ const raw: MilestoneInput[] = [
   },
   {
     id: "ct-restarea-direct",
-    title: "휴게소 여덟 곳 공사 직계약 시범",
+    title: "휴게소 여덟 곳 직계약 시범 — 사업자 모집",
     summary:
-      "도로공사가 입점매장과 직접 계약해 중간 단계를 줄인다. 값이 실제로 내렸는지는 아직 재지 않았다.",
+      "10월 30일 시범사업에 착수해 8개 휴게소 10개 사업자를 모집했다. 12월 초 선정을 마치고 2027년 설 연휴부터 새 방식으로 문을 열 계획이다. 값이 실제로 내렸는지는 아직 재지 않았다.",
     categories: ["economy"],
     audiences: ["고속도로 이용자", "휴게소 입점매장"],
     status: "ongoing",
-    date: "2026-09-21",
+    date: "2026-10-30",
     datePrecision: "day",
-    claimIds: ["ct-restarea-direct"],
-    highlight: { value: "8곳", label: "시범 운영 휴게소" },
+    claimIds: ["ct-restarea-pilot", "ct-restarea-direct"],
+    highlight: { value: "33% → 8~9%", label: "입점매장 수수료율 (관리비 별도)" },
+  },
+  {
+    id: "ct-restarea-reform",
+    title: "휴게소 다단계 구조 폐지·도성회 배제 — 개편안",
+    summary:
+      "국토부가 다단계 운영 구조를 없애고 공공관리회사가 입점업체와 직접 계약하게 하는 개편안을 냈다. 도로공사 퇴직자 단체 도성회는 휴게소 사업에서 빠지고 운영 중인 6곳을 팔아야 한다. 공공관리회사 설립(2027년 초)과 100여 곳 확대는 아직 계획이고, 도성회가 실제로 매각했는지는 확인하지 못했다.",
+    categories: ["economy"],
+    audiences: ["고속도로 이용자", "휴게소 입점매장"],
+    status: "planned",
+    date: "2026-07-09",
+    datePrecision: "day",
+    claimIds: ["ct-restarea-reform"],
+    highlight: { value: "100여 곳", label: "2027년 직계약 확대 목표" },
   },
   {
     id: "ct-medical-law",
@@ -432,14 +535,101 @@ const raw: MilestoneInput[] = [
     id: "ct-medical-first",
     title: "2027학년도 지역의사 490명 첫 선발",
     summary:
-      "서울을 뺀 32개 의대·의전원이 처음으로 지역의사를 뽑는다. 31개 대학이 9월 7일 수시모집으로 원서를 받았다. 선발이 아직 끝나지 않았고, 이들이 실제로 지역에 남는지는 10년 복무가 끝나는 2040년대에야 알 수 있다.",
+      "서울을 뺀 32개 의대·의전원이 처음으로 지역의사를 뽑는다. 수시 458명 모집에 5,076명이 지원해 경쟁률이 11.08대 1이었다. 합격자 확정과 정시 선발이 남았고, 이들이 실제로 지역에 남는지는 10년 복무가 끝나는 2040년대에야 알 수 있다.",
     categories: ["health", "region"],
     audiences: ["비수도권 주민", "의대 지원자"],
     status: "ongoing",
     date: "2026-09-07",
     datePrecision: "day",
-    claimIds: ["ct-medical-first"],
+    claimIds: ["ct-medical-first", "ct-medical-apply"],
     highlight: { value: "490명", label: "진료권 359명 · 광역권 131명" },
+  },
+  {
+    id: "ct-starch",
+    title: "전분당 담합 4개사 과징금 7,476억 원·가격 재결정 명령",
+    summary:
+      "과자·빵·음료에 들어가는 전분과 전분당 값을 7년 5개월 동안 맞춘 일이다. 값을 다시 정하고 3년간 반기마다 보고하라는 명령도 함께 내렸다.",
+    categories: ["economy"],
+    audiences: ["소비자", "식품업체"],
+    status: "done",
+    date: "2026-07-07",
+    datePrecision: "day",
+    claimIds: ["ct-starch"],
+    highlight: { value: "7,476억 원", label: "전분당 4개사 과징금" },
+  },
+  {
+    id: "ct-egg",
+    title: "계란 기준가격 담합 — 대한산란계협회 과징금",
+    summary:
+      "생산비가 줄어드는 동안 협회가 정해 알린 계란 기준가격은 올랐다고 본 처분이다. 금액은 작지만 매일 사는 값과 이어진다.",
+    categories: ["economy"],
+    audiences: ["소비자", "산란계 농가"],
+    status: "done",
+    date: "2026-05-14",
+    datePrecision: "day",
+    claimIds: ["ct-egg"],
+    highlight: { value: "5억 9,400만 원", label: "대한산란계협회 과징금" },
+  },
+  {
+    id: "ct-flour-byproduct",
+    title: "밀가루 부산물 담합 — 제분 6개사 심의",
+    summary:
+      "밀가루를 만들고 남는 부산물 거래에서 값을 맞췄다는 혐의다. 심사보고서가 나온 단계이고 위원회 결론은 아직이다.",
+    categories: ["economy"],
+    audiences: ["식품업체"],
+    status: "ongoing",
+    date: "2026-10-13",
+    datePrecision: "day",
+    claimIds: ["ct-flour-byproduct"],
+  },
+  {
+    id: "ct-construction-lh",
+    title: "LH 공공공사 입찰담합 — 건설사 6곳 현장조사",
+    summary:
+      "공정위가 새로 만든 건설에너지카르텔조사과의 첫 조치다. 조사 단계이고 혐의가 확정된 것은 아니다.",
+    categories: ["economy"],
+    audiences: ["공공공사 발주 기관", "건설 현장"],
+    status: "ongoing",
+    date: "2026-10-28",
+    datePrecision: "day",
+    claimIds: ["ct-construction-lh"],
+  },
+  {
+    id: "ct-uniform-gwangju",
+    title: "광주 교복 입찰 담합 27개 사업자 제재",
+    summary:
+      "광주 중·고교 교복 구매 입찰 260건에서 낙찰자와 값을 미리 짠 일이다. 226건이 짠 대로 낙찰됐다.",
+    categories: ["education", "economy"],
+    audiences: ["학부모", "중·고등학생"],
+    status: "done",
+    date: "2026-03-18",
+    datePrecision: "day",
+    claimIds: ["ct-uniform-gwangju"],
+    highlight: { value: "3억 2,100만 원", label: "27개 사업자 과징금" },
+  },
+  {
+    id: "ct-uniform-probe",
+    title: "교복 제조사·전국 대리점 담합 조사",
+    summary:
+      "공정위 본부와 5개 지방사무소가 교복 제조사 4곳과 전국 대리점 40여 곳을 조사하기 시작했다. 결과는 아직 나오지 않았다.",
+    categories: ["education", "economy"],
+    audiences: ["학부모", "중·고등학생"],
+    status: "ongoing",
+    date: "2026-02",
+    datePrecision: "month",
+    claimIds: ["ct-uniform-probe"],
+  },
+  {
+    id: "ct-uniform-monitor",
+    title: "교복 입찰 정보를 담합 징후 분석 시스템에 연결",
+    summary:
+      "16개 시·도교육청의 교복 입찰 정보를 공정위의 입찰담합징후분석시스템에 이어 담합 징후를 상시로 살핀다. 의심 사례가 나오면 직권조사에 들어간다.",
+    categories: ["education", "economy"],
+    audiences: ["학부모", "교복대리점"],
+    status: "ongoing",
+    date: "2026-05",
+    datePrecision: "month",
+    claimIds: ["ct-uniform-monitor"],
   },
 ];
 
@@ -464,7 +654,20 @@ export const cartel2026: MilestoneCollection = {
     FTC_H2_2026,
     FTC_BIDDING_2026,
     MSIT_QOS_2026,
+    MTN_KTB_FINE_2026,
+    INVESTCHOSUN_KTB_2026,
+    NEWSIS_STARCH_2026,
+    NEWSIS_EGG_2026,
+    FN_FTC_CASES_2026,
+    NGET_REFINERY_2026,
+    TOMATO_QOS_2026,
+    DAILYMEDI_REGIONAL_2026,
+    SBS_CONSTRUCTION_PROBE_2026,
+    MT_UNIFORM_GWANGJU_2026,
     EX_RESTAREA_2026,
+    MOLIT_RESTAREA_PILOT_2026,
+    MTN_RESTAREA_FEE_2026,
+    NEWSIS_RESTAREA_REFORM_2026,
     LAW_REGIONAL_DOCTOR_2025,
     KOREA_MED_QUOTA_2026,
     MOHW_REGIONAL_PICK_2026,
