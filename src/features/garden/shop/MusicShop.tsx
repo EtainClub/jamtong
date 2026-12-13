@@ -78,7 +78,7 @@ export function MusicShop({ data, say }: { data: GardenData; say: (text: string)
     <ul className="garden-shop-grid">
       {MUSIC_SHOP.map((t) => <ShopCard key={t.id}
         art={<span aria-hidden="true" className="text-[48px]">{t.icon}</span>} title={t.label}
-        sub={`${t.hint} · ${t.duration}`} badge={owned(t.id) ? "구매함" : t.license === "AI 창작곡" ? "AI 가요" : "새 음원"}
+        sub={`${t.hint} · ${t.duration}`} badge={owned(t.id) ? "구매함" : t.license === "AI 창작 연주곡" ? "연주곡" : t.license === "AI 창작곡" ? "AI 가요" : "새 음원"}
         buyLabel={data.room.bgm === t.id ? "방 음악으로 설정됨" : owned(t.id) ? "방 음악으로 설정" : priceText(t.price)}
         buyDisabled={data.room.bgm === t.id || (!owned(t.id) && data.jam < t.price)}
         onOpen={() => setOpen(t.id)} onBuy={() => owned(t.id) ? pick(t.id) : setOpen(t.id)} />)}

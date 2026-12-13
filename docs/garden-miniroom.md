@@ -806,6 +806,14 @@ keys: Array<{ f: string; s: string; v?: number /* s가 "rec"일 때만 */ }>
 | 오늘 밤 나랑 마실 갈래요 | `song-evening-visit` · `evening-visit.mp3` | 3:02 | 2,183,804 | `d807bcfd4fa5f2ba0d60e4a89b0266d3f8f9074b1c666588828e1f9bf159db1a` |
 | 너와 나의 별자리 | `song-our-constellation` · `our-constellation.mp3` | 3:00 | 2,166,956 | `795ce7e0a698de57b21df426bac642aba98c28b8992df1547176cab8ea317116` |
 
+#### 크리스마스 캐럴 한 곡 추가 (2026-12-13)
+
+〈창가에 내리는 크리스마스〉는 미니룸에서 반복 재생할 수 있도록 만든 6/8박자 연주곡이다. 오르골, 피아노, 현악기와 썰매 종 소리를 직접 합성했다. 상점 음원 탭에서 5,000잼에 판매한다.
+
+- 원본은 `assets/노래/창가에_내리는_크리스마스.mp3`이며 같은 파일을 `bgm/catalog/christmas-at-the-window.mp3`에 올렸다.
+- 곡 ID는 `song-christmas-at-the-window`다. 1분 36초, 32 kHz 스테레오, 96 kbps, −20.3 LUFS, 1,153,158바이트다.
+- SHA-256은 `047d731b88c95b42ac0b1c12a5bb6e151bcac188acb0b6d09f50822f042350c1`이다.
+
 ### 특별한 책 혜택 (2026-11-17)
 
 한 권 100,000잼의 특별한 책을 **방에 놓으면** 독서대가 열린다(`room/BookSheet.tsx`, 규칙은 `room/library.ts`). 요약은 잼통 사이트에서 누구나 읽으므로 정보를 잠그지 않고, 바깥에서 할 수 없는 경험을 준다. 잼 이자와 소장 번호는 두지 않는다(결정).

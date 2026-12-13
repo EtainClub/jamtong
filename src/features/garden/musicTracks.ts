@@ -17,6 +17,7 @@ export interface ShopTrack<Id extends string = string> {
 
 /** CC0 원문과 잼통 AI 음원을 담은 상점 목록. 재생할 때만 스트리밍한다. */
 export const MUSIC_SHOP = [
+  { id: "song-christmas-at-the-window", label: "창가에 내리는 크리스마스", title: "창가에 내리는 크리스마스", artist: "잼통 AI 스튜디오", license: "AI 창작 연주곡", icon: "🎄", hint: "오르골과 피아노에 썰매 종이 어우러지는 크리스마스 캐럴", price: 5000, duration: "1:36", storagePath: "bgm/catalog/christmas-at-the-window.mp3" },
   { id: "song-together-road", label: "우리 함께 나아갈 길", title: "우리 함께 나아갈 길", artist: "잼통 AI 스튜디오", license: "AI 창작곡", icon: "🎤", hint: "함께 걸어가는 따뜻한 한국어 가요", price: 1000, duration: "2:57", storagePath: "bgm/catalog/together-road.mp3" },
   // 2026-11-15 추가. 원본은 assets/노래/, 올린 파일의 해시는 docs/garden-miniroom.md "상점 음원" 절.
   { id: "song-window-sunlight", label: "창가에 내린 햇살", title: "창가에 내린 햇살", artist: "잼통 AI 스튜디오", license: "AI 창작곡", icon: "🌤", hint: "창가에 햇살이 드는 아침 같은 노래", price: 1000, duration: "2:58", storagePath: "bgm/catalog/window-sunlight.mp3" },

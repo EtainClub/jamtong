@@ -580,7 +580,10 @@ test("바비는 실제 강아지 녹음 효과음을 쓰며 실제 바비 음성
 
 
 test("상점 음원: 카탈로그 곡은 한 번만 구매하고, 잼이 부족하면 상태를 바꾸지 않는다", () => {
-  assert.equal(MUSIC_SHOP.length, 16);
+  assert.equal(MUSIC_SHOP.length, 17);
+  const carol = MUSIC_SHOP.find(t => t.id === "song-christmas-at-the-window");
+  assert.equal(carol?.price, 5000);
+  assert.equal(carol?.storagePath, "bgm/catalog/christmas-at-the-window.mp3");
   for (const t of MUSIC_SHOP) {
     // 공개 방의 bgm은 40자까지(firestore.rules), 파일은 운영자가 올린 bgm/catalog/ 아래만(storage.rules).
     assert.ok(t.id.length <= 40, t.id);
