@@ -1,0 +1,57 @@
+.studio.studio, .booth.booth {
+  color: #352a52; background: #fffcfa; border-color: #d8cff4 !important;
+  max-height: 94dvh; padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+}
+.studio.studio { display: flex; flex-direction: column; overflow: hidden; height: min(94dvh, 850px); }
+.studio > *, .booth > * { flex: none; }
+.studio h3, .booth h3 { font-size: 18px; font-weight: 900; letter-spacing: -.04em; }
+.stage {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 20px;
+  display: grid; grid-template-columns: 1fr 1.3fr 1fr; align-items: center;
+  background: radial-gradient(#ffffffa8 1.6px, transparent 2px) 0 0 / 16px 16px, linear-gradient(135deg,#eadbff,#f9d4e4 60%,#ffefbf);
+  padding: 10px; gap: 2px;
+}
+.stage::before { content: ""; position: absolute; width: 44%; height: 16%; left: 28%; bottom: 3%; border-radius: 50%; background: #fffbf7; box-shadow: 0 5px #dcaacd; z-index: -1; }
+.stage > svg { width: 100%; height: clamp(108px,17vh,148px); filter: drop-shadow(0 4px 0 #6846662e); }
+.stage > div { display: grid; gap: 7px; }
+.stage span { font: 900 11px/1.2 monospace; letter-spacing: .1em; color: #644478; text-align: center; }
+.stage button, .parts button, .looks button, .again { font-size: 12px; font-weight: 800; border-radius: 12px; background: #fffdf9; min-height: 38px; box-shadow: 0 2px 0 #49277029; }
+.stage button.play { color: white; background: #543692; align-self: end; min-height: 44px; }
+.stage button:disabled { opacity: .55; }
+.parts { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 5px; padding: 10px 0; }
+.parts button { background: #eeeaf6; min-height: 35px; box-shadow: none; }
+.parts button[aria-pressed=true] { background: #503889; color: #fff; }
+.scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 3px 4px 14px; }
+.scroll h4 { display: flex; justify-content: space-between; font-size: 15px; font-weight: 900; align-items: center; }
+.scroll small { font-size: 12px; color: #705883; font-weight: 600; }
+.looks { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; margin: 10px 0; }
+.looks button { padding: 8px 0; background: #dcf2ff; }
+.looks button:nth-child(2) { background: #ffe1e7; }
+.looks button:nth-child(3) { background: #d3f3e6; }
+.looks button:nth-child(4) { background: #ede2ff; }
+.looks button svg { max-width: 95%; margin-bottom: 6px; }
+.scroll :global(.garden-wear-btn) { overflow: hidden; }
+.scroll :global(.garden-wear-lock) { font-size: 10px; padding: 3px; }
+.filter { display: flex; gap: 6px; align-items: center; font-weight: bold; min-height: 32px; }
+.footer, .controls, .status { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.footer { padding-top: 10px; border-top: 1px solid #dfd6ed; }
+.footer button { flex: none; }
+.booth.booth { max-width: 460px; display: grid; gap: 10px; text-align: center; font-size: 14px; word-break: keep-all; }
+.booth h4 { font-size: 19px; font-weight: 900; }
+.booth label { padding: 10px; }
+.frame { width: 100%; display: block; height: auto; border-radius: 16px; }
+.status { padding: 0 5px; }
+.status span { font-size: 12px; color: #6c5189; }
+.primary, .controls button { min-height: 50px; background: #573ca1; border-radius: 16px; font-size: 17px; font-weight: 900; color: white; box-shadow: 0 4px #372463; touch-action: manipulation; }
+.primary[aria-disabled=true] { color: #ffe26b; }
+.again, .controls button { background: #eee7ff; color: #492770; font-size: 14px; min-height: 42px; box-shadow: 0 2px #cfc3f0; padding: 0 12px; }
+.line { font-weight: 800; font-size: 16px; padding: 5px; }
+.studio button:active, .booth button:active { translate: 0 2px; }
+@media (max-height: 600px) {
+  .studio.studio { display: block; overflow-y: auto; }
+  .scroll { overflow: visible; }
+  .booth .frame { max-height: 42dvh; }
+}
+.frames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 3px; }
+.frames button { border-radius: 12px; min-height: 38px; font-weight: 800; }
+.frames button[aria-pressed=true] { outline: 2px solid #573ca1; outline-offset: 2px; }

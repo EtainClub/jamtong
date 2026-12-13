@@ -225,11 +225,11 @@ export const ACHIEVEMENT_OX: Record<string, OxItem[]> = {
     { id: "ox3", answer: false, statement: "노란봉투법은 불법 파업을 포함한 모든 쟁의행위의 손해배상 책임을 없앴다.", explain: "법에 따른 노조 활동의 청구를 제한한 것이에요. 배상책임이 인정되면 근로자별 책임비율을 정하고 감면을 심사해요.", claimIds: ["ye-damages"] },
     { id: "ox4", answer: false, statement: "10월 1일 기준 교섭 요구를 받은 원청 대부분에서 원·하청 교섭이 완전 타결됐다.", explain: "10월 1일 기준 교섭 요구를 받은 원청 460곳 가운데 완전 타결은 3곳이었어요.", claimIds: ["ye-october"] },
   ],
-  "ai-strategy": [
-    { id: "ox1", answer: true, statement: "국가인공지능전략위원회는 대통령이 위원장을 맡는다.", explain: "2025년 9월 8일 출범한 국가인공지능전략위원회의 위원장은 이재명 대통령이에요.", claimIds: ["ai-committee"] },
-    { id: "ox2", answer: true, statement: "과학기술정보통신부의 GPU 도입 구상에서 대부분은 민간 기업 물량이다.", explain: "정부 5만 장 이상을 뺀 약 81%(21만 장)가 삼성·SK·현대차·네이버 등 민간 기업 물량이에요.", claimIds: ["ai-supply"] },
-    { id: "ox3", answer: false, statement: "APEC 계기에 발표된 GPU 26만 장은 이미 모두 국내에 들어와 가동 중이다.", explain: "26만 장은 도입 구상이에요. 10월 초 기준 올해 추가 구매분의 반입률은 3분의 1에도 못 미쳤어요.", claimIds: ["ai-supply", "ai-arrival"] },
-    { id: "ox4", answer: false, statement: "독자 AI 파운데이션 모델 프로젝트는 처음 뽑힌 팀이 끝까지 모두 지원받는다.", explain: "단계평가로 팀을 걸러요. 1차 평가 뒤 3팀이 진출했고 추가 공모로 한 팀을 더 뽑았어요.", claimIds: ["ai-first", "ai-add"] },
+  "ai-top3": [
+    { id: "ox1", answer: true, statement: "국가인공지능전략위원회는 대통령이 위원장을 맡는다.", explain: "2025년 9월 8일 출범한 국가인공지능전략위원회의 위원장은 이재명 대통령이에요.", claimIds: ["t3-committee"] },
+    { id: "ox2", answer: true, statement: "과학기술정보통신부의 GPU 도입 구상에서 대부분은 민간 기업 물량이다.", explain: "정부 5만 장 이상을 뺀 약 81%(21만 장)가 삼성·SK·현대차·네이버 등 민간 기업 물량이에요.", claimIds: ["t3-supply"] },
+    { id: "ox3", answer: false, statement: "APEC 계기에 발표된 GPU 26만 장은 이미 모두 국내에 들어와 가동 중이다.", explain: "26만 장은 도입 구상이에요. 10월 초 기준 올해 추가 구매분의 반입률은 3분의 1에도 못 미쳤어요.", claimIds: ["t3-supply", "t3-arrival"] },
+    { id: "ox4", answer: false, statement: "독자 AI 파운데이션 모델 프로젝트는 처음 뽑힌 팀이 끝까지 모두 지원받는다.", explain: "단계평가로 팀을 걸러요. 1차 평가 뒤 3팀이 진출했고 추가 공모로 한 팀을 더 뽑았어요.", claimIds: ["t3-model-first"] },
   ],
   "rnd-budget": [
     { id: "ox1", answer: true, statement: "2026년 정부 R&D 예산은 전년 본예산보다 늘었다.", explain: "2026년 정부 R&D 예산은 국회에서 35.5조 원으로 확정돼 2025년 본예산 29.6조 원보다 19.9% 늘었어요.", claimIds: ["rnd-total"] },

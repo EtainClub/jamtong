@@ -32,7 +32,7 @@ import { regionalDoctors } from "./regional-doctors/achievement";
 import { workingHours } from "./working-hours/achievement";
 import { localCurrency } from "./local-currency/achievement";
 import { yellowEnvelope } from "./yellow-envelope/achievement";
-import { aiStrategy } from "./ai-strategy/achievement";
+import { aiTop3 } from "./ai-top3/achievement";
 import { rndBudget } from "./rnd-budget/achievement";
 import { growthFund } from "./growth-fund/achievement";
 import { climateEnergy } from "./climate-energy/achievement";
@@ -48,6 +48,7 @@ import { apecDiplomacy } from "./apec-diplomacy/achievement";
  * 검색·피드·정적 경로가 전부 이걸 본다.
  */
 export const ACHIEVEMENTS: Achievement[] = [
+  aiTop3,
   exportSurplus,
   inboundTourism,
   birthRebound,
@@ -81,7 +82,6 @@ export const ACHIEVEMENTS: Achievement[] = [
   workingHours,
   localCurrency,
   yellowEnvelope,
-  aiStrategy,
   rndBudget,
   growthFund,
   climateEnergy,

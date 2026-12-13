@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/story/:slug", destination: "/achievement/:slug", permanent: true },
+      // 2026-12-13 「AI 국가전략」을 「세계 3대 AI 강국 만들기」로 합쳤다.
+      { source: "/achievement/ai-strategy", destination: "/achievement/ai-top3", permanent: true },
     ];
   },
 };

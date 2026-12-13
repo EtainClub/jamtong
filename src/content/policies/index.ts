@@ -135,6 +135,7 @@ import { CAPITAL_AREA_HOUSING_SITES } from "./capital-area-housing-sites";
 import { policySchema, type Policy } from "./schema";
 import { SINGLE_STOCK_LEVERAGE_ETF } from "./single-stock-leverage-etf";
 import { TASKS_CHECK_2026 } from "./tasks-check-2026";
+import { PROGRESS_CHECK_2026_12 } from "./progress-check-2026-12";
 import { TEEN_SUPPORT } from "./teen-support";
 import { TONGTONG_POLICIES } from "./tongtong";
 import { TRIAL_POLICIES } from "./trials";
@@ -243,6 +244,7 @@ export const POLICIES: Policy[] = [
   CONSUMPTION_COUPON,
   PLEDGE_CHECK_2026,
   TASKS_CHECK_2026,
+  PROGRESS_CHECK_2026_12,
   SINGLE_STOCK_LEVERAGE_ETF,
   PETITION_HANDLING,
   HYBE_INVESTIGATION,

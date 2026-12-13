@@ -9,6 +9,9 @@ import { josa } from "../rules";
 import { Sheet } from "../Sheet";
 import { CURRENCY, priceText, shortText } from "../shop/parts";
 import { useGarden, type GardenData } from "../store";
+import { FourCuts } from "./FourCuts";
+import { STYLES } from "./styles";
+import css from "./studio.module.css";
 import { AvatarIcon } from "./AvatarArt";
 import { AVATAR_NAME, PARTS, WEAR, WEAR_BY_ID, type Part, type Wear } from "./catalog";
 import type { Look } from "./compose";
@@ -45,7 +48,10 @@ export function Wardrobe({
 }) {
   const saved = data.room.avatar!;
   const [draft, setDraft] = useState<AvatarData>(saved);
-  const [part, setPart] = useState<Part>("hair");
+  const [part, setPart] = useState<Part | "style">("style");
+  const [game, setGame] = useState(false);
+  const [mineOnly, setMineOnly] = useState(false);
+  const [pose, setPose] = useState<"stand" | "wave" | "sit">("stand");
   const owned = { owned: saved.owned };
   const face = moodFace(data.room.mood);
   // 시트는 누른 뒤에만 열리므로(서버에서 그리지 않는다) 처음 값에서 바로 읽어도 된다.
@@ -64,11 +70,12 @@ export function Wardrobe({
   const dirty = JSON.stringify(draft) !== JSON.stringify({ ...saved, owned: draft.owned });
   const items = useMemo(() => WEAR.filter((w) => w.part === part), [part]);
   const optional = PARTS.find((p) => p.id === part)?.optional ?? false;
-  const current = part === "bubble" ? look.bubble : look[part as Exclude<Part, "bubble">];
+  const current = part === "style" ? undefined : look[part];
   const currentWear = current ? WEAR_BY_ID.get(current) : undefined;
-  const tintPart = TINT_PART[part];
+  const tintPart = part === "style" ? undefined : TINT_PART[part];
 
   const wear = (w: Wear | null) => {
+    if (part === "style") return;
     gardenFeedback("tap");
     if (part === "bubble") setLook({ bubble: w?.id ?? "basic" });
     else setLook({ [part]: w?.id } as Partial<Look>);
@@ -80,7 +87,9 @@ export function Wardrobe({
       const mine = WEAR.filter((w) => w.part === p && ownsWear(owned, w.id));
       return mine[Math.floor(Math.random() * mine.length)]?.id;
     };
+    const optionalPick = (p: "hat" | "face" | "held") => Math.random() < .6 ? one(p) : undefined;
     setLook({
+      hat: optionalPick("hat"), face: optionalPick("face"), held: optionalPick("held"),
       hair: one("hair") ?? look.hair,
       eyes: one("eyes") ?? look.eyes,
       top: one("top") ?? look.top,
@@ -122,23 +131,39 @@ export function Wardrobe({
   };
 
   return (
-    <Sheet label={`${AVATAR_NAME} 옷 갈아입기`} title="옷 갈아입기" onClose={close}>
-      <div className="mt-2 flex items-end justify-center gap-4">
-        <AvatarIcon look={look} face={face} size={120} label={`지금 ${AVATAR_NAME}`} />
-        <button type="button" className="garden-diary-btn is-quiet" onClick={shuffle}>🎲 섞어 보기</button>
+    <>
+    <Sheet label={`${AVATAR_NAME} 옷 갈아입기`} title="꼬마 스타일룸" onClose={close} className={css.studio}>
+      <div className={css.stage}>
+        <div>
+          <span>MY LOOK</span>
+          <button type="button" onClick={shuffle}>랜덤 코디</button>
+          <button type="button" onClick={() => setPose(pose === "stand" ? "wave" : pose === "wave" ? "sit" : "stand")}>포즈 바꾸기</button>
+        </div>
+        <AvatarIcon look={look} face={face} pose={pose} size={136} label={`지금 ${AVATAR_NAME}`} />
+        <button type="button" className={css.play} onClick={() => setGame(true)} disabled={unowned.length > 0}>📸 네컷 게임</button>
       </div>
-
+      <div className={css.parts} role="group" aria-label="부위">
+        <button type="button" aria-pressed={part === "style"} onClick={() => setPart("style")}>코디</button>
+        {PARTS.map(p => <button key={p.id} type="button" aria-pressed={part === p.id} onClick={() => { gardenFeedback("tap"); setPart(p.id); setPose("stand"); }}>
+          {p.label}
+        </button>)}
+      </div>
+      <div className={css.scroll} key={part}>
+      {part === "style" ? <>
+        <h4>오늘의 코디 <small>모두 무료 · 눌러서 입기</small></h4>
+        <div className={css.looks}>
+          {STYLES.map(({ name, look: outfit }) => (
+            <button type="button" key={name} onClick={() => { setLook(outfit); setPose("stand"); gardenFeedback("tap"); }}>
+              <AvatarIcon look={{ ...look, ...outfit }} face={face} size={76} />
+              {name}
+            </button>
+          ))}
+        </div>
       <Swatches label="피부" names={SKIN_NAMES} colors={SKINS.map((t) => t[0])} value={look.skin} onPick={(skin) => setLook({ skin })} />
       <Swatches label="머리색" names={HAIR_COLOR_NAMES} colors={HAIR_COLORS.map((t) => t[0])} value={look.hairColor} onPick={(hairColor) => setLook({ hairColor })} />
 
-      <div className="garden-chips mt-3" role="group" aria-label="부위">
-        {PARTS.map((p) => (
-          <button key={p.id} type="button" aria-pressed={part === p.id} className="garden-chip-btn" onClick={() => { gardenFeedback("tap"); setPart(p.id); }}>
-            {p.label}
-          </button>
-        ))}
-      </div>
-
+      </> : <>
+      <label className={css.filter}><input type="checkbox" checked={mineOnly} onChange={e => setMineOnly(e.target.checked)} /> 가진 것만 보기</label>
       <ul className="mt-2 grid grid-cols-4 gap-2">
         {optional && (
           <li>
@@ -150,6 +175,7 @@ export function Wardrobe({
         )}
         {items.map((w) => {
           const has = ownsWear(owned, w.id) || draft.owned.includes(w.id);
+          if (mineOnly && !has && current !== w.id) return null;
           const preview: Look = part === "bubble" ? look : { ...look, [part]: w.id };
           return (
             <li key={w.id}>
@@ -195,6 +221,7 @@ export function Wardrobe({
         />
       )}
 
+      </>}
       <p className="mt-4 text-[12.5px] leading-relaxed text-smoke">
         서는 자리는 방 ‘✏️ 꾸미기’에서 {AVATAR_NAME}를 끌어 옮겨요. 의자·소파에 두면 앉고, 침대면 자고, 피아노·키보드면 연주해요.
       </p>
@@ -213,14 +240,17 @@ export function Wardrobe({
         <p className="text-[12px] text-smoke">이 기기는 ‘동작 줄이기’가 켜져 있어서 {AVATAR_NAME}가 제자리에 있어요. 다른 기기의 손님에게는 돌아다녀요.</p>
       )}
 
-      <div className="mt-3 flex items-center gap-2">
+      </div>
+      <div className={css.footer}>
         <p className="min-w-0 flex-1 text-[12px] text-smoke" aria-live="polite">
-          {unowned.length ? "입어 보는 옷을 사거나 벗어야 저장해요" : "방을 열어 두면 손님도 이 모습을 봐요."}
+          {unowned.length ? "입어 보는 옷을 사거나 벗어야 저장·촬영할 수 있어요" : "방을 열어 두면 손님도 이 모습을 봐요."}
         </p>
         <button type="button" className="garden-diary-btn is-quiet" onClick={() => setDraft(saved)} disabled={!dirty}>되돌리기</button>
         <button type="button" className="garden-diary-btn" onClick={save} disabled={unowned.length > 0}>저장</button>
       </div>
     </Sheet>
+    {game && <FourCuts look={look} onClose={() => setGame(false)} />}
+    </>
   );
 }
 

@@ -45,11 +45,11 @@ export const PLEDGES_21: PledgeInput[] = [
       {
         text: "인공지능 대전환(AX)을 통해 AI 3강으로 도약",
         subs: [
-          { text: "AI 예산 비중 선진국 수준 이상 증액과 민간 투자 100조원 시대 개막" },
+          { text: "AI 예산 비중 선진국 수준 이상 증액과 민간 투자 100조원 시대 개막", track: { status: "underway", ref: "ai-top3#t3-budget-2026", note: "2026년 정부 AI 예산이 9조 9,000억 원으로 확정됐다. 선진국 수준 비중과 민간 투자 100조 원 도달은 확인하지 못했다." } },
           { text: "AI 데이터센터 건설을 통한 ‘AI 고속도로’ 구축 및 국가 혁신거점 육성" },
           {
             text: "고성능 GPU 5만개 이상 확보와 국가 AI데이터 집적 클러스터 조성",
-            track: { status: "underway", ref: "policy:pledge-check-2026#claim-gpu", note: "엔비디아가 2030년까지 GPU 26만 장 이상을 공급하고 그중 5만 장을 정부가 구입한다고 보도됐다. 실제 도입 수량과 클러스터는 확인하지 못했다." },
+            track: { status: "underway", ref: "ai-top3#t3-infra", note: "추경으로 산 GPU 약 1만 3,100장이 국내 구축을 마치고 쓰이고 있다(2026년 11월 보도). 5만 장 확보와 데이터 집적 클러스터는 확인하지 못했다." },
           },
           { text: "‘모두의 AI’ 프로젝트 추진 및 규제 특례를 통한 AI 융복합 산업 활성화" },
           { text: "AI 시대를 주도할 미래인재 양성 교육 강화" },
@@ -123,7 +123,7 @@ export const PLEDGES_21: PledgeInput[] = [
       {
         text: "국민에 봉사하는 군으로 체질 개선",
         subs: [
-          { text: "국방문민화 및 군정보기관 개혁" },
+          { text: "국방문민화 및 군정보기관 개혁", track: { status: "underway", ref: "martial-law-control#ml-launch", note: "방첩사를 해체하고 그 기능을 국방방첩본부·국방보안지원단·안보수사단으로 나눠 2026년 7~8월 창설했다. 국방문민화는 확인하지 못했다." } },
           { text: "3군 참모총장에 대한 인사청문회 도입 및 각 군 이기주의 극복" },
         ],
       },
@@ -403,7 +403,7 @@ export const PLEDGES_21: PledgeInput[] = [
         text: "굳건한 한미동맹에 기반한 전방위적 억제능력 확보",
         subs: [
           { text: "한국형 탄도미사일 성능 고도화 및 한국형 미사일방어체계 고도화" },
-          { text: "한미동맹 기반 하 전시작전권 환수 추진" },
+          { text: "한미동맹 기반 하 전시작전권 환수 추진", track: { status: "underway", ref: "policy:opcon-transfer#claim-scm-delay", note: "2026년 11월 예정이던 한미안보협의회(SCM)가 2027년 초로 미뤄져, 전환 목표연도 결정도 그 뒤로 넘어갔다." } },
         ],
       },
       {
@@ -477,7 +477,7 @@ export const PLEDGES_21: PledgeInput[] = [
           { text: "필수의료에 대한 충분한 보상체계 확립 및 의료사고에 대한 국가책임 강화" },
           {
             text: "지역의사·지역의대·공공의료사관학교 신설로 지역·필수·공공의료 인력 확보",
-            track: { status: "underway", ref: "policy:pledge-check-2026#claim-regional-doctor", note: "지역의사법이 2025년 12월 공포됐다. 지역의대·공공의료사관학교 신설은 확인하지 못했다." },
+            track: { status: "underway", ref: "regional-doctors#rd-enforcement", note: "지역의사법이 2026년 2월 24일 시행됐다. 지역의대·공공의료사관학교 신설은 확인하지 못했다." },
           },
           { text: "진료권 중심 공공의료 인프라 확충 및 국립대병원 거점병원 역할 강화" },
           { text: "응급환자 신속 이송-수용-전원체계로 응급실 뺑뺑이 문제 해결" },
@@ -485,7 +485,7 @@ export const PLEDGES_21: PledgeInput[] = [
           { text: "주치의 중심 맞춤형 일차 의료체계 구축 및 방문·재택 진료 확대" },
           {
             text: "의료의 질과 안전성을 고려한 비대면 진료 제도화",
-            track: { status: "underway", ref: "policy:pledge-check-2026#claim-telemedicine", note: "비대면진료 제도화 의료법이 2025년 12월 23일 공포됐고 1년 뒤 시행된다." },
+            track: { status: "underway", ref: "regional-doctors#rd-telemedicine-date", note: "비대면진료를 제도화한 개정 의료법이 2026년 12월 24일 시행될 예정이다." },
           },
           { text: "필수의약품 수급불안 해소와 감염병 위기 대응 인프라 구축" },
         ],
@@ -520,7 +520,7 @@ export const PLEDGES_21: PledgeInput[] = [
             track: { status: "underway", ref: "policy:pledge-check-2026#claim-sejong-office", note: "세종집무실은 2029년 8월 입주가 목표다. 세종의사당은 마스터플랜 당선작을 뽑은 단계다." },
           }],
       },
-      { text: "이전 공공기관 정주여건 개선 및 제2차 공공기관 지방이전 추진" },
+      { text: "이전 공공기관 정주여건 개선 및 제2차 공공기관 지방이전 추진", track: { status: "underway", ref: "policy:progress-check-2026-12#claim-public-agency-relocation", note: "2026년 9월 국토부가 2차 이전 원칙을 발표했고 선도기관은 2027년부터 이전할 예정이다. 대상 기관은 아직 발표되지 않았다." } },
       {
         text: "5극, 3특 중심 균형발전 기반 마련",
         subs: [
@@ -539,7 +539,7 @@ export const PLEDGES_21: PledgeInput[] = [
         text: "지역소멸을 방지하기 위한 지역 주도 행정체계 개편 추진",
         subs: [
           { text: "행정체계 개편을 위한 범부처 통합 TF구성 및 로드맵 마련" },
-          { text: "주민의사를 반영한 지자체 통합방안 마련" },
+          { text: "주민의사를 반영한 지자체 통합방안 마련", track: { status: "underway", ref: "policy:progress-check-2026-12#claim-jeonnam-gwangju-launch", note: "광주·전남이 통합해 2026년 7월 1일 전남광주통합특별시가 출범했다. 다른 지역의 통합은 이 근거에 없다." } },
         ],
       },
       {
@@ -559,13 +559,13 @@ export const PLEDGES_21: PledgeInput[] = [
       {
         text: "수도권 중심의 대학 서열화 완화를 통한 국가 균형발전 달성",
         subs: [
-          { text: "‘서울대 10개 만들기’로 지역 거점국립대에 대한 전략적 투자와 체계적 육성 추진" },
+          { text: "‘서울대 10개 만들기’로 지역 거점국립대에 대한 전략적 투자와 체계적 육성 추진", track: { status: "underway", ref: "policy:progress-check-2026-12#claim-flagship-univ", note: "2026년 9월 부산대·전남대·충남대가 첫 지원 대학으로 뽑혀 5년간 각 5,000억 원을 받는다. 2027년 예산에는 1곳 추가분만 반영됐다." } },
           { text: "지역과 함께 성장하고 국립대-사립대가 동반성장하는 RISE 체계 구축" },
         ],
       },
       {
             text: "지역사랑상품권 발행 의무화를 통해 지역경제를 살리고 균형발전 달성",
-            track: { status: "underway", ref: "policy:pledge-check-2026#claim-local-voucher", note: "국가의 발행 지원을 의무화한 법이 2025년 8월 국회를 통과했다. 발행 자체의 의무화는 아니다." },
+            track: { status: "underway", ref: "local-currency#lc-dates", note: "국가·지자체의 지원을 의무화한 개정법이 2026년 1월 1일 시행됐다. 발행 자체는 지자체 재량으로 남았다." },
           },
       {
         text: "‘잘사니즘’의 실현, 관광산업으로 지역경제 활성화",
@@ -675,10 +675,10 @@ export const PLEDGES_21: PledgeInput[] = [
         subs: [
           { text: "영유아 교육·보육비 지원 확대 및 온동네 초등돌봄체계 구축" },
           { text: "간병비 부담완화와 간호·간병 통합병동 확대 추진" },
-          { text: "지속 가능한 지역사회 통합 돌봄체계 구축" },
+          { text: "지속 가능한 지역사회 통합 돌봄체계 구축", track: { status: "done", ref: "integrated-care#ic-launch", note: "2026년 3월 27일 전국 229개 시·군·구에서 통합돌봄 본사업이 시작됐다." } },
         ],
       },
-      { text: "근로장려금(EITC)과 자녀장려금(CTC)의 대상 및 지급액 확대" },
+      { text: "근로장려금(EITC)과 자녀장려금(CTC)의 대상 및 지급액 확대", track: { status: "underway", ref: "policy:progress-check-2026-12#claim-eitc", note: "근로장려금 소득요건·최대 지급액을 올린 세법이 2026년 12월 국회를 통과했고 2028년 5월 신청분부터 적용된다. 자녀장려금은 확인하지 못했다." } },
       {
         text: "주거·통신 등 필수적인 생활비 부담 절감",
         subs: [{ text: "월세 세액공제 대상자·대상주택 확대 및 통신비 세액공제 신설" }],
@@ -743,7 +743,7 @@ export const PLEDGES_21: PledgeInput[] = [
               note: "구직촉진수당 기본 월액이 2026년 1월 50만 원에서 60만 원으로 올랐다. 군복무 경력 호봉 반영은 확인하지 못했다.",
             },
           },
-          { text: "청년 맞춤형 공공분양 및 월세지원 확대 등 청년 주거지원 강화" },
+          { text: "청년 맞춤형 공공분양 및 월세지원 확대 등 청년 주거지원 강화", track: { status: "underway", ref: "policy:youth-monthly-rent#quota", note: "청년 월세 지원이 2026년에도 이어져 신규 6만 명을 모집한다. 청년 맞춤형 공공분양은 확인하지 못했다." } },
           { text: "국민연금 군복무 크레딧 확대 등 청년생활안전망 구축" },
           { text: "글로벌 기업이 운영 중인 ‘채용연계형 직업교육 프로그램’ 확산·지원" },
         ],
@@ -754,7 +754,7 @@ export const PLEDGES_21: PledgeInput[] = [
           { text: "직장과 주거시설이 근접한 주거복합플랫폼주택 조성 및 맞춤형 주거설계지원 사업 추진" },
         ],
       },
-      { text: "한부모가족의 복지급여 확대 등 안정적인 생활환경 지원 강화" },
+      { text: "한부모가족의 복지급여 확대 등 안정적인 생활환경 지원 강화", track: { status: "underway", ref: "policy:single-parent-support#claim-income", note: "2026년 아동양육비 대상이 기준중위소득 65% 이하로 넓어졌다." } },
       {
         text: "서민들의 편의를 위한 교통물류 환경 개선",
         subs: [
@@ -815,13 +815,13 @@ export const PLEDGES_21: PledgeInput[] = [
             text: "간호·간병 통합서비스 확대 및 요양병원 간병비 건강보험 적용",
             track: { status: "underway", ref: "policy:pledge-check-2026#claim-care-cost", note: "정부가 2027년 상반기 요양병원 간병비 급여화 시범사업을 하겠다고 밝혔다." },
           },
-          { text: "노인 등이 집에서 의료·돌봄서비스를 받는 지역사회 통합 돌봄체계 구축" },
+          { text: "노인 등이 집에서 의료·돌봄서비스를 받는 지역사회 통합 돌봄체계 구축", track: { status: "done", ref: "integrated-care#ic-launch", note: "2026년 3월 27일 전국 229개 시·군·구에서 통합돌봄 본사업이 시작됐다." } },
         ],
       },
       {
         text: "지속 가능한 노후 소득 보장 체계 구축",
         subs: [
-          { text: "국민연금 수급 연령에 맞춘 정년 연장, 사회적 합의를 통해 단계적 추진" },
+          { text: "국민연금 수급 연령에 맞춘 정년 연장, 사회적 합의를 통해 단계적 추진", track: { status: "underway", ref: "policy:progress-check-2026-12#claim-retirement-bill", note: "2037년 정년 65세를 담은 법안이 2026년 12월 3일 발의됐다. 노사 합의는 이루지 못했고 국회 통과 전이다." } },
           { text: "주택연금 제도개선 등을 통해 노후 소득 보장을 위한 지원강화" },
         ],
       },

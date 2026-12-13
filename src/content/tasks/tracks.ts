@@ -24,9 +24,9 @@ export const TASK_TRACKS: Record<string, PledgeTrack> = {
     note: "개헌안이 2026년 5월 국회에 상정됐으나 표결이 성립하지 않아 6·3 동시 국민투표는 무산됐다.",
   },
   "2:군 정보기관 개편": {
-    status: "underway",
-    ref: `${T}claim-counterintel`,
-    note: "2026년 6월 국방부가 방첩사 해체와 기능 분산을 발표했다. 새 조직 창설 완료는 확인하지 못했다.",
+    status: "done",
+    ref: "martial-law-control#ml-launch",
+    note: "방첩사가 해체되고 그 기능을 맡을 국방방첩본부·국방보안지원단·국방부조사본부 안보수사단이 2026년 7~8월 창설됐다.",
   },
   "4:경찰국 폐지": {
     status: "done",
@@ -90,8 +90,8 @@ export const TASK_TRACKS: Record<string, PledgeTrack> = {
   },
   "110:전작권 전환": {
     status: "underway",
-    ref: `${T}claim-opcon`,
-    note: "2025년 11월 SCM에서 2026년 미래연합사 완전운용능력(FOC) 검증을 추진하기로 했다.",
+    ref: "policy:opcon-transfer#claim-scm-delay",
+    note: "2026년 11월 예정이던 한미안보협의회(SCM)가 2027년 초로 미뤄졌다. FOC 검증 완료와 전환 목표연도는 아직 발표되지 않았다.",
   },
   "114:통일부 조직 정상화 및 역량 강화": {
     status: "done",
@@ -130,8 +130,8 @@ export const TASK_TRACKS: Record<string, PledgeTrack> = {
   },
   "20:AI컴퓨팅인프라 확충": {
     status: "underway",
-    ref: `${P}claim-gpu`,
-    note: "엔비디아가 2030년까지 GPU 26만 장 이상을 공급하고 그중 5만 장을 정부가 구입한다고 보도됐다. 실제 도입 수량은 확인하지 못했다.",
+    ref: "ai-top3#t3-infra",
+    note: "추경으로 산 GPU 약 1만 3,100장이 국내 구축을 마치고 쓰이고 있다(2026년 11월 보도). GPU 5만 장 확보는 아직이다.",
   },
   "37:주요국 협력": {
     status: "underway",
@@ -165,8 +165,8 @@ export const TASK_TRACKS: Record<string, PledgeTrack> = {
   },
   "47:주주가치 제고": {
     status: "underway",
-    ref: "stock-market#claim-duty",
-    note: "2025년 7월 상법 개정으로 이사가 총주주의 이익을 보호하도록 하는 조항이 신설됐다. 추가 입법은 이 근거에 없다.",
+    ref: "stock-market#claim-buyback",
+    note: "2025년 7월 이사 충실의무 확대에 이어 2026년 3월 상법 개정으로 자기주식 취득 후 1년 안에 소각할 의무가 생겼다.",
   },
   "47:공정한 시장질서 확립": {
     status: "underway",
@@ -185,8 +185,8 @@ export const TASK_TRACKS: Record<string, PledgeTrack> = {
   },
   "53:지역사랑상품권 활성화": {
     status: "underway",
-    ref: `${P}claim-local-voucher`,
-    note: "국가의 발행 지원을 의무화한 법이 2025년 8월 국회를 통과했다. 시행일과 발행 규모는 확인하지 못했다.",
+    ref: "local-currency#lc-dates",
+    note: "국가·지자체의 지원을 의무화한 개정법이 2026년 1월 1일 시행됐다. 발행 규모 확대는 확인하지 못했다.",
   },
   "56:해양수도 완성": {
     status: "underway",
@@ -230,13 +230,13 @@ export const TASK_TRACKS: Record<string, PledgeTrack> = {
   },
   "84:지역·필수·공공의료 인력 양성": {
     status: "underway",
-    ref: `${P}claim-regional-doctor`,
-    note: "지역의사법이 2025년 12월 공포됐다. 공공의료 사관학교·의대 신설은 확인하지 못했다.",
+    ref: "regional-doctors#rd-enforcement",
+    note: "지역의사법이 2026년 2월 24일 시행됐다. 공공의료 사관학교·의대 신설은 확인하지 못했다.",
   },
   "85:비대면진료 확대": {
     status: "underway",
-    ref: `${P}claim-telemedicine`,
-    note: "비대면진료 제도화 의료법이 2025년 12월 23일 공포됐고 1년 뒤 시행된다.",
+    ref: "regional-doctors#rd-telemedicine-date",
+    note: "비대면진료를 제도화한 개정 의료법이 2026년 12월 24일 시행될 예정이다. 보건소 비대면진료·원격협진 체계는 확인하지 못했다.",
   },
   "86:간병 부담 완화": {
     status: "underway",
@@ -272,5 +272,30 @@ export const TASK_TRACKS: Record<string, PledgeTrack> = {
     status: "underway",
     ref: `${P}claim-apec`,
     note: "2025년 경주 APEC에서 경주선언이 만장일치로 채택됐다. 2028년 G20 의장국은 앞으로의 일이다.",
+  },
+  "51:2차 공공기관 이전": {
+    status: "underway",
+    ref: "policy:progress-check-2026-12#claim-public-agency-relocation",
+    note: "2026년 9월 국토부가 2차 이전 원칙을 발표했고 선도기관은 2027년부터 이전할 예정이다. 대상 기관은 아직 발표되지 않았다.",
+  },
+  "55:서울대 10개 만들기 실현": {
+    status: "underway",
+    ref: "policy:progress-check-2026-12#claim-flagship-univ",
+    note: "2026년 9월 부산대·전남대·충남대가 첫 지원 대학으로 뽑혀 5년간 각 5,000억 원을 받는다.",
+  },
+  "78:지자체 중심": {
+    status: "underway",
+    ref: "integrated-care#ic-staff",
+    note: "복지부는 2026년 기준인건비에 통합돌봄 전담인력 5,346명을 반영하고 신규인력 2,400명분 예산을 지원했으며 지자체 채용이 진행 중이라고 밝혔다.",
+  },
+  "88:한부모·이주배경 가족 등 지원 강화": {
+    status: "underway",
+    ref: "policy:single-parent-support#claim-income",
+    note: "2026년 한부모 아동양육비 대상이 기준중위소득 65% 이하로 넓어졌다. 지원금 상향 폭은 이 근거에 없다.",
+  },
+  "92:정년연장 추진": {
+    status: "underway",
+    ref: "policy:progress-check-2026-12#claim-retirement-bill",
+    note: "2037년 정년 65세를 담은 고령자고용법 개정안이 2026년 12월 3일 발의됐다. 국회 통과 전이다.",
   },
 };

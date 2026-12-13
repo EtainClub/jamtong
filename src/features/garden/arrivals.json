@@ -1,5 +1,5 @@
 {
-  "a:ai-strategy": "2026-11-29",
+  "a:ai-top3": "2026-11-29",
   "a:apec-diplomacy": "2026-11-29",
   "a:arctic-route": "base",
   "a:birth-rebound": "base",
@@ -202,6 +202,7 @@
   "p:president-son-allegations": "2026-11-10",
   "p:presidential-office-budget": "base",
   "p:private-land-safety": "2026-11-10",
+  "p:progress-check-2026-12": "2026-12-13",
   "p:prosecution-launch": "base",
   "p:prosecution-reform-statements": "base",
   "p:public-contract-advance": "2026-11-10",

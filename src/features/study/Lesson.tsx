@@ -13,7 +13,8 @@ import { markFromStudy } from "./fromStudy";
 import { GoalGift } from "./GoalGift";
 import { SpecialRewardLink } from "./Special";
 import { Jamtongi } from "./Jamtongi";
-import { kstDay, PAN_MIN, stepDone } from "./rules";
+import { collection, tomorrowReview } from "./practice";
+import { kstDay, PAN_MIN, stepDone, withoutSkipped } from "./rules";
 import { useStudy } from "./store";
 import { SKIP_PASS } from "./levels";
 import { savedSay, saveSay } from "./sayStore";
@@ -115,7 +116,7 @@ export function Lesson({
 }: {
   bank: StudyBank;
   ids: string[];
-  mode: "daily" | "unit" | "intro" | "check" | "assess" | "duo";
+  mode: "daily" | "unit" | "quick" | "intro" | "check" | "assess" | "duo";
   /** 건너뛰기 점검이면 열 단계. */
   target?: Level;
   /** 계정 — 같이 공부하기(함께 푼 답·오늘 함께)에 보탤 때 쓴다. 없으면 보태지 않고 읽기만 한다. */
@@ -144,6 +145,7 @@ export function Lesson({
   const [tally, setTally] = useState<Record<string, [number, number]>>({});
   const [checked, setChecked] = useState(false);
   const [right, setRight] = useState(0);
+  const [recovered, setRecovered] = useState(0);
   const [combo, setCombo] = useState(0);
   const [earned, setEarned] = useState<StudyItem[]>([]);
   const [doneToday, setDoneToday] = useState<number | null>(null);
@@ -169,7 +171,7 @@ export function Lesson({
 
   const [firstTurns] = useState(() => ids.filter((id) => byId.has(id)).length);
   /** 이 판을 하루 판 수에 세는가 — 한두 문제짜리 연습은 세지 않는다(rules.ts PAN_MIN). */
-  const counts = mode !== "unit" || firstTurns >= PAN_MIN;
+  const counts = (mode !== "unit" && mode !== "quick") || firstTurns >= PAN_MIN;
   const finished = at >= queue.length;
   const turn = queue[at];
   const item = turn ? byId.get(turn.id)! : null;
@@ -187,10 +189,10 @@ export function Lesson({
   /** 말의 뼈대 — 문장마다 역할을 다 골랐나. */
   const partsReady = item?.kind === "parts" && roles.length === (item.parts?.sentences.length ?? -1) && roles.every((x) => x !== null);
 
-  const check = () => {
-    if (!item || (picked === null && !partsReady)) return;
+  const check = (answer = picked) => {
+    if (checked || !item || (answer === null && !partsReady)) return;
     setChecked(true);
-    const correct = isRight(item, picked);
+    const correct = isRight(item, answer);
     if (mode === "assess") {
       // 실력 점검은 상자에 적지 않는다 — 처음 보는 문장으로 잰 기록만 남긴다.
       setTally((t) => ({ ...t, [item.skill]: [(t[item.skill]?.[0] ?? 0) + (correct ? 1 : 0), (t[item.skill]?.[1] ?? 0) + 1] }));
@@ -198,10 +200,10 @@ export function Lesson({
       return;
     }
     if (!turn.retry && (item.kind === "ox" || item.kind === "choice")) {
-      const p = pickNumber(picked);
+      const p = pickNumber(answer);
       if (p !== null) picks.current[item.id] = p;
       // 함께 푼 사람들의 첫 답 — 처음 보는 문항이면 내 답을 보태고, 복습이면 읽기만 한다. 「잘 모르겠어요」는 보태지 않는다.
-      const first = !useStudy.getState().data?.boxes[item.id] && picked !== -1;
+      const first = !useStudy.getState().data?.boxes[item.id] && answer !== -1;
       const itemId = item.id;
       void crowdAnswer(uid, itemId, correct, first).then((c) => {
         const line = c ? crowdLine(c.n, c.r) : null;
@@ -209,7 +211,7 @@ export function Lesson({
       });
     }
     if (item.kind === "say") saveSay(item.id, text, dayNow);
-    if (!correct && conf === "sure" && picked !== -1) useStudy.getState().markSure(item.id);
+    if (!correct && conf === "sure" && answer !== -1) useStudy.getState().markSure(item.id);
     if (!turn.retry) {
       useStudy.getState().answer(item.id, correct, item.card !== null);
       if (correct) {
@@ -217,6 +219,7 @@ export function Lesson({
         if (item.card && !walletBefore.current.has(item.id)) setEarned((e) => [...e, item]);
       }
     }
+    if (correct && turn.retry) setRecovered(n => n + 1);
     setCombo((c) => (correct ? c + 1 : 0));
     // 내 말로 답하기는 스스로 견준 것이라 판 끝에 다시 내지 않는다 — 다음에 상자가 다시 부른다.
     if (!correct && !turn.retry && item.kind !== "say") setQueue((q) => [...q, { id: item.id, retry: true }]);
@@ -240,6 +243,7 @@ export function Lesson({
       if (mode === "check" && target && right >= SKIP_PASS) useStudy.getState().levelUp(target);
       track("study_finish", { size: firstTurns, right, mode });
     }
+    root.current?.querySelector(".st-lesson-col")?.scrollTo(0, 0);
     setAt((n) => n + 1);
     setPicked(null);
     setSkel(null);
@@ -265,7 +269,8 @@ export function Lesson({
     onClose();
   };
 
-  const pct = Math.round(((at + (checked ? 1 : 0)) / Math.max(1, queue.length)) * 100);
+  const offset = mode === "intro" ? 1 : 0;
+  const pct = Math.round(((offset + at + (checked ? 1 : 0)) / Math.max(1, offset + queue.length)) * 100);
 
   return (
     <div ref={root} tabIndex={-1} role="dialog" aria-modal="true" aria-label="잼공 한 판" className="st-lesson">
@@ -274,6 +279,9 @@ export function Lesson({
           <button type="button" className="x" onClick={onClose} aria-label={finished ? "닫기" : "그만두기"}>
             ✕
           </button>
+          {!finished && <span className="st-small font-bold" aria-live="polite">
+            {turn.retry ? `다시 풀기 ${at - firstTurns + 1}/${queue.length - firstTurns}` : `${at + 1 + offset} / ${firstTurns + offset}`}
+          </span>}
           <div className="st-progress" role="progressbar" aria-valuenow={finished ? 100 : pct} aria-valuemin={0} aria-valuemax={100}>
             <i style={{ width: `${finished ? 100 : pct}%` }} />
           </div>
@@ -290,7 +298,7 @@ export function Lesson({
               <>
               <p className="st-h text-[22px]">
                 {mode === "intro"
-                  ? "오늘은 여기까지! 잘했어요"
+                  ? "첫 한 판을 마쳤어요!"
                   : mode === "check" && target
                     ? right >= SKIP_PASS
                       ? `통과! ${target}단계 「${STEPS.find((x) => x.level === target)?.label}」를 열었어요`
@@ -300,7 +308,8 @@ export function Lesson({
                       : "연습 끝!"}
               </p>
               <p className="st-small">
-                {firstTurns}문제 가운데 {right}개를 바로 맞혔어요.
+                {mode === "intro" ? "마지막 두 문제 중 " : `${firstTurns}문제 중 `}{right}개를 바로 맞혔어요.
+                {recovered > 0 && <strong className="block text-[var(--s-ok)]">다시 풀어서 {recovered}개를 맞혔어요!</strong>}
                 {right < firstTurns ? " 틀린 건 「근거노트 › 다시 볼 것」에 들어갔어요." : ""}
               </p>
               {counts ? (
@@ -311,9 +320,10 @@ export function Lesson({
               ) : (
                 <p className="st-small">{PAN_MIN}문제보다 짧은 연습은 하루 판 수에 세지 않아요. 푼 문제는 복습 일정에 들어갔어요.</p>
               )}
+              {counts && <NextVisit bank={bank} firstRound={doneToday === 1} />}
               {mode === "intro" ? (
                 // 첫날에는 정원·목표 이야기를 꺼내지 않는다(docs/jamgong-roadmap.md §4). 모은 카드와 "내일"만.
-                <p className="st-small">모은 근거 카드는 「근거노트」에 있어요. 내일 또 와요 — 잊을 때쯤 다시 물어볼게요.</p>
+                <p className="st-small">모은 근거 카드는 「근거노트」에 있어요. 다시 보고 싶을 때 꺼내 보세요.</p>
               ) : (
                 <GardenPerks bank={bank} ids={ids} goalMet={doneToday !== null && doneToday >= goal} />
               )}
@@ -328,7 +338,7 @@ export function Lesson({
                   <p className="st-small pt-2">다른 사람들이 더 풀면 「교실 › 오늘」의 「같이 푼 결과 보기」에서 함께 볼 수 있어요.</p>
                 </div>
               )}
-              {(mode === "daily" || mode === "unit") && <DuoShare bank={bank} picks={finalPicks} />}
+              {(mode === "daily" || mode === "unit" || mode === "quick") && <DuoShare bank={bank} picks={finalPicks} />}
               {earned.length > 0 && (
                 <div className="grid w-full gap-2 text-left">
                   <p className="st-eyebrow">근거노트에 새로 들어간 카드</p>
@@ -432,7 +442,10 @@ export function Lesson({
                       disabled={checked}
                       aria-pressed={picked === yes}
                       aria-label={yes ? "맞다(O)" : "아니다(X)"}
-                      onClick={() => setPicked(yes)}
+                      onClick={() => {
+                        setPicked(yes);
+                        if (mode === "quick") check(yes);
+                      }}
                     >
                       {yes ? "⭕" : "❌"}
                     </button>
@@ -451,7 +464,7 @@ export function Lesson({
                         ? "잘 말했어요!"
                         : "좋아요. 다음엔 빈 칸을 채워 봐요"
                       : ok
-                      ? "맞았어요!"
+                      ? turn.retry ? "이번엔 맞혔어요!" : combo >= 2 ? `${combo}문제 연속 정답!` : "맞았어요!"
                       : picked === -1
                         ? `모르는 걸 모른다고 했어요. 정답은 「${item.choice?.options[item.choice.correct].label}」`
                         : item.kind === "debate" || item.kind === "parts"
@@ -474,9 +487,11 @@ export function Lesson({
                     원문 보기 — {unitOf.get(item.unit)?.title}
                   </a>
                   <button type="button" className={`st-btn ${ok ? "st-btn-ok" : "st-btn-jam"}`} onClick={next}>
-                    계속
+                    {at + 1 === queue.length ? "결과 보기" : at + 1 === firstTurns ? "다시 풀기" : "계속"}
                   </button>
                 </>
+              ) : mode === "quick" && item.kind === "ox" ? (
+                <p className="st-small text-center">O 또는 X를 누르면 바로 풀이가 나와요.</p>
               ) : item.kind === "say" && !said ? (
                 <button
                   type="button"
@@ -489,7 +504,7 @@ export function Lesson({
                   다 말했어요 · 모범 답 보기
                 </button>
               ) : (
-                <button type="button" className="st-btn st-btn-jam" disabled={item.kind === "parts" ? !partsReady : picked === null || (item.kind === "debate" && skel === null)} onClick={check}>
+                <button type="button" className="st-btn st-btn-jam" disabled={item.kind === "parts" ? !partsReady : picked === null || (item.kind === "debate" && skel === null)} onClick={() => check()}>
                   {item.kind === "say" ? "점검 마치기" : "확인"}
                 </button>
               )}
@@ -498,12 +513,29 @@ export function Lesson({
             {!checked && (
               <div className="flex items-end gap-2.5 px-4 pt-6 pb-4">
                 <Jamtongi mood="think" size={40} />
-                <div className="st-bubble">근거는 언제나 원본 자료에서 와요. 틀려도 괜찮아요, 풀이를 같이 봐요.</div>
+                <div className="st-bubble">{turn.retry ? "아까 본 풀이를 떠올려 보세요. 내일 한 번 더 복습해요." :
+                  at + 1 === firstTurns ? "마지막 문제예요. 천천히 생각해 보세요." :
+                  combo >= 2 ? "잘하고 있어요! 이번엔 어떤 근거가 있을까요?" :
+                  "틀려도 괜찮아요. 답을 고르면 근거를 보여 드릴게요."}</div>
               </div>
             )}
           </>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+function NextVisit({ bank, firstRound }: { bank: StudyBank; firstRound: boolean }) {
+  const data = useStudy(s => s.data)!;
+  const [today] = useState(() => kstDay(Date.now()));
+  const { next, earned, count } = collection(data.days, today);
+  const review = tomorrowReview(withoutSkipped(bank, data.skipEras), data.boxes, today);
+  return (
+    <div className="st-next">
+      {firstRound && earned && <strong className="jt-hop" style={{ borderColor: earned.color }}>{earned.name}잼을 모았어요!</strong>}
+      <p>{next ? `${next.name}잼까지 ${next.day - count}일 남았어요.` : "이달의 잼 일곱 가지를 다 모았어요!"}</p>
+      {review.count > 0 && <p>내일 복습 {review.count}문제 · {review.title}</p>}
     </div>
   );
 }

@@ -16,7 +16,7 @@ export function StudyHomeCard() {
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-semibold leading-snug text-ink">잼공 · 오늘의 한 판</span>
         <span className="mt-1 block text-[12px] leading-relaxed text-smoke">
-          재밌는 공부, 잼통 공부. 하루 4분, O/X로 업적의 근거를 익혀서 누가 물어도 자신 있게 답해요.
+          O/X 세 문제로 가볍게 시작해요. 근거를 확인하고 나만의 잼 수집장도 채워 보세요.
         </span>
       </span>
       <span aria-hidden="true" className="shrink-0 text-[13px] text-ash">

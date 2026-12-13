@@ -69,8 +69,10 @@ export const SCENES_BY_ACHIEVEMENT: Record<string, SceneNavItem[]> = {
     { id: "counterpoint", label: "쟁점" },
     { id: "share", label: "공유" },
   ],
-  "ai-strategy": [
+  "ai-top3": [
+    { id: "motion", label: "목표와 진척" },
     { id: "timeline", label: "경과" },
+    { id: "relations", label: "관계도" },
     { id: "counterpoint", label: "쟁점" },
     { id: "share", label: "공유" },
   ],

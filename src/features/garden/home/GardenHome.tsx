@@ -35,6 +35,7 @@ import { GuestbookModePicker, OpenRoomPrompt } from "../ilchon/parts";
 import { RoomLineList } from "../ilchon/RoomLines";
 import { track as trackEvent } from "@/lib/analytics";
 import { AVATAR_NAME } from "../avatar/catalog";
+import { FourCuts } from "../avatar/FourCuts";
 import { Wardrobe } from "../avatar/Wardrobe";
 
 /**
@@ -103,6 +104,7 @@ export function GardenHome({
   const [musicOpen, setMusicOpen] = useState(false);
   const [mottoOpen, setMottoOpen] = useState(false);
   const [keyboardOpen, setKeyboardOpen] = useState<number | null>(null);
+  const [fourCuts, setFourCuts] = useState(false);
   const [wardrobeOpen, setWardrobeOpen] = useState(false);
   // 잼공 판 끝의 "슬롯 무료 한 번"으로 왔으면 바로 연다(slot/pending.ts).
   const [slotOpen, setSlotOpen] = useState(() => takeSlotRequest("room"));
@@ -288,6 +290,13 @@ export function GardenHome({
                 </button>
               </span>
             </div>
+            {data.room.avatar && (
+              <button type="button" className="mt-3 flex min-h-12 w-full items-center justify-between gap-2 rounded-2xl bg-[#493a82] px-4 py-2 text-left font-bold text-white"
+                onClick={() => { gardenFeedback("tap"); setFourCuts(true); }}>
+                <span>📸 찰칵! 꼬마네컷</span>
+                <span className="text-xs text-[#ffdf91]">미니게임 시작 →</span>
+              </button>
+            )}
             {justDecorated && (
               <div className="mt-2 flex items-center gap-2 rounded-xl border border-dashed border-[var(--g-leaf)] bg-white px-3 py-2 text-[12.5px]">
                 <span className="min-w-0 flex-1">✨ 새로 꾸민 방을 사진으로 남겨 둘까요? 나중에 바꿔도 오늘의 방이 사진첩에 그대로 남아요.</span>
@@ -341,6 +350,7 @@ export function GardenHome({
       )}
 
       {slotOpen && <RoomSlot now={now} onClose={() => setSlotOpen(false)} say={say} />}
+      {fourCuts && data.room.avatar && <FourCuts look={data.room.avatar.look} onClose={() => setFourCuts(false)} />}
       {wardrobeOpen && data.room.avatar && <Wardrobe data={data} levels={levels} onClose={() => setWardrobeOpen(false)} say={say} />}
       {mottoOpen && <MottoSheet current={data.room.motto} onClose={() => setMottoOpen(false)} say={say} />}
       {musicOpen && (

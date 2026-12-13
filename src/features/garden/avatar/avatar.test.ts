@@ -17,6 +17,8 @@ import {
 } from "./rules";
 import { GRID_H, GRID_W, HEAD, POSES, type Pose, type Sprite } from "./sprites";
 import { MOODS } from "../room/catalog";
+import { STYLES } from "./styles";
+import { cameraX, capture, LIMIT, runnerX, SCENES } from "./shutter";
 import { at } from "../room/slotTest";
 
 const SLOT_LETTERS = new Set(["s", "S", "h", "H", "a", "A", "b", "B", "f", "F", "c", "C", "."]);
@@ -239,4 +241,40 @@ test("규칙의 정규식은 지금 싣는 판 2와 옛 화면의 판 1을 모�
   const rest = v2.split(";").slice(2).join(";");
   for (const at of ["1;f9", "1;b0", "2;0~0", "2;19~20", "2;s0", "2;s79"]) assert.ok(AVATAR_RULE_RE.test(`${at};${rest}`), at);
   for (const bad of ["2;b3", "2;1~2~3", "2;s", "3;0~0", "2;x~1", "1;w1"]) assert.ok(!AVATAR_RULE_RE.test(`${bad};${rest}`), bad);
+});
+
+test("스타일룸 코디는 무료이며 피부와 말풍선을 유지하고 공개 방에서도 같은 모습이다", () => {
+  for (const preset of STYLES) {
+    const base = freshAvatar(preset.name);
+    const look = { ...base.look, skin: 6, ...preset.look, bubble: "cloud" };
+    const av = { ...base, look, owned: ["cloud"] };
+    assert.deepEqual(unownedWear(av, look), []);
+    const restored = avatarFromPublic(packAvatar(av, 6))!;
+    assert.equal(restored.look.skin, 6);
+    assert.equal(restored.look.bubble, "cloud");
+    assert.deepEqual(avatarGrid(restored.look, "stand", moodFace("happy")), avatarGrid(look, "stand", moodFace("happy")));
+  }
+});
+
+test("네컷은 난이도가 오르며 양쪽 끝 표적도 시간 안에 만점으로 찍을 수 있다", () => {
+  assert.equal(SCENES.length, 4);
+  for (const [i, scene] of SCENES.entries()) {
+    if (i) assert.ok(scene.period < SCENES[i - 1].period);
+    for (const variant of [-20, 20]) {
+      const target = cameraX(i, variant);
+      let perfect = 0;
+      for (let ms = 0; ms < LIMIT; ms += 16) {
+        const x = runnerX(i, ms);
+        assert.ok(x >= 59 && x <= 261);
+        if (capture(x, target).points === 3) perfect++;
+      }
+      assert.ok(perfect > 10);
+    }
+  }
+});
+
+test("네컷의 중심과 거리별 별점은 좌우가 같다", () => {
+  for (const sign of [-1, 1]) {
+    assert.deepEqual([0, 14, 15, 32, 33, 52, 53].map(d => capture(160 + d * sign, 160).points), [3, 3, 2, 2, 1, 1, 0]);
+  }
 });

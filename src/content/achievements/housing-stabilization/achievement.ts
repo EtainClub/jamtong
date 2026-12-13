@@ -23,7 +23,7 @@ const raw: AchievementInput = {
   id: "housing-stabilization",
   slug: "housing-stabilization",
   title: "부동산 안정화 대책",
-  subtitle: "대출 규제·규제지역·양도세 중과·공급 확대를 함께 쓴 주택 대책",
+  subtitle: "대출·규제지역·세금·공급을 함께 쓴 대책. 대책 뒤 1년간 10% 넘게 오른 서울 아파트값이 12월 들어 2주 연속 내렸다",
   kicker: "재정·경제 · 주거",
   categories: ["economy", "region"],
   summary:

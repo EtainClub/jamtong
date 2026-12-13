@@ -54,7 +54,7 @@ export const ACHIEVEMENT_ERA: Readonly<Record<string, EraId>> = {
   "working-hours": "government",
   "local-currency": "government",
   "yellow-envelope": "government",
-  "ai-strategy": "government",
+  "ai-top3": "government",
   "rnd-budget": "government",
   "growth-fund": "government",
   "climate-energy": "government",

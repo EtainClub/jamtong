@@ -20,6 +20,7 @@ import { allowedValues, approveInSource, approvedVerdict, isQuestion, validateVe
 import { ASSESS_SIZE, assessReady, assessSession, inviteFor, levelReady, pickLevelSession, sessionSize, SKIP_SIZE, skipSession, skipTargets, type LevelState } from "./levels";
 import { navForLevel, STUDY_SEGMENTS, STUDY_TABS, studyNavOf, SOON, visibleSegments, visibleTabs } from "./nav";
 import { SAY_PER_SESSION } from "./levels";
+import { collection, shortRounds, tomorrowReview } from "./practice";
 import { SPEECH_PARTS } from "../../content/study/speech";
 import { validateSpeech } from "../../content/study/validate";
 import { emptyStudy, normalizeStudy, type StudyData } from "./store";
@@ -857,4 +858,43 @@ test("스페셜 배움길 — 12월 3일에 그날 모든 문항을 푼 단원�
   for (const q of u2.items) boxes[specialItemId(u2, q)] = grade(boxes[specialItemId(u2, q)], true, "2026-12-03");
   assert.deepEqual(specialDayUnits(DEC3_PATH, boxes, "2026-12-03", BOX_DAYS).map((u) => u.slug), [u1.slug, u2.slug]);
   assert.equal(specialDayKey(DEC3_PATH, u1, "2026-12-03"), "dec3:2026:dec3-night");
+});
+
+test("월간 잼은 하루 한 번, 쉬어도 누적하고 월이 바뀌면 새로 시작한다", () => {
+  const days = { "2026-11-30": 1, "2026-12-01": 4, "2026-12-02": 0, "2026-12-05": 2, "2026-12-08": 3 };
+  const result = collection(days, "2026-12-05");
+  assert.equal(result.count, 2);
+  assert.equal(result.earned?.name, "귤");
+  assert.equal(result.next?.day, 3);
+  assert.equal(result.jars[0].date, "2026-12-01");
+  assert.equal(collection(days, "2026-12-06").earned, undefined);
+  assert.equal(collection(days, "2027-01-01").count, 0);
+  assert.equal(collection(Object.fromEntries(Array.from({ length: 14 }, (_, k) => [addDays("2026-12-01", k), 1])), "2026-12-14").next, undefined);
+});
+
+test("짧은 OX는 새 문항을 단원마다 고르고, 같은 날엔 구성이 같다", () => {
+  const today = "2026-12-13";
+  const rounds = shortRounds(BANK, {}, today);
+  assert.deepEqual(rounds, shortRounds(BANK, {}, today));
+  assert.notDeepEqual(rounds, shortRounds(BANK, {}, addDays(today, 1)));
+  assert.equal(rounds.length, 2);
+  assert.equal(new Set(rounds.flatMap(r => r.ids)).size, 6);
+  const items = rounds[0].ids.map(id => BANK.items.find(i => i.id === id)!);
+  assert.equal(new Set(items.map(i => i.unit)).size, 3);
+  assert.equal(new Set(items.map(i => i.answer)).size, 2);
+  assert.deepEqual(shortRounds(withoutSkipped(BANK, ["seongnam"]), {}, today), []);
+});
+
+test("짧은 복습은 틀린 것부터, 내일 문제와 상위 단계는 빼고 빈 자리는 새 문제로", () => {
+  const today = "2026-12-13";
+  const boxes: Record<string, Box> = {
+    "a:one/ox1": [2, "2026-12-10"], "a:one/ox2": [1, today], "a:one/ox3": [1, "2026-12-14"],
+  };
+  const bank = { ...BANK, items: [...BANK.items, item("a:one", 9, true, "source")] };
+  const rounds = shortRounds(bank, boxes, today);
+  assert.deepEqual(rounds[0].ids, ["a:one/ox2", "a:one/ox1", "a:one/ox4"]);
+  assert.equal(rounds[0].review, 2);
+  assert.ok(rounds.flatMap(r => r.ids).every(id => !id.includes("source") && id !== "a:one/ox3"));
+  assert.deepEqual(tomorrowReview(bank, boxes, today), { count: 1, title: "a:one" });
+  assert.equal(shortRounds({ ...BANK, items: BANK.items.slice(0, 1) }, boxes, today)[0].ids.length, 1);
 });

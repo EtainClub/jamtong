@@ -334,7 +334,31 @@ function withMoment(d: GardenData, m: album.Moment): GardenData {
   return { ...d, album: { ...a, moments: album.pushMoment(a.moments, m) } };
 }
 
-function normalize(data: GardenData): GardenData {
+/**
+ * 합쳐져 id가 바뀐 품종. 저장된 정원(밭·도감·돌봄·기념품·사진첩 등)의 옛 id를 새 id로 옮긴다.
+ * 옮기지 않으면 콘텐츠에서 빠진 품종으로 보고 밭에서 비운다(boot).
+ *   2026-12-13 「AI 국가전략」(ai-strategy)을 「세계 3대 AI 강국 만들기」(ai-top3)로 합쳤다.
+ */
+const RENAMED_SPECIES: Record<string, string> = { "a:ai-strategy": "a:ai-top3" };
+
+function renameSpecies(data: GardenData): GardenData {
+  let json = JSON.stringify(data);
+  let changed = false;
+  for (const [from, to] of Object.entries(RENAMED_SPECIES)) {
+    // 품종 id는 키·값·합성 키("a:ai-strategy|…")에 다 들어 있다. 뒤에 id 글자가 이어지지 않는 곳만 바꾼다.
+    // id는 [a-z0-9:-]뿐이라 정규식으로 이스케이프할 글자가 없다.
+    const pattern = new RegExp(`${from}(?![\\w-])`, "g");
+    const next = json.replace(pattern, to);
+    if (next !== json) {
+      json = next;
+      changed = true;
+    }
+  }
+  return changed ? (JSON.parse(json) as GardenData) : data;
+}
+
+function normalize(raw: GardenData): GardenData {
+  const data = renameSpecies(raw);
   return {
     ...data,
     care: data.care ?? {},

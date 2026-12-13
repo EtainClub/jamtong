@@ -6,11 +6,13 @@ import { useState, type ReactNode } from "react";
 import { track } from "@/lib/analytics";
 
 import { EvidenceCardView } from "./EvidenceCardView";
+import { JamShelf } from "./JamShelf";
+import { shortRounds, tomorrowReview } from "./practice";
 import { SpecialPathCard } from "./Special";
 import { GoalGift } from "./GoalGift";
 import { Jamtongi, Say } from "./Jamtongi";
 import { inviteFor, pickLevelSession } from "./levels";
-import { addDays, currentUnit, GOALS, isDue, kstDay, STAGE_ICON, unitStage, weekOf, type Streak } from "./rules";
+import { addDays, currentUnit, GOALS, isDue, PAN_MIN, kstDay, STAGE_ICON, unitStage, weekOf, type Streak } from "./rules";
 import { useStudy, type StudyData } from "./store";
 import { STEPS, type StudyBank, type StudyItem } from "./types";
 
@@ -29,6 +31,7 @@ export function Today({
   streak,
   today,
   onDaily,
+  onQuick,
   onIntro,
   onUnit,
   together,
@@ -38,6 +41,7 @@ export function Today({
   streak: Streak;
   today: string;
   onDaily: () => void;
+  onQuick: (ids: string[]) => void;
   onIntro: (ids: string[]) => void;
   onUnit: (unitId: string) => void;
   /** 같이 공부하기(오늘 함께·보낸 한 판) — 오늘의 한 판 바로 아래에 둔다(docs/study-together.md). */
@@ -66,19 +70,47 @@ export function Today({
   const cardItems = data.wallet.map((id) => bank.items.find((i) => i.id === id)).filter((i) => i?.card);
   const dayCard = cardItems.length ? cardItems[Number(today.replaceAll("-", "")) % cardItems.length] : undefined;
 
-  const greet = goalMet
-    ? "오늘 목표를 채웠어요! 더 하고 싶으면 한 판 더 해도 좋아요."
-    : due > 0
-      ? `다시 볼 문제가 ${due}개 있어요. 잊을 때쯤 한 번 더 보면 오래 남아요.`
-      : curUnit
-        ? `오늘은 「${curUnit.title}」 차례예요.`
-        : "모든 단원의 알기를 마쳤어요! 복습으로 단단하게 다져요.";
+  const rounds = shortRounds(bank, data.boxes, today);
+  const tomorrow = tomorrowReview(bank, data.boxes, today);
+  const remaining = Math.max(0, data.goal - streak.today);
+  const preview = [due > 0 && `복습 ${due}`, fresh > 0 && `새 문제 ${fresh}`, (session.length - due - fresh) > 0 && `미리 복습 ${session.length - due - fresh}`].filter(Boolean).join(" · ");
 
   return (
     <div className="grid gap-3">
-      <Say mood={goalMet ? "cheer" : "smile"} size={56}>
-        {greet}
-      </Say>
+      <section className="st-mission">
+        <div className="st-scene">
+          <div>
+            <p className="st-kicker">오늘의 한 판 · {goalMet ? `총 ${streak.today}판 완료` : `${streak.today}/${data.goal}판`}</p>
+            <h2>{goalMet ? "오늘 목표 달성!" : streak.today ? `목표까지 ${remaining}판!` : due ? "기억을 깨워 볼까요?" : "오늘도 한 판!"}</h2>
+            <p>{preview || "준비된 문제가 없어요"}</p>
+          </div>
+          <span aria-hidden="true" className={goalMet ? "st-buddy cheer" : "st-buddy"} />
+        </div>
+        <div className="st-meter" aria-hidden="true">
+          {Array.from({ length: data.goal }, (_, i) => <i key={i} className={i < streak.today ? "filled" : ""} />)}
+        </div>
+        <p className="st-subject">{unitTitles[0]}{unitTitles.length > 1 && ` 외 ${unitTitles.length - 1}개 주제`}</p>
+        <button type="button" className="st-btn" onClick={onDaily} disabled={!session.length}>
+          {goalMet ? "한 판 더" : "시작하기"} · {session.length}문제
+        </button>
+        {goalMet && tomorrow.count > 0 && <p className="st-subject">내일 복습 {tomorrow.count}문제 · {tomorrow.title}</p>}
+      </section>
+
+      {rounds.length > 0 && (
+        <section className="grid gap-2" aria-label="짧은 퀴즈">
+          <h2 className="st-h">가볍게 OX <small className="st-small font-medium">{PAN_MIN}문제면 한 판 완료</small></h2>
+          <div className="st-quick">
+            {rounds.map(({ title, ids, review }) => (
+              <button type="button" key={title} onClick={() => onQuick(ids)}>
+                <strong>{title} <span aria-hidden="true">→</span></strong>
+                <span>{review ? `복습 ${review}` : "새 문제"}{review && ids.length > review ? ` + 새 문제 ${ids.length - review}` : !review ? ` ${ids.length}` : ""}{ids.length < PAN_MIN && " · 연습"}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <JamShelf key={today} days={data.days} today={today} />
 
       {/* 오늘 목표를 채웠는데 정원 선물을 받으러 가지 않았으면 — 판 끝에서 닫았어도 오늘 안에는 여기서 받는다. */}
       {goalMet && data.perkDay !== today && <GoalGift today={today} />}
@@ -127,24 +159,6 @@ export function Today({
             );
           })}
         </div>
-      </div>
-
-      <div className="st-cta">
-        <p className="st-eyebrow" style={{ color: "inherit", opacity: 0.75 }}>
-          오늘의 한 판 · 오늘 {streak.today}/{data.goal}판
-        </p>
-        <p className="st-h">
-          {due > 0 && fresh > 0 ? `다시 보기 ${due} + 새 문제 ${fresh}` : due > 0 ? `다시 보기 ${due}문제` : fresh > 0 ? `새 문제 ${fresh}개` : `미리 복습 ${session.length}문제`}
-        </p>
-        <div className="st-meta">
-          <span>약 {Math.max(2, Math.round(session.length / 2))}분</span>
-          {unitTitles.slice(0, 3).map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
-        <button type="button" className="st-btn st-btn-jam" onClick={onDaily} disabled={session.length === 0}>
-          {goalMet ? "한 판 더" : "시작하기"}
-        </button>
       </div>
 
       {together}
@@ -232,24 +246,23 @@ function FirstMinutes({ bank, data, onIntro }: { bank: StudyBank; data: StudyDat
 
   return (
     <div className="grid gap-3">
-      <Say mood={picked === null ? "smile" : right ? "cheer" : "think"} size={56}>
-        {picked === null ? (
-          <>
-            안녕하세요, 잼통이에요! <b>30초면 돼요.</b> 하나만 풀어 볼까요?
-          </>
-        ) : right ? (
-          "맞았어요! 근거 카드 한 장이 근거노트에 들어갔어요."
-        ) : (
-          "괜찮아요, 풀이를 같이 봐요. 이렇게 하나씩 알아 가는 거예요."
-        )}
-      </Say>
+      <div className="st-mission">
+        <div className="st-scene" aria-live="polite">
+          <div>
+            <p className="st-kicker">첫 한 판 · 1 / 3</p>
+            <h2>{picked === null ? "이 말, 맞을까요?" : right ? "정답이에요!" : "같이 살펴봐요!"}</h2>
+            <p>{picked === null ? "세 문제를 풀면 딸기잼이 열려요." : right ? "근거노트에 첫 카드를 담았어요." : "틀려도 괜찮아요. 풀이를 볼까요?"}</p>
+          </div>
+          <span className={right ? "st-buddy cheer" : "st-buddy"} aria-hidden="true" />
+        </div>
+      </div>
       <FirstCard item={first} unitTitle={bank.units.find((u) => u.id === first.unit)?.title ?? ""} picked={picked} onPick={choose} />
       {picked !== null && (
         <>
-          {right && <EvidenceCardView item={first} unitTitle={bank.units.find((u) => u.id === first.unit)?.title ?? ""} />}
           <button type="button" className="st-btn st-btn-jam w-full text-[16px]" onClick={() => onIntro(more())}>
-            두 개만 더 풀어 볼까요?
+            나머지 두 문제 풀기 →
           </button>
+          {right && <EvidenceCardView item={first} unitTitle={bank.units.find((u) => u.id === first.unit)?.title ?? ""} />}
         </>
       )}
       <p className="st-small px-1">점수 경쟁이나 순위는 없어요. 기록은 나만 봐요.</p>
@@ -260,7 +273,7 @@ function FirstMinutes({ bank, data, onIntro }: { bank: StudyBank; data: StudyDat
 function FirstCard({ item, unitTitle, picked, onPick }: { item: StudyItem; unitTitle: string; picked: boolean | null; onPick: (yes: boolean) => void }) {
   const checked = picked !== null;
   return (
-    <div className="st-card grid gap-3">
+    <div className="st-card st-first grid gap-3">
       <p className="st-small font-bold">O/X · {unitTitle}</p>
       <p className="st-q">{item.statement}</p>
       <div className="st-ox" role="group" aria-label="답 고르기">

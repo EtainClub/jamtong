@@ -1,3 +1,4 @@
+import { COLLECTION } from "./styles";
 import type { Tone } from "./palette";
 import type { Sprite } from "./sprites";
 
@@ -289,7 +290,7 @@ const BUBBLES: Wear[] = [
   { id: "letter", part: "bubble", label: "편지지", price: 250, hint: "줄이 그어진 편지지 말풍선." },
 ];
 
-export const WEAR: Wear[] = [...HAIR, ...EYES, ...TOPS, ...BOTTOMS, ...SHOES, ...HATS, ...FACES, ...HELD, ...BUBBLES];
+export const WEAR: Wear[] = [...HAIR, ...EYES, ...TOPS, ...BOTTOMS, ...SHOES, ...HATS, ...FACES, ...HELD, ...BUBBLES, ...COLLECTION];
 
 export const WEAR_BY_ID = new Map(WEAR.map((w) => [w.id, w]));
 

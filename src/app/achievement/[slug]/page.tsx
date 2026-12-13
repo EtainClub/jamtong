@@ -56,26 +56,27 @@ type LayoutConfig = {
 };
 
 const LAYOUTS: Record<string, LayoutConfig> = {
-  "ai-strategy": {
+  "ai-top3": {
     Layout: (props) => (
       <NarrativeLayout
         {...props}
         copy={{
-          timelineHeading: "전략위에서 GPU·독자 모델까지",
-          timelineLede: "위원회 출범, GPU 도입 구상, 독자 모델 단계평가, 반입 현황을 순서대로 봅니다.",
+          timelineHeading: "목표를 세우고 어디까지 왔나",
+          timelineLede: "전략위 출범, GPU 공급 계획, AI기본법 시행, 독자 모델 단계평가, 2027년 예산 확정을 순서대로 봅니다.",
           numbersHeading: "숫자로 보면",
-          numbersLede: "계획·확보·반입을 구분해 적었습니다.",
-          relationsHeading: "",
-          relationsLede: "",
+          numbersLede: "예산은 범위(정부 전체·과기정통부)를, GPU는 계획·확보·활용을 구분해 적었습니다.",
+          relationsHeading: "누가 무엇을 맡나",
+          relationsLede: "전략위·정부·국회·공급사·정예팀의 역할을 나눠 봅니다.",
           shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
         }}
       />
     ),
     heroHighlights: [
-      { claimId: "ai-committee", label: "대통령이 위원장" },
-      { claimId: "ai-supply", label: "GPU 26만 장 이상 구상" },
+      { claimId: "t3-budget-2026", label: "2026년 AI 예산 9.9조 원" },
+      { claimId: "t3-infra", label: "정부 GPU 약 2.1만 장 확보" },
+      { claimId: "t3-model-second", label: "독자 모델 3개 팀 남음" },
     ],
-    askSuggestions: ["GPU 26만 장은 다 들어왔나요?", "독자 AI 모델은 어떻게 뽑나요?", "AI 예산은 얼마인가요?"],
+    askSuggestions: ["한국은 이미 3대 AI 강국인가요?", "GPU 26만 장은 다 들어왔나요?", "AI 예산은 얼마인가요?"],
   },
   "rnd-budget": {
     Layout: (props) => (

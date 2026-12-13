@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { JamShelf } from "./JamShelf";
 import { Say } from "./Jamtongi";
 import { addDays, GOALS, RESTS_PER_WEEK, weekday, type Streak } from "./rules";
 import { useStudy, type StudyData } from "./store";
@@ -12,6 +14,9 @@ import { STEPS, type Level } from "./types";
  * 쉼표로 메운 날은 ⏸로 보인다. 끊겨도 꾸짖지 않는다.
  */
 export function Attendance({ data, streak, today }: { data: StudyData; streak: Streak; today: string }) {
+  const [selected, setSelected] = useState("");
+  const months = Array.from(new Set([today.slice(0, 7), ...Object.keys(data.days).map(d => d.slice(0, 7))])).sort().reverse();
+  const viewed = selected ? Object.keys(data.days).filter(d => d.startsWith(selected)).sort().at(-1) ?? today : today;
   const first = `${today.slice(0, 7)}-01`;
   const lead = weekday(first); // 일요일 시작 달력
   const rested = new Set(streak.rested);
@@ -52,6 +57,15 @@ export function Attendance({ data, streak, today }: { data: StudyData; streak: S
           })}
         </div>
       </div>
+      {months.length > 1 && (
+        <label className="st-small flex items-center justify-between">
+          지난 잼 수집장 보기
+          <select className="st-card" value={selected} onChange={e => setSelected(e.target.value)}>
+            {months.map((m, i) => <option key={m} value={i ? m : ""}>{m.replace("-", "년 ")}월</option>)}
+          </select>
+        </label>
+      )}
+      <JamShelf key={viewed} days={data.days} today={viewed} past={!!selected} />
       <Say mood={streak.count > 0 ? "cheer" : "sleep"} size={44}>
         {streak.count > 0 ? `${streak.count}일째 이어 가고 있어요.` : "괜찮아요, 오늘부터 다시 시작하면 돼요."} ⏸ 쉼표는 한 주에 {RESTS_PER_WEEK}개씩
         저절로 채워져서 빠진 날을 메워 줘요.

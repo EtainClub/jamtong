@@ -5,6 +5,7 @@
  *   쓰는 화면이 "삽화"라고 밝힌다. 그림이 없는 업적은 쓰는 쪽이 공유 카드(/achievement/<slug>/opengraph-image)로 대신한다.
  */
 export const ACHIEVEMENT_HEROES: Partial<Record<string, string>> = {
+  "ai-top3": "/images/heroes/ai-top3.webp",
   "export-surplus": "/images/heroes/export-surplus.webp",
   "inbound-tourism": "/images/heroes/inbound-tourism.webp",
   "birth-rebound": "/images/heroes/birth-rebound.webp",

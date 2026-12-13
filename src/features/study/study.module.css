@@ -175,3 +175,45 @@
 
 /* 스페셜 배움길(「12·3 국민주권의 날」) — 촛불빛 테두리. */
 .study :global(.st-special) { border-color: #e0a84a; box-shadow: inset 4px 0 0 #e0a84a; }
+
+/* 오늘의 한 판 */
+.study :global(.st-mission) {
+  background: radial-gradient(ellipse at 100% 0%, #327663, transparent 65%), #143f36;
+  color: #fffdf3;
+  border-radius: 22px;
+  padding: 16px 18px 19px;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 4px 0 #10352c;
+  margin-bottom: 4px;
+}
+.study :global(.st-scene) { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 13px; word-break: keep-all; }
+.study :global(.st-scene h2) { font-size: clamp(20px, 5.6vw, 26px); font-weight: 900; line-height: 1.24; letter-spacing: -.045em; margin: 6px 0; }
+.study :global(.st-kicker) { color: #ffdb8b; font-size: 13px; font-weight: 800; }
+.study :global(.st-buddy) { width: 29%; max-width: 108px; flex: none; aspect-ratio: .9; background: url('/images/study/jt-point.png') center / contain no-repeat; transform: scaleX(-1); }
+.study :global(.st-buddy.cheer) { background-image: url('/images/study/jt-cheer.png'); transform: none; }
+.study :global(.st-meter) { display: flex; gap: 5px; }
+.study :global(.st-meter i) { height: 7px; flex: 1; border-radius: 9px; background: #ffffff38; }
+.study :global(.st-meter i.filled) { background: #ffcb64; }
+.study :global(.st-subject) { font-size: 13px; color: #ddf4ea; word-break: keep-all; }
+.study :global(.st-mission .st-btn) { color: #452303; background: #ffc45c; box-shadow: 0 4px #cf7626; font-size: 17px; }
+.study :global(.st-mission .st-btn:active) { transform: translateY(3px); box-shadow: 0 1px #cf7626; }
+.study :global(.st-quick) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 8px; }
+.study :global(.st-quick button) { border: 1px solid #adcec3; background: #e4f5ee; border-radius: 14px; box-shadow: 0 2px #bdd7ce; text-align: left; padding: 10px 12px; font-size: 12px; }
+.study :global(.st-quick button:nth-child(even)) { background: #fff0d7; border-color: #edce99; box-shadow: 0 2px #edce99; color: #67390f; }
+.study :global(.st-quick strong) { display: flex; justify-content: space-between; gap: 4px; font-size: 14px; font-weight: 850; }
+.study :global(.st-quick button:active) { translate: 0 2px; box-shadow: none; }
+.study :global(.st-jar) { min-width: 0; display: grid; justify-items: center; align-content: end; padding: 4px 0; font-size: 11px; letter-spacing: -.05em; border-radius: 9px; overflow-wrap: anywhere; }
+.study :global(.st-jar svg) { max-width: 100%; }
+.study :global(.st-jar[aria-pressed=true]) { background: #ffedce; }
+.study :global(.st-first) { padding: 20px 16px; box-shadow: 0 3px 0 var(--s-line); }
+.study :global(.st-first .st-q) { font-size: 21px; }
+.study :global(.st-ox button:not(:disabled):active) { translate: 0 3px; }
+.study :global(.st-ox button:not(:disabled):not([aria-pressed=true]):first-child) { background: #ecf9f3; border-color: #91cbb4; box-shadow: 0 4px #91cbb4; }
+.study :global(.st-ox button:not(:disabled):not([aria-pressed=true]):last-child) { background: #fff3ed; border-color: #f4bdad; box-shadow: 0 4px #f4bdad; }
+@media (prefers-reduced-motion: no-preference) {
+  .study :global(.st-buddy.cheer), .study :global(.st-jar[aria-pressed=true] svg) { animation: st-hop .55s ease-out; }
+}
+.study :global(.st-q) { word-break: keep-all; overflow-wrap: anywhere; }
+.study :global(.st-next) { display: grid; gap: 4px; width: 100%; border-radius: 16px; padding: 14px; background: #e4f5ee; color: #235446; font-size: 14px; word-break: keep-all; }
+.study :global(.st-next strong) { justify-self: center; font-size: 18px; border-bottom: 3px solid; margin-bottom: 4px; }

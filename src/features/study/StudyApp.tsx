@@ -79,7 +79,7 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
   });
   const [lesson, setLesson] = useState<{
     ids: string[];
-    mode: "daily" | "unit" | "intro" | "check" | "assess" | "duo";
+    mode: "daily" | "unit" | "quick" | "intro" | "check" | "assess" | "duo";
     target?: Level;
     duo?: { code: string; host: number[] };
     key: number;
@@ -265,6 +265,7 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
   const startIntro = (ids: string[]) => setLesson({ ids, mode: "intro", key: Date.now() });
   const startCheck = (target: Level) => setLesson({ ids: skipSession(scoped, data.boxes, target), mode: "check", target, key: Date.now() });
   // 빈 판은 열지 않는다 — 문항이 없으면 그대로 둔다.
+  const startQuick = (ids: string[]) => ids.length > 0 && setLesson({ ids, mode: "quick", key: Date.now() });
   const startItems = (ids: string[]) => ids.length > 0 && setLesson({ ids, mode: "unit", key: Date.now() });
   const startAssess = () => setLesson({ ids: assessSession(scoped, data.boxes, data.checked ?? [], level), mode: "assess", key: Date.now() });
   const startUnit = (id: string) => {
@@ -326,6 +327,7 @@ export function StudyApp({ bank: entry, bankVersion }: { bank: StudyBank; bankVe
           onDaily={startDaily}
           onIntro={startIntro}
           onCheck={startCheck}
+          onQuick={startQuick}
           onItems={startItems}
           onAssess={startAssess}
           onUnit={setUnit}
@@ -383,6 +385,7 @@ function Panel({
   onDaily,
   onIntro,
   onCheck,
+  onQuick,
   onItems,
   onAssess,
   onUnit,
@@ -398,6 +401,7 @@ function Panel({
   onDaily: () => void;
   onIntro: (ids: string[]) => void;
   onCheck: (target: Level) => void;
+  onQuick: (ids: string[]) => void;
   onItems: (ids: string[]) => void;
   onAssess: () => void;
   onUnit: (unitId: string) => void;
@@ -426,6 +430,7 @@ function Panel({
           today={today}
           onDaily={onDaily}
           onIntro={onIntro}
+          onQuick={onQuick}
           onUnit={onUnit}
           together={
             <>

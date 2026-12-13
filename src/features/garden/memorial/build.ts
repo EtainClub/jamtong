@@ -65,7 +65,7 @@ const ICONS: Partial<Record<string, string>> = {
   "working-hours": "⏰",
   "local-currency": "🎟️",
   "yellow-envelope": "✉️",
-  "ai-strategy": "🤖",
+  "ai-top3": "🤖",
   "rnd-budget": "🔬",
   "growth-fund": "💹",
   "climate-energy": "🌱",
