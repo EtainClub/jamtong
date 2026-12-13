@@ -2,7 +2,7 @@
 title: 성남 판교대장 도시개발사업
 kind: source
 source: daejangdong
-updated: 2026-09-27
+updated: 2026-12-13
 ---
 
 # 성남 판교대장 도시개발사업
@@ -92,11 +92,13 @@ INTERPRETATION으로 표시돼 있다. ^[daejangdong#claim-fixed-profit]
 
 이 판단은 위의 「환수 5,503억」과 같은 구조를 반대쪽에서 본 것이다.
 성남시의 계산은 CLAIM이고, ^[daejangdong#claim-recovery-total] 법원의
-판단은 항소심이 진행 중이라 확정되지 않았다. ^[daejangdong#claim-trial-appeal]
+판단은 항소심 선고(2027년 2월 3일 예정) 전이라 확정되지 않았다. ^[daejangdong#claim-trial-appeal]
 **둘 중 하나만 옮겨 적으면 틀린다.**
 
 검찰은 항소하지 않았다 — 수사팀은 항소 의견이었지만 대검이 불허했다.
-항소심은 피고인들의 항소로 2026년 1월 시작했다. ^[daejangdong#claim-trial-appeal]
+항소심은 피고인들의 항소로 2026년 1월 시작했고, 11월 27일 결심공판에서 공소청은
+항소 기각을 요청했다. 검찰이 항소하지 않았으므로 2심은 1심보다 무거운 형을 선고할 수
+없다. ^[daejangdong#claim-trial-appeal]
 이재명 대통령 본인의 재판은 2025년 6월 헌법 84조에 따라 기일이
 추후지정됐고, 법원의 판단은 나오지 않았다. ^[daejangdong#claim-trial-president]
 

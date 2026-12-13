@@ -285,20 +285,20 @@ function TwoCounts() {
 function UpDown() {
   return (
     <svg viewBox="0 0 320 240" className="h-full w-full" role="img"
-         aria-label="주가지수가 3천에서 9천까지 올랐다가 5천6백대로 내려온 모양">
-      <path d="M26 186 L96 150 L168 52 L232 132 L296 168" fill="none"
+         aria-label="주가지수가 3천에서 9천까지 올랐다가 5천 언저리로 내려온 모양">
+      <path d="M26 186 L96 150 L168 52 L232 132 L296 176" fill="none"
             stroke="var(--navy)" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M168 52 L232 132 L296 168" fill="none"
+      <path d="M168 52 L232 132 L296 176" fill="none"
             stroke="var(--burgundy)" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
       <circle cx={26} cy={186} r={7} fill="var(--navy)" />
       <circle cx={168} cy={52} r={9} fill="var(--navy)" />
-      <circle cx={296} cy={168} r={7} fill="var(--burgundy)" />
+      <circle cx={296} cy={176} r={7} fill="var(--burgundy)" />
       <text x={26} y={212} textAnchor="start" fontSize={13} {...LABEL} fill="var(--smoke)"
             style={{ fontVariantNumeric: "tabular-nums" }}>3,021</text>
       <text x={168} y={36} textAnchor="middle" fontSize={15} {...LABEL} fill="var(--navy)"
             style={{ fontVariantNumeric: "tabular-nums" }}>9,063</text>
-      <text x={296} y={196} textAnchor="end" fontSize={13} {...LABEL} fill="var(--burgundy)"
-            style={{ fontVariantNumeric: "tabular-nums" }}>5,663</text>
+      <text x={296} y={202} textAnchor="end" fontSize={13} {...LABEL} fill="var(--burgundy)"
+            style={{ fontVariantNumeric: "tabular-nums" }}>5,064</text>
       <text x={160} y={232} textAnchor="middle" fontSize={12} fill="var(--ash)">올랐다가 다시 내려왔어요</text>
     </svg>
   );
@@ -2250,15 +2250,15 @@ function PrNewOffice() {
   );
 }
 
-/** 자리 스물 중 열둘만 찼다 — 지원율 61.3%. */
+/** 자리 스물 중 열셋만 찼다 — 출범 때 충원율 66.1%. */
 function PrStaffing() {
   return (
     <svg viewBox="0 0 320 240" className="h-full w-full" role="img"
-         aria-label="중수청 정원 가운데 약 61퍼센트만 지원한 상태">
+         aria-label="중수청 정원 가운데 약 66퍼센트만 채우고 출범한 상태">
       {Array.from({ length: 20 }, (_, i) => {
         const x = 32 + (i % 10) * 28;
         const y = i < 10 ? 84 : 138;
-        const filled = i < 12;
+        const filled = i < 13;
         return (
           <g key={i}>
             <circle cx={x} cy={y} r={8} fill={filled ? "var(--navy)" : "none"}
@@ -2270,20 +2270,20 @@ function PrStaffing() {
         );
       })}
       <text x={160} y={206} textAnchor="middle" fontSize={20} {...LABEL} fill="var(--burgundy)">
-        61.3%
+        66.1%
       </text>
       <text x={160} y={228} textAnchor="middle" fontSize={12} fill="var(--ash)">
-        정원 2,874명 · 지원 1,761명
+        정원 2,874명 · 출범 때 1,900명
       </text>
     </svg>
   );
 }
 
-/** 아직 시행 전. 달력에 동그라미 하나. */
+/** 시행일. 달력에 동그라미 하나. */
 function PrNotYet() {
   return (
     <svg viewBox="0 0 320 240" className="h-full w-full" role="img"
-         aria-label="시행일이 아직 오지 않았음을 나타낸 달력">
+         aria-label="2026년 10월 2일 시행일을 표시한 달력">
       <rect x={72} y={54} width={176} height={150} rx={8}
             fill="var(--canvas)" stroke="var(--graphite)" strokeWidth={2.5} />
       <path d="M72 92 H248" stroke="var(--graphite)" strokeWidth={2.5} />
@@ -2303,7 +2303,7 @@ function PrNotYet() {
         );
       })}
       <text x={160} y={228} textAnchor="middle" fontSize={13} {...LABEL} fill="var(--ink)">
-        2026년 10월 2일 시행
+        2026년 10월 2일 출범
       </text>
     </svg>
   );
@@ -2953,7 +2953,7 @@ function OilCap() {
       <text x={286} y={34} textAnchor="end" fontSize={12} {...LABEL} fill="var(--burgundy)">국제 유가</text>
       <path d="M26 118 H294" stroke="var(--navy)" strokeWidth={3.5}
             strokeLinecap="round" strokeDasharray="10 7" />
-      <text x={30} y={108} fontSize={12} {...LABEL} fill="var(--navy)">최고가격 1,784원</text>
+      <text x={30} y={108} fontSize={12} {...LABEL} fill="var(--navy)">최고가격 1,724원 (13차)</text>
       <path d="M30 176 L82 168 L134 158 L186 150 L238 144 L288 140"
             fill="none" stroke="var(--navy)" strokeWidth={3} strokeLinecap="round" />
       <text x={286} y={162} textAnchor="end" fontSize={12} {...LABEL} fill="var(--navy)">국내 공급가</text>

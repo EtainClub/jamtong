@@ -2,7 +2,7 @@
 title: 2027년 예산안 시정연설
 kind: source
 source: words:budget-speech-2027
-updated: 2026-11-22
+updated: 2026-12-13
 ---
 
 # 2027년 예산안 시정연설
@@ -24,6 +24,8 @@ updated: 2026-11-22
 ## 예산안의 뼈대
 
 - 총지출 820조 9천억 원, 12.8% 증가. ^[policy:budget-2027#claim-total]
+  국회는 12월 2일 4조 1천억 원 순증한 825조 원으로 확정했고, 국가채무 비율은 48.0%로 낮아졌다.
+  ^[policy:budget-2027#claim-passed-total] → [[concept/announced-vs-done]]
 - 6,476개 사업, 107조 2천억 원을 구조조정했다고 **밝혔다**. ^[policy:budget-2027#claim-speech-restructure]
 - 관리재정수지 -3.9% → -0.1%, 국가채무 비율 51.6% → 48.3%는 정부안 기준 **전망**이다.
   기획예산처 원자료와는 대조하지 않았다. ^[policy:budget-2027#claim-speech-fiscal]

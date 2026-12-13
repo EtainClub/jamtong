@@ -2,7 +2,7 @@
 title: 청년미래적금
 kind: source
 source: youth-future-savings
-updated: 2026-10-03
+updated: 2026-12-13
 ---
 
 # 청년미래적금
@@ -21,9 +21,17 @@ updated: 2026-10-03
 
 은행 금리는 기본 5%에 기관별 우대 최대 2~3%p가 붙는 3년 고정금리다. 최대 19.4%는 기여금·비과세를 포함한 우대형의 단리 적금 환산 효과다. ^[youth-future-savings#ys-rate]
 
-## 예정 일정
+## 2차 모집 — 신청과 가입
 
-9월 30일 공지된 2차 일정은 신청 10월 7~16일, 심사 10월 19일~11월 13일, 계좌 개설 11월 16~27일이다. 이 페이지 기준일 현재 아직 시작 전이다. ^[youth-future-savings#ys-second]
+2차 일정은 신청 10월 7~16일, 심사 10월 19일~11월 13일, 계좌 개설 11월 16~27일이었다. ^[youth-future-savings#ys-second]
+
+금융위원회는 2차에 68만 8천 명이 신청했다고 **밝혔다**. 신청자 수이며 가입자 수가 아니다. ^[youth-future-savings#ys-second-apply]
+12월 3일에는 그중 41만 4천 명이 최종 가입했다고 **밝혔다**. 신규 35만 3천여 명, 청년도약계좌에서 갈아탄 6만 1천여 명이다. ^[youth-future-savings#ys-second-final]
+신청과 가입이 얼마나 다른지 보여 주는 숫자다. 1차의 최종 가입자 수는 소스에 없다.
+
+## 앞으로
+
+3차 모집은 2027년 1분기 **예정**이고, 우대형 기여금을 올리는 2027년 **안**이 제시됐다. 기준일 현재 시행 전이다. ^[youth-future-savings#ys-next] → [[concept/announced-vs-done]]
 
 ## 관련
 

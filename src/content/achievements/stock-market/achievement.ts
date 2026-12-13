@@ -33,13 +33,13 @@ const raw: AchievementInput = {
     "한국 주식시장은 오래 '코리아 디스카운트'라 불리는 저평가를 겪었다. " +
     "이사의 충실의무 확대와 자사주 소각 의무화는 상법 개정으로 이미 시행됐고, 상장폐지 제도와 " +
     "불공정거래 제재도 개편됐다. " +
-    "지수는 크게 올랐다가 2026년 7월 이후 되밀렸다. 오른 구간과 내린 구간을 함께 본다.",
+    "지수는 크게 올랐다가 2026년 7월 이후 되밀렸고, 12월 11일 종가(5,064.32)는 6월 고점보다 약 44% 낮다. 오른 구간과 내린 구간을 함께 본다.",
   type: "event",
   publishStatus: "published",
   sourceNote:
     "지수와 시가총액은 한국거래소 통계, 법 개정은 법령 원문, 제도 개편은 금융위원회 발표로 " +
     "확인했습니다. 다만 지수가 오르고 내린 원인을 이 제도 개편으로 돌릴 수 있는 자료는 " +
-    "이 위키에 없습니다. 오른 구간과 내린 구간을 함께 싣는 것은 그 때문입니다.",
+    "이 위키에 없습니다. 오른 구간과 내린 구간을 함께 싣는 것은 그 때문입니다. 지수는 2026년 12월 11일 종가까지 반영했습니다.",
   featured: true,
 
   scenes: [
@@ -55,8 +55,8 @@ const raw: AchievementInput = {
         unit: "포인트",
         claimId: "claim-index-series",
         note:
-          "돌파·붕괴가 보도된 날의 지수대만 표시한 개략 시계열이다. 일별 종가 전체가 아니며, " +
-          "마지막 점(2026년 7월 29일) 이후 구간은 아직 반영하지 않았다. " +
+          "돌파·붕괴가 보도된 날의 지수대만 표시한 개략 시계열이다. 일별 종가 전체가 아니다. " +
+          "2026년 10월 28일 이후 점은 그날 종가이고, 8월~10월 중순은 싣지 않았다(그 사이 6,000선을 오르내렸다). " +
           "한국거래소 일별 종가로 대조한 뒤 확정한다.",
         instruments: [
           {
@@ -126,6 +126,10 @@ const raw: AchievementInput = {
           { date: "2026-06-18", value: 9000, milestone: true, label: "9,000선 · 고점" },
           { date: "2026-07-13", value: 7000, milestone: true, label: "7,000선 하회" },
           { date: "2026-07-29", value: 6000, milestone: true, label: "6,000선 하회" },
+          { date: "2026-10-28", value: 6012, milestone: false },
+          { date: "2026-11-04", value: 5684, milestone: false },
+          { date: "2026-12-09", value: 5261, milestone: false },
+          { date: "2026-12-11", value: 5064, milestone: true, label: "5,064 · 하루 5.36% 급락" },
         ],
       },
 
@@ -379,9 +383,9 @@ const raw: AchievementInput = {
       {
         id: "e-sm-index",
         title: "값은 올랐다가 다시 내렸어요",
-        say: "주식 값을 한 숫자로 모은 것을 지수라고 해요. 3,021에서 9,063까지 올랐다가 5,663으로 내려왔어요.",
+        say: "주식 값을 한 숫자로 모은 것을 지수라고 해요. 3,021에서 9,063까지 올랐다가 7월엔 5,663, 12월 11일엔 5,064까지 내려왔어요.",
         art: "up-down",
-        fact: { value: "3,021 → 9,063 → 5,663", tone: "warm" },
+        fact: { value: "3,021 → 9,063 → 5,064", tone: "warm" },
         claimIds: ["claim-index-series"],
       },
       {
@@ -432,7 +436,16 @@ const raw: AchievementInput = {
     },
   },
 
+  headlineKeyNumberId: "kn-latest",
+
   keyNumbers: [
+    {
+      id: "kn-latest",
+      label: "코스피 최근 종가",
+      value: "5,064",
+      caption: "2026년 12월 11일 · 6월 고점(9,063.84)보다 약 44% 낮음",
+      claimId: "claim-dec",
+    },
     {
       id: "kn-peak",
       label: "코스피 고점",
@@ -445,9 +458,9 @@ const raw: AchievementInput = {
       id: "kn-drawdown",
       label: "고점 대비 하락",
       prefix: "약",
-      value: "37.5",
+      value: "44.1",
       unit: "%",
-      caption: "9,063.84 → 5,663.24 (2026년 7월 29일 종가)",
+      caption: "9,063.84 → 5,064.32 (2026년 12월 11일 종가) · 7월 29일엔 37.5%",
       claimId: "claim-drawdown",
     },
     {
@@ -538,6 +551,16 @@ const raw: AchievementInput = {
         "7월 13일 7,000선이 무너졌고, 29일 종가 5,663.24로 6,000선도 내줬다. 고점 대비 약 37.5% 하락이다.",
       claimIds: ["claim-drawdown"],
     },
+    {
+      id: "sm-dec",
+      date: "2026-12-11",
+      displayDate: "2026년 12월",
+      datePrecision: "day",
+      title: "하루 5.36% 급락, 5,064",
+      summary:
+        "10월 28일 6,000선을 잠시 되찾았지만 다시 밀렸다. 12월 11일 AI 투자 부담 우려와 외국인 매도로 5.36% 내려 5,064.32에 마감했다. 고점보다 약 44% 낮다.",
+      claimIds: ["claim-drawdown", "claim-dec"],
+    },
   ],
 
   counterpoints: [
@@ -545,7 +568,7 @@ const raw: AchievementInput = {
       id: "sm-cp-fall",
       question: "지수가 결국 되밀렸는데 개선이라고 할 수 있나?",
       response:
-        "지수와 제도는 분리해서 봐야 한다. 지수는 금리·환율·해외 증시 등 정책 밖 요인에 크게 좌우되고, 실제로 고점 대비 약 37.5% 하락했다. 반면 이사 충실의무 확대, 자사주 소각, 상장폐지 요건 강화 같은 제도 변화는 지수와 무관하게 남는다. 이 스토리가 다루는 것은 후자이며, 지수는 그 배경으로만 싣는다.",
+        "지수와 제도는 분리해서 봐야 한다. 지수는 금리·환율·해외 증시 등 정책 밖 요인에 크게 좌우되고, 실제로 2026년 12월 11일 종가는 고점보다 약 44% 낮다. 반면 이사 충실의무 확대, 자사주 소각, 상장폐지 요건 강화 같은 제도 변화는 지수와 무관하게 남는다. 이 스토리가 다루는 것은 후자이며, 지수는 그 배경으로만 싣는다.",
       claimIds: ["claim-drawdown", "claim-reform"],
     },
     {
@@ -570,18 +593,31 @@ const raw: AchievementInput = {
       text:
         "코스피는 2025년 6월 20일 종가 3,021.84로 3년 6개월 만에 3,000선을 회복했고, " +
         "2026년 6월 18일 종가 9,063.84로 사상 처음 9,000선을 넘었다. " +
-        "이후 하락해 2026년 7월 29일 종가 5,663.24로 6,000선을 내주었다.",
+        "이후 하락해 2026년 7월 29일 종가 5,663.24로 6,000선을 내주었고, 10월 28일 종가 6,012.44로 잠시 되찾았다가 " +
+        "2026년 12월 11일 종가 5,064.32로 마감했다.",
       assertionType: "FACT",
-      sourceIds: ["src-krx-index", "src-kospi-3000", "src-kospi-9000", "src-kospi-5663"],
+      sourceIds: ["src-krx-index", "src-kospi-3000", "src-kospi-9000", "src-kospi-5663", "src-kospi-1029", "src-kospi-1211"],
       verified: true,
     },
     {
       id: "claim-drawdown",
       text:
         "코스피는 고점(2026년 6월 18일 종가 9,063.84) 대비 2026년 7월 29일 종가 5,663.24까지 " +
-        "약 37.5% 하락했다. 같은 날 유가증권·코스닥 두 시장에 이틀 연속 서킷브레이커가 발동했다.",
+        "약 37.5% 하락했다. 같은 날 유가증권·코스닥 두 시장에 이틀 연속 서킷브레이커가 발동했다. " +
+        "10월 28일 종가 6,012.44로 10거래일 만에 6,000선을 되찾았으나 이튿날 5,937.66으로 다시 내줬고, " +
+        "2026년 12월 11일 종가 5,064.32는 고점보다 약 44.1% 낮다.",
       assertionType: "FACT",
-      sourceIds: ["src-krx-index", "src-kospi-9000", "src-kospi-5663"],
+      sourceIds: ["src-krx-index", "src-kospi-9000", "src-kospi-5663", "src-kospi-1029", "src-kospi-1211"],
+      verified: true,
+    },
+    {
+      id: "claim-dec",
+      text:
+        "코스피는 2026년 12월 9일 5,260.88(-1.27%), 12월 11일 5,064.32(-5.36%, 286.77포인트)로 마감했다. " +
+        "11일에는 장 초반 매도 사이드카가 발동했고 외국인이 2조 6,918억 원, 기관이 5,392억 원을 순매도했다. " +
+        "보도는 엔비디아 수출규제 불확실성과 AI 투자 확대에 따른 재무 부담 우려를 하락 배경으로 들었다.",
+      assertionType: "FACT",
+      sourceIds: ["src-kospi-1209", "src-kospi-1211"],
       verified: true,
     },
     {
@@ -706,6 +742,33 @@ const raw: AchievementInput = {
       url: "https://www.kmib.co.kr/article/view.asp?arcid=9000000244&code=61141211&sid1=eco",
       publisher: "국민일보",
       publishedAt: "2026-07-29",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-kospi-1029",
+      title: "하루 만에 '6천피' 반납…1.24% 내린 5937 마감",
+      url: "https://biz.sbs.co.kr/amp/article/20000343049",
+      publisher: "SBS Biz",
+      publishedAt: "2026-10-29",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-kospi-1209",
+      title: "코스피, 외인·기관 팔자에 1%대 하락 마감…삼전닉스 2~3%대 떨어져",
+      url: "https://www.mt.co.kr/article/2026120915511056128",
+      publisher: "머니투데이",
+      publishedAt: "2026-12-09",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-kospi-1211",
+      title: "코스피, 외인·기관 3조 '팔자'…5% 이상 내린 5000선 마감",
+      url: "https://www.g-enews.com/article/Economy/2026/12/202612111549458761923c501012_1",
+      publisher: "글로벌이코노믹",
+      publishedAt: "2026-12-11",
       type: "press",
       license: "link-only",
     },

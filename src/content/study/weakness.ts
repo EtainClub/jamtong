@@ -83,7 +83,7 @@ export const WEAKNESS_ITEMS: WeaknessItem[] = [
     id: "w9",
     unit: "p:oil-price-cap",
     critique: { claimId: "claim-who-pays", label: "정유사 손실 보전은 운전하지 않는 납세자도 부담" },
-    decoys: [{ claimId: "claim-launch", label: "석유제품 최고가격제는 2026년 3월 13일 시행" }, { claimId: "claim-current", label: "11차 휘발유 최고가격은 리터당 1,784원" }],
+    decoys: [{ claimId: "claim-launch", label: "석유제품 최고가격제는 2026년 3월 13일 시행" }, { claimId: "claim-current", label: "13차 휘발유 최고가격은 리터당 1,724원" }],
     why: "일반 재정으로 부담한다는 점을 먼저 인정하면, 공급가격 상한의 혜택과 비용을 함께 설명할 수 있어요.",
   },
   {

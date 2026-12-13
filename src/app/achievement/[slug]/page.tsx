@@ -345,10 +345,10 @@ const LAYOUTS: Record<string, LayoutConfig> = {
       />
     ),
     heroHighlights: [
-      { claimId: "tr-record", label: "연간 최다 기록 경신" },
-      { claimId: "tr-q3", label: "1~9월 21.5% 증가" },
+      { claimId: "tr-20m", label: "사상 첫 2,000만 명" },
+      { claimId: "tr-oct", label: "1~10월 21.8% 증가" },
     ],
-    askSuggestions: ["외국인 관광객이 정말 역대 최다인가요?", "중국 무비자는 누가 시작했나요?", "2,000만 명을 넘었나요?"],
+    askSuggestions: ["외국인 관광객이 정말 역대 최다인가요?", "중국 무비자는 누가 시작했나요?", "연말 목표 2,300만 명은 달성했나요?"],
   },
   "birth-rebound": {
     Layout: (props) => (
@@ -366,7 +366,7 @@ const LAYOUTS: Record<string, LayoutConfig> = {
       />
     ),
     heroHighlights: [
-      { claimId: "br-streak", label: "26개월 연속 증가" },
+      { claimId: "br-streak", label: "27개월 연속 증가" },
       { claimId: "br-natural", label: "아직 자연감소" },
     ],
     askSuggestions: ["출생아가 정말 늘고 있나요?", "정부 정책 덕분인가요?", "인구는 늘고 있나요?"],
@@ -398,7 +398,7 @@ const LAYOUTS: Record<string, LayoutConfig> = {
         {...props}
         copy={{
           timelineHeading: "대책이 나온 순서",
-          timelineLede: "대출 규제부터 양도세 중과까지, 발표와 시행 시점을 함께 봅니다.",
+          timelineLede: "대출 규제부터 양도세 중과와 그 한시 완화, 서울 아파트값 하락 전환까지 발표와 시행 시점을 함께 봅니다.",
           numbersHeading: "1년 뒤의 숫자",
           numbersLede: "한국부동산원 통계를 인용한 보도입니다. 오른 곳과 덜 오른 곳을 같이 적었습니다.",
           relationsHeading: "대책은 누구를 겨냥했나",
@@ -410,8 +410,9 @@ const LAYOUTS: Record<string, LayoutConfig> = {
     heroHighlights: [
       { claimId: "hs-1015", label: "서울 전역 규제지역" },
       { claimId: "hs-seoul-price", label: "1년 뒤 서울 아파트값" },
+      { claimId: "hs-turn", label: "11월 말 하락 전환" },
     ],
-    askSuggestions: ["집값이 안정됐나요?", "강남과 다른 지역은 어떻게 달랐나요?", "전셋값은 어떻게 됐나요?"],
+    askSuggestions: ["집값이 안정됐나요?", "다주택자 양도세를 다시 깎아 준 건가요?", "전셋값은 어떻게 됐나요?"],
   },
   "youth-future-savings": {
     Layout: (props) => (
@@ -419,9 +420,9 @@ const LAYOUTS: Record<string, LayoutConfig> = {
         {...props}
         copy={{
           timelineHeading: "출시와 다음 모집",
-          timelineLede: "첫 모집이 시작된 시점과 2차 예정 일정을 함께 봅니다.",
+          timelineLede: "첫 모집, 2차 신청과 최종 가입, 3차 예정 일정을 함께 봅니다.",
           numbersHeading: "지원 조건과 신청 규모",
-          numbersLede: "금융위 신청자 발표와 상품 조건을 구분해 적었습니다.",
+          numbersLede: "금융위의 신청자 발표, 최종 가입자 발표, 상품 조건을 구분해 적었습니다.",
           relationsHeading: "누가 저축하고 누가 보태나",
           relationsLede: "청년의 납입, 정부의 지원, 금융기관의 적금 운용을 나눠 봅니다.",
           shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
@@ -431,18 +432,20 @@ const LAYOUTS: Record<string, LayoutConfig> = {
     heroHighlights: [
       { claimId: "ys-launch-fact", label: "첫 모집 시작" },
       { claimId: "ys-product", label: "정부 기여금·비과세" },
+      { claimId: "ys-second-final", label: "2차 최종 가입 41.4만" },
     ],
-    askSuggestions: ["누가 가입할 수 있나요?", "정부가 얼마나 보태나요?", "19.4%는 은행 금리인가요?"],
+    askSuggestions: ["누가 가입할 수 있나요?", "신청한 사람이 다 가입했나요?", "19.4%는 은행 금리인가요?"],
   },
   "arctic-route": {
     Layout: ArcticRouteLayout,
     heroHighlights: [
       { claimId: "claim-shortest-route", label: "최단거리 항로" },
-      { claimId: "claim-trial-voyage", label: "시범운항 계획" },
+      { claimId: "claim-trial-voyage", label: "시범운항 왕복" },
+      { claimId: "claim-trial-analysis", label: "적재율 16%" },
     ],
     askSuggestions: [
       "얼마나 짧아지나요?",
-      "2026년에 무슨 일이 있나요?",
+      "시범운항은 돈이 됐나요?",
       "러시아 제재가 왜 변수인가요?",
     ],
   },
@@ -654,7 +657,7 @@ const LAYOUTS: Record<string, LayoutConfig> = {
           timelineLede:
             "시점을 옮기면 그때까지 무엇이 정해졌는지가 나타납니다. 마지막 두 시점은 아직 진행 중입니다.",
           numbersHeading: "숫자로 보면",
-          numbersLede: "2026년 9월 19일 기준입니다. 확정 예산이 아니라 사업 윤곽입니다.",
+          numbersLede: "2026년 12월 13일 기준입니다. 사업비는 확정 예산이 아니라 사업 윤곽입니다.",
           relationsHeading: "무엇이 무엇에 걸려 있나",
           relationsLede:
             "승인은 받았는데 연료가 남았습니다. 그 연료가 무엇에 걸려 있는지 봅니다.",
@@ -812,26 +815,26 @@ const LAYOUTS: Record<string, LayoutConfig> = {
       <NarrativeLayout
         {...props}
         copy={{
-          timelineHeading: "정해진 것과 아직 오지 않은 것",
+          timelineHeading: "정해진 것과 실제로 바뀐 것",
           timelineLede:
-            "시점을 옮기면 그때까지 무엇이 정해졌는지가 나타납니다. 마지막 시점은 아직 오지 않았습니다.",
+            "시점을 옮기면 그때까지 무엇이 정해졌고 무엇이 시행됐는지가 나타납니다.",
           numbersHeading: "숫자로 보면",
-          numbersLede: "2026년 9월 19일 기준입니다.",
+          numbersLede: "2026년 12월 13일 기준입니다. 출범 뒤 수치는 10월~11월 초 보도입니다.",
           relationsHeading: "두 일이 어디로 갈라지나",
           relationsLede:
-            "한 기관이 쥐던 수사와 기소가 각각 어디로 가는지 봅니다. 시행일 이후의 관계는 그때 나타납니다.",
+            "한 기관이 쥐던 수사와 기소가 각각 어디로 갔는지 봅니다. 시행일 이후의 관계는 그 시점부터 나타납니다.",
           shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
         }}
       />
     ),
     heroHighlights: [
-      { claimId: "claim-law", label: "국회 통과" },
-      { claimId: "claim-staffing", label: "출범 준비" },
+      { claimId: "claim-launch", label: "10월 2일 출범" },
+      { claimId: "claim-first-month", label: "출범 한 달" },
     ],
     askSuggestions: [
-      "무엇이 언제 바뀌나요?",
+      "검찰청은 정말 없어졌나요?",
       "검사는 무엇을 하게 되나요?",
-      "준비는 얼마나 됐나요?",
+      "출범 뒤 수사는 잘 되고 있나요?",
     ],
   },
   "gyeonggi-basic-income": {
@@ -970,6 +973,7 @@ const LAYOUTS: Record<string, LayoutConfig> = {
     Layout: StockMarketLayout,
     heroHighlights: [
       { claimId: "claim-index-series", label: "지수 추이" },
+      { claimId: "claim-drawdown", label: "고점 대비 44%" },
       { claimId: "claim-reform", label: "체질개선 방안" },
     ],
     askSuggestions: [

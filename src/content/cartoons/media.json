@@ -13,38 +13,38 @@
   },
   "birth-rebound": {
     "gif": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fbirth-rebound%2Fcartoon-b8d6aff60c45.gif?alt=media&token=023e5bfe-278a-477d-bd9b-3b0d2b49984d",
-      "bytes": 647286,
-      "sha256": "b8d6aff60c45f9db718ecd680dd49cd6e9718ccdd6bfbc9bdd94ab92c58c0aa6"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fbirth-rebound%2Fcartoon-2839726627ac.gif?alt=media&token=32e2dbcc-fca0-47f9-8fbc-2de7aff49dbd",
+      "bytes": 654959,
+      "sha256": "2839726627ac79f20b765c4b04d78a58a8ba131d3e8399496facaa7a2033c842"
     },
     "mp4": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fbirth-rebound%2Fcartoon-f70609b504aa.mp4?alt=media&token=fa17f604-350c-4c6d-8803-a66a41ece855",
-      "bytes": 982720,
-      "sha256": "f70609b504aa1e7901f607e7b50985f836a0a3493c8aa24c72226a2b5155e117"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fbirth-rebound%2Fcartoon-cbfcd302ca57.mp4?alt=media&token=d63b2e1a-218a-448d-8d7d-7d247166c15e",
+      "bytes": 996590,
+      "sha256": "cbfcd302ca5789b719da3f9bed8037d84333848994a0583ae903970915b40879"
     }
   },
   "daejangdong": {
     "gif": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fdaejangdong%2Fcartoon-ed8f06f8351e.gif?alt=media&token=b12243db-3d65-4047-9c6f-1474126d6969",
-      "bytes": 711388,
-      "sha256": "ed8f06f8351e61bb5a22d96ce9029d4b6d984671406f174d7ba41acb206141b0"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fdaejangdong%2Fcartoon-2c341fd11174.gif?alt=media&token=dfa883ac-01c6-4da7-b67c-056e27e488fe",
+      "bytes": 712681,
+      "sha256": "2c341fd1117437cca31513a306292fc41071345768ee428fba6260a23245717d"
     },
     "mp4": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fdaejangdong%2Fcartoon-b817b61c516d.mp4?alt=media&token=1b82f771-b678-43f9-954d-c405fe786baf",
-      "bytes": 1246166,
-      "sha256": "b817b61c516ddc2a0c8bd4f989c5e84b699446a7ecd15167b0d2f6e6c396439f"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fdaejangdong%2Fcartoon-b8036d445fe1.mp4?alt=media&token=87c6f865-86c5-4dc1-a8c0-aae7d7016083",
+      "bytes": 1248053,
+      "sha256": "b8036d445fe1eab39b09fbc63cba67e3e1082fb81205043d62fac8a9f3fd6df8"
     }
   },
   "export-surplus": {
     "gif": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fexport-surplus%2Fcartoon-39818965133a.gif?alt=media&token=0b639a8e-b865-4766-b749-439d3949b68d",
-      "bytes": 568277,
-      "sha256": "39818965133a4e4877cb93da0900a6b4e3b76f42d0486053f885bfd57c2bb64b"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fexport-surplus%2Fcartoon-23d56ceb3889.gif?alt=media&token=a3937c1f-ba40-45d5-99ec-9db71484660c",
+      "bytes": 568217,
+      "sha256": "23d56ceb3889533cdba086901289dbef6d0adf8ea2e336fae9fed88559da1537"
     },
     "mp4": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fexport-surplus%2Fcartoon-4406a547fb0c.mp4?alt=media&token=c344b701-7e16-4b1e-9cf0-46db3675054d",
-      "bytes": 919747,
-      "sha256": "4406a547fb0ccce6506779d975b3bf6375650d8049eb264e867fbba2f664a261"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fexport-surplus%2Fcartoon-6b3a498fce71.mp4?alt=media&token=2fb3511e-c965-4a25-9e2f-8efea9282625",
+      "bytes": 921732,
+      "sha256": "6b3a498fce713b15ae1a4035de16424950baeff023e791f08328f72265fa78b7"
     }
   },
   "gyeonggi-basic-income": {
@@ -157,26 +157,26 @@
   },
   "housing-stabilization": {
     "gif": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fhousing-stabilization%2Fcartoon-194899a6a7b2.gif?alt=media&token=c69249a1-f63c-403d-a759-b69999852a92",
-      "bytes": 833464,
-      "sha256": "194899a6a7b2fe6c22823bae5b62ae76b1ad0af11e226edd0f266600a208e68e"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fhousing-stabilization%2Fcartoon-d3b8dd5836f9.gif?alt=media&token=6289a183-4d8e-4794-80b0-9f28f3099c34",
+      "bytes": 852946,
+      "sha256": "d3b8dd5836f9c13d6f9590736e20ae7c66acf7ce54b5e138cd3359583c7971be"
     },
     "mp4": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fhousing-stabilization%2Fcartoon-c2c40ab66283.mp4?alt=media&token=2fc20a1a-fd61-44ff-aa21-408188cce863",
-      "bytes": 1309241,
-      "sha256": "c2c40ab66283da2a3ec866bf65657345ea94d00cbc4dca3b431db6a4ec154bb5"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fhousing-stabilization%2Fcartoon-6f4d51e5aec9.mp4?alt=media&token=65048fa9-5f4e-4d3a-84b5-d60cf52aaed1",
+      "bytes": 1334169,
+      "sha256": "6f4d51e5aec9304a65498e8c50fba0140cda8d0a56a7ecd5434f39ad1696d6dd"
     }
   },
   "inbound-tourism": {
     "gif": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Finbound-tourism%2Fcartoon-3dd83b5ad667.gif?alt=media&token=f519f3ee-3f42-481b-94c1-06d34e652537",
-      "bytes": 621138,
-      "sha256": "3dd83b5ad66778ecd350f37f35c51eccaf94ab90cc8e2623b38a41eaffa26d25"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Finbound-tourism%2Fcartoon-41fdc25b938f.gif?alt=media&token=97273371-98f0-4d42-a7a9-9f19b6ef95ce",
+      "bytes": 625181,
+      "sha256": "41fdc25b938f763be77a230213fcc743a18ba9bb4b2e59dd7a8856341898680c"
     },
     "mp4": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Finbound-tourism%2Fcartoon-485e112a1a88.mp4?alt=media&token=4e665da6-93f0-4d21-85b6-6b7b80d41ff3",
-      "bytes": 1018156,
-      "sha256": "485e112a1a8821cb56b24aeae3dcecaf7c259558cfd455bb908b5c99fa8c4f42"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Finbound-tourism%2Fcartoon-c8f445bf2cb8.mp4?alt=media&token=5ddebc42-6071-4889-9325-ac728dd52896",
+      "bytes": 1024084,
+      "sha256": "c8f445bf2cb869a63d747917e121f5f5d3f2be85558cd6a7faebcefd538de317"
     }
   },
   "judicial-reform": {
@@ -217,26 +217,26 @@
   },
   "oil-supply": {
     "gif": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Foil-supply%2Fcartoon-8d74fce5d324.gif?alt=media&token=6b4b60a6-8cb6-4e33-9b56-e172ad807b5f",
-      "bytes": 525904,
-      "sha256": "8d74fce5d324b24f1f9244c3b27ac67b59427c5bc5b48c1880d8101826b9eec1"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Foil-supply%2Fcartoon-c9d210fe3568.gif?alt=media&token=e821c013-36d7-4d11-af3e-3ef1bd7033e7",
+      "bytes": 522945,
+      "sha256": "c9d210fe35683ad864aceb94b32bca6b90ad16b6b062445cb18d74cb9bf30016"
     },
     "mp4": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Foil-supply%2Fcartoon-abfdaaf36038.mp4?alt=media&token=23e67378-bdd1-405e-906d-98b20dd51544",
-      "bytes": 869263,
-      "sha256": "abfdaaf3603824725e2e55134a469682abf6d7ae502f4c924e9119c4c593f8d7"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Foil-supply%2Fcartoon-41059cecc82e.mp4?alt=media&token=5f46ecd7-19fa-4997-8c68-e71193e774ac",
+      "bytes": 876603,
+      "sha256": "41059cecc82e35c3a3dac3aeb434312d825b136c7f18d60f8de4819dac1a40c1"
     }
   },
   "prosecution-reform": {
     "gif": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fprosecution-reform%2Fcartoon-c3c6a8aeb8eb.gif?alt=media&token=7ea38eee-cd16-4a84-a9ae-667891a1b5f8",
-      "bytes": 688345,
-      "sha256": "c3c6a8aeb8eba00e2390758718beedf0851478b4b516e0a6367cd3cafa37c125"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fprosecution-reform%2Fcartoon-98137532641e.gif?alt=media&token=f152f5ea-021b-442f-89bf-5b9a2748dc17",
+      "bytes": 707843,
+      "sha256": "98137532641e019ded879511440c70b3c1ca25f5507b2c66d3d01c2c63ad6443"
     },
     "mp4": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fprosecution-reform%2Fcartoon-16b75dab0bb3.mp4?alt=media&token=ab982506-02ab-42b6-b741-fd4ff0a0c9da",
-      "bytes": 986399,
-      "sha256": "16b75dab0bb3bea286b2a7efa7803a41149addf88e46cbea7675514bcab8f058"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fprosecution-reform%2Fcartoon-b488e994290c.mp4?alt=media&token=256a8cc5-95fb-411f-a2ac-f10a2afaf2a7",
+      "bytes": 1012613,
+      "sha256": "b488e994290c880061073dac90fc5437f1399bd39e16f86ff1705e34b6a1a529"
     }
   },
   "rail-merger": {
@@ -313,14 +313,14 @@
   },
   "stock-market": {
     "gif": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fstock-market%2Fcartoon-1f2dae329168.gif?alt=media&token=13fb74c6-13d2-446b-afaf-1efeb2c12597",
-      "bytes": 705031,
-      "sha256": "1f2dae3291687231d876059daa72b86d269367a073803b505fdf1b775f33e328"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fstock-market%2Fcartoon-d64ec2cb6503.gif?alt=media&token=96448b50-7a16-4897-bc7a-213fcc939fb3",
+      "bytes": 706198,
+      "sha256": "d64ec2cb6503246a306af11efef2682d12f91463d3c285abda5a50ed25b9bac5"
     },
     "mp4": {
-      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fstock-market%2Fcartoon-810a555baff2.mp4?alt=media&token=0cf91278-e2b5-4ed9-95d6-d1c2e4922776",
-      "bytes": 1025662,
-      "sha256": "810a555baff268ccb560209c06c493d729963fc706695c9496101a1107a474ea"
+      "url": "https://firebasestorage.googleapis.com/v0/b/jamtong.firebasestorage.app/o/cartoons%2Fstock-market%2Fcartoon-d450fad6bd74.mp4?alt=media&token=c454e552-bb0f-47dd-b830-02dc8f1b18b7",
+      "bytes": 1029598,
+      "sha256": "d450fad6bd74e16f193b68ebca12840e3e5a58e12528c48303403c5563e84bcf"
     }
   },
   "youth-future-savings": {

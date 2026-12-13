@@ -26,21 +26,21 @@ import { JsonLd, webSiteLd } from "@/lib/seo/jsonld";
 const HERO_IMAGES = ACHIEVEMENT_HEROES;
 
 /**
- * 지금 국회에 걸려 있는 일 — 2027년 예산안.
+ * 지금 살펴볼 일 — 2027년 예산(2026년 12월 2일 국회 확정).
  *
- * 숫자는 policy:budget-2027의 claim-total, 기한은 claim-speech-deadline과 같다.
- * ★ 법정기한이 지나면 카드를 내리지 않는다는 실수를 막기 위해, 기한 다음 날부터는
- *   빌드가 이 카드를 넘기지 않는다. 확정 예산이 나오면 문구를 바꿔 다시 올린다.
+ * 숫자는 policy:budget-2027의 claim-passed-total과 같다. 법정기한(12월 2일)까지는 정부안 카드였고,
+ * 확정 뒤 문구를 바꿔 다시 올렸다.
+ * ★ 예산 연도가 시작되고 한 달이 지나면 빌드가 이 카드를 넘기지 않는다 — 내리는 것을 잊는 실수를 막는다.
  */
-const BUDGET_DEADLINE = "2026-12-02";
+const BUDGET_SHOW_UNTIL = "2027-01-31";
 const BUDGET_WATCH: WatchCard = {
-  tag: "국회 심의 중",
-  title: "2027년 예산안",
-  status: "정부안",
-  summary: "총지출 820조 9천억 원(올해보다 12.8% 증가). 국회 심의에서 바뀔 수 있습니다.",
-  deadlineLabel: "법정 처리 기한 12월 2일",
+  tag: "국회 확정",
+  title: "2027년 예산",
+  status: "확정 예산",
+  summary: "총지출 825조 원. 정부안보다 4조 1천억 원 늘었고, 올해 본예산보다 13.3% 많습니다.",
+  deadlineLabel: "2026년 12월 2일 국회 본회의 의결",
   links: [
-    { href: "/wiki/policy/budget-2027", label: "예산안 팩트" },
+    { href: "/wiki/policy/budget-2027", label: "예산 팩트" },
     { href: "/words/budget-speech-2027", label: "시정연설 원문" },
   ],
 };
@@ -158,7 +158,7 @@ export default function Home() {
           claims={ALL_CLAIMS}
           pledges={{ count: totalCount(), pledges: PLEDGES.length }}
           tasks={sumCounts(TASKS)}
-          watch={new Date().toISOString().slice(0, 10) <= BUDGET_DEADLINE ? BUDGET_WATCH : undefined}
+          watch={new Date().toISOString().slice(0, 10) <= BUDGET_SHOW_UNTIL ? BUDGET_WATCH : undefined}
         />
       </main>
 

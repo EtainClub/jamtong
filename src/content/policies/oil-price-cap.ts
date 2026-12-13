@@ -12,6 +12,7 @@ import type { PolicyInput } from "./schema";
  *   경유·등유에도 상한이 걸린다는 점과 함께 적는다.
  * ★ 고유가 피해지원금(현금 지원)은 `oil-relief-fund`가 따로 다룬다.
  * ★ 2026-10-17 처음 등록 — 잼통 Voice voice-gap 이슈 #41.
+ * ★ 2026-12-13 현재 최고가격을 13차(12월 12일부터 2주)로 갱신했다. 11차는 연표에 남긴다.
  */
 export const OIL_PRICE_CAP: PolicyInput = {
   slug: "oil-price-cap",
@@ -20,7 +21,7 @@ export const OIL_PRICE_CAP: PolicyInput = {
     "2026년 3월 시행한 석유제품 최고가격제의 대상·가격, 정유사 손실 정산 방식과 예비비 규모",
   ministries: ["산업통상부", "재정경제부"],
   categories: ["economy"],
-  asOf: "2026-10-17",
+  asOf: "2026-12-13",
   rumors: [
     {
       id: "rumor-taxpayers",
@@ -52,10 +53,11 @@ export const OIL_PRICE_CAP: PolicyInput = {
     {
       id: "claim-current",
       text:
-        "10월 17일부터 4주간 적용되는 11차 최고가격은 리터당 휘발유 1,784원, 경유 1,773원, 등유 1,380원으로 " +
-        "4개월 연속 동결됐다.",
+        "10월 17일부터 4주간 적용된 11차 최고가격은 리터당 휘발유 1,784원, 경유 1,773원, 등유 1,380원으로 " +
+        "4개월 연속 동결됐다. 12월 12일 0시부터 2주간 적용되는 13차 최고가격은 휘발유 1,724원, 경유 1,713원, " +
+        "등유 1,320원으로 12차보다 각각 60원 낮다.",
       assertionType: "FACT",
-      sourceIds: ["src-sedaily-20261016"],
+      sourceIds: ["src-sedaily-20261016", "src-etoday-20261212"],
       verified: true,
     },
     {
@@ -117,6 +119,14 @@ export const OIL_PRICE_CAP: PolicyInput = {
       summary: "4개월 연속 동결.",
       claimIds: ["claim-current"],
     },
+    {
+      id: "t-13th",
+      date: "2026-12-12",
+      datePrecision: "day",
+      title: "13차 최고가격 60원 인하",
+      summary: "휘발유 1,724원·경유 1,713원·등유 1,320원, 2주간.",
+      claimIds: ["claim-current"],
+    },
   ],
   gaps: [
     "첫 정산(3월 13일~6월 30일분)의 실제 지급액은 2026년 11월 말 확정 예정이라 아직 없다.",
@@ -124,6 +134,15 @@ export const OIL_PRICE_CAP: PolicyInput = {
     "공급가 상한이 주유소 판매가격을 얼마나 낮췄는지 비교한 공식 분석은 찾지 못했다.",
   ],
   sources: [
+    {
+      id: "src-etoday-20261212",
+      title: "주유소 기름값 30주째 하락…서울 휘발유 4주 연속 1800원대",
+      publisher: "이투데이",
+      url: "https://www.etoday.co.kr/news/view/2660016",
+      publishedAt: "2026-12-12",
+      type: "press",
+      license: "link-only",
+    },
     {
       id: "src-motir-20260313",
       title: "(참고자료) 정부, 석유제품 가격 안정에 총력",

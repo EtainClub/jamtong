@@ -17,6 +17,9 @@ import { MOF_2026, NANET_2025 } from "@/content/sources";
  * 7~10월 기준 분석값이다. 북극항로는 연중 통항이 아니므로 이 조건을 빼고
  * 숫자만 보여주면 오도가 된다. `comparisonNote`로 항상 함께 표시한다.
  *
+ * 2026-12-13 갱신: 해양수산부의 시범운항 분석 결과(12월 10일, 보도 두 건으로 대조)를 더했다.
+ * 적재율 16%와 비용 구조는 공개됐고, 적자 규모·손익분기 적재율은 공개되지 않았다.
+ *
  * 이 파일은 데이터만 담는다. 화면 구성은 features/ 아래 컴포넌트가 하드코딩으로 갖는다.
  */
 
@@ -32,7 +35,8 @@ const raw: AchievementInput = {
     "북극을 가로지르면 로테르담까지 거리는 20,400km에서 13,000km로 줄어든다. " +
     "2026년 8월 22일 수출 화물을 실은 국내 컨테이너선이 부산을 떠나 20일 5시간 만에 영국 펠릭스토우에 닿았고, " +
     "로테르담·그단스크를 거쳐 다시 북극항로로 10월 11일 부산에 돌아왔다. 우리 선사 컨테이너선의 첫 북극항로 왕복이다. " +
-    "다만 결빙 때문에 연중 4~5개월만 다닐 수 있다는 한계가 지적되고, 러시아 제재가 풀리는지에 따라 쓸 수 있는 범위가 달라진다. " +
+    "12월 10일 해양수산부는 쇄빙선 없이 단독으로 다니며 수에즈 경유보다 약 열흘 빨랐다고 분석했지만, 실은 화물은 적재 공간의 16%에 그쳐 화물 확보가 과제로 남았다. " +
+    "결빙 때문에 연중 4~5개월만 다닐 수 있다는 한계가 지적되고, 러시아 제재가 풀리는지에 따라 쓸 수 있는 범위가 달라진다. " +
     "배를 직접 움직여 두 항로가 어떻게 다른지 확인해 보라.",
   type: "achievement",
   publishStatus: "published",
@@ -41,7 +45,8 @@ const raw: AchievementInput = {
     "거리와 일수는 국회도서관이 인용한 한국해양수산개발원의 7~10월 기준 분석값입니다. " +
     "지원 조건과 계획은 해양수산부 2026년도 업무계획에서 왔고, 계획이 실제로 이행됐는지는 " +
     "시범운항 한 건 말고는 대조하지 못했습니다. 시범운항의 왕복 경과는 해양수산부 보도자료(2026-10-13)에서, " +
-    "로테르담 입항 시각과 한계는 보도에서 왔습니다. 연료·비용 같은 운항 결과 수치는 아직 공개되지 않았습니다.",
+    "로테르담 입항 시각과 한계는 보도에서 왔습니다. 12월 10일 해양수산부 분석 결과는 보도로 확인했습니다. " +
+    "적재율과 비용 구조는 공개됐지만 적자 규모와 손익분기 적재율은 공개되지 않았습니다.",
 
   scenes: [
     {
@@ -604,6 +609,14 @@ const raw: AchievementInput = {
       caption: "첫 유럽 기항지 도착까지",
       claimId: "claim-trial-voyage",
     },
+    {
+      id: "kn-load",
+      label: "시범운항 적재율",
+      value: "16",
+      unit: "%",
+      caption: "실은 컨테이너 기준 · 남방항로 61.4% · 해수부 분석(2026.12.10)",
+      claimId: "claim-trial-analysis",
+    },
   ],
 
   timeline: [
@@ -644,6 +657,15 @@ const raw: AchievementInput = {
       summary:
         "로테르담에 이어 폴란드 그단스크에 기항한 뒤 다시 북동항로로 10월 11일 부산항에 돌아왔다. 우리 선사 컨테이너선이 북극항로로 한국과 유럽을 왕복한 것은 처음이다. 해양수산부는 후속 시범운항과 상업 운항을 준비하겠다고 밝혔다.",
       claimIds: ["claim-trial-return", "claim-next-voyage"],
+    },
+    {
+      id: "ev-analysis",
+      date: "2026-12-10",
+      datePrecision: "day",
+      title: "시범운항 분석 결과 발표",
+      summary:
+        "해양수산부는 쇄빙선 없는 단독 통항과 정시성을 확인했고 수에즈 경유보다 약 10일 빨랐다고 밝혔다. 적재율은 16%로 화물 확보가 과제로 남았다. 2027년 시범운항 예산 169억 원을 확보했다.",
+      claimIds: ["claim-trial-analysis", "claim-next-2027"],
     },
     {
       id: "ev-2030",
@@ -915,8 +937,8 @@ const raw: AchievementInput = {
       id: "ar-cp-once",
       question: "한 번 가 봤다고 상업 항로가 된 것인가?",
       response:
-        "아니다. 배 한 척이 한 번 유럽을 다녀왔다. 이것으로 확인된 것은 수출 화물을 실은 컨테이너선이 여름철에 이 길로 왕복할 수 있고, 부산에서 첫 유럽 항구까지 20일 5시간이 걸렸다는 것까지다. 연료·비용 같은 운항 결과 수치는 아직 공개되지 않았다. 해양수산부도 이번 항해를 바탕으로 후속 시범운항과 상업 운항을 '준비'하겠다고 밝힌 단계다. 정기 항로가 되려면 운항 가능 기간과 보험료 문제가 남아 있다.",
-      claimIds: ["claim-trial-voyage", "claim-trial-return", "claim-next-voyage", "claim-limits"],
+        "아니다. 배 한 척이 한 번 유럽을 다녀왔다. 이것으로 확인된 것은 수출 화물을 실은 컨테이너선이 여름철에 이 길로 왕복할 수 있고, 부산에서 첫 유럽 항구까지 20일 5시간이 걸렸다는 것까지다. 해양수산부의 12월 분석에서 실은 화물은 적재 공간의 16%로 남방항로(61.4%)에 크게 못 미쳤고, 적자 규모와 손익분기 적재율은 공개되지 않았다. 해양수산부도 화물 확보를 상업 운항의 과제로 꼽고 2027년 시범운항을 이어 가겠다는 단계다. 정기 항로가 되려면 운항 가능 기간과 보험료 문제도 남아 있다.",
+      claimIds: ["claim-trial-voyage", "claim-trial-return", "claim-trial-analysis", "claim-next-2027", "claim-limits"],
     },
   ],
 
@@ -953,6 +975,23 @@ const raw: AchievementInput = {
       assertionType: "CLAIM",
       assertedBy: "해양수산부",
       sourceIds: ["src-mof-arctic-return"],
+      verified: true,
+    },
+    {
+      id: "claim-trial-analysis",
+      text:
+        "해양수산부는 2026년 12월 10일 시범운항 분석 결과를 발표하며 쇄빙선 없는 단독 통항과 정시성 확보 가능성을 확인했고 수에즈 경유보다 약 10일 단축됐다고 밝혔다. 실적 컨테이너 기준 적재율은 16%로 남방항로(61.4%)보다 크게 낮았다. 운항비용의 약 91%가 운항비였고 그중 연료비가 약 61%였다. 구체적인 적자 규모와 손익분기점 적재율은 공개하지 않았다.",
+      assertionType: "FACT",
+      sourceIds: ["src-nocut-arctic-1210", "src-mt-arctic-1210"],
+      verified: true,
+    },
+    {
+      id: "claim-next-2027",
+      text:
+        "해양수산부는 2027년 시범운항 예산 169억 원을 확보했고, 선사 공모를 앞당기고 화물 인센티브를 검토하며 다른 선종으로 넓히겠다고 밝혔다. 북극항로지원센터는 2027년 문을 연다. 계획이다.",
+      assertionType: "CLAIM",
+      assertedBy: "해양수산부",
+      sourceIds: ["src-nocut-arctic-1210", "src-mt-arctic-1210"],
       verified: true,
     },
     {
@@ -1230,6 +1269,24 @@ const raw: AchievementInput = {
   sources: [
     MOF_2026,
     NANET_2025,
+    {
+      id: "src-nocut-arctic-1210",
+      title: "북극항로 시범운항 정시성 확인…'화물 확보'는 숙제",
+      url: "https://www.nocutnews.co.kr/news/6620058",
+      publisher: "노컷뉴스",
+      publishedAt: "2026-12-10",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-mt-arctic-1210",
+      title: "북극항로 시범운항으로 북극해 운항 핵심 데이터 축적…내년도 운항 추진",
+      url: "https://supple.kr/news/cmxha1d9r1warcpr9mfwmavhd",
+      publisher: "머니투데이",
+      publishedAt: "2026-12-10",
+      type: "press",
+      license: "link-only",
+    },
     {
       id: "src-mof-arctic-return",
       title: "대한민국, 북극항로 시대를 열다! 첫 컨테이너선 시범운항을 마치고 부산으로",

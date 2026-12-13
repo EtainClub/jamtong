@@ -81,21 +81,21 @@ export function EsTrillion() {
   );
 }
 
-/** 10월 수출을 반으로 가른 막대. 왼쪽 절반이 반도체. */
+/** 11월 수출을 반으로 가른 막대. 왼쪽 절반 넘게가 반도체. */
 export function EsChip() {
   const x0 = 30;
   const full = 260;
-  const chip = full * (564.4 / 1152.8);
+  const chip = full * (629.8 / 1216.4);
   return (
     <svg viewBox="0 0 320 240" className="h-full w-full" role="img"
-         aria-label="10월 수출 1,153억 달러 가운데 반도체 564억 달러가 절반 가까이">
-      <text x={160} y={62} textAnchor="middle" fontSize={15} {...LABEL} fill="var(--ink)">10월 수출 1,153억 달러</text>
+         aria-label="11월 수출 1,216억 달러 가운데 반도체 630억 달러가 절반 넘게">
+      <text x={160} y={62} textAnchor="middle" fontSize={15} {...LABEL} fill="var(--ink)">11월 수출 1,216억 달러</text>
       <rect x={x0} y={90} width={full} height={52} rx={10} fill="var(--stone)" />
       <rect x={x0} y={90} width={chip} height={52} rx={10} fill="var(--burgundy)" />
       <text x={x0 + chip / 2} y={122} textAnchor="middle" fontSize={15} {...LABEL} fill="var(--canvas)">반도체</text>
       <text x={x0 + chip + (full - chip) / 2} y={122} textAnchor="middle" fontSize={13} {...LABEL} fill="var(--ink)">그 밖의 품목</text>
-      <text x={x0 + chip / 2} y={170} textAnchor="middle" fontSize={14} {...LABEL} fill="var(--burgundy)" style={NUM}>564억 · 약 49%</text>
-      <text x={160} y={214} textAnchor="middle" fontSize={12} fill="var(--ash)">1년 전보다 259.4% 늘었어요</text>
+      <text x={x0 + chip / 2} y={170} textAnchor="middle" fontSize={14} {...LABEL} fill="var(--burgundy)" style={NUM}>630억 · 51.8%</text>
+      <text x={160} y={214} textAnchor="middle" fontSize={12} fill="var(--ash)">1년 전보다 264.9% 늘었어요</text>
     </svg>
   );
 }

@@ -108,9 +108,9 @@ export const DEBATE_ITEMS: DebateItem[] = [
     unit: "a:inbound-tourism",
     counterpointId: "tr-cp-2000",
     message: "외국인 관광객이 벌써 2천만 명 넘었어?",
-    skeleton: "correct",
-    why: "답변이 “11월 2일 현재 아직 아니다”로 시작해 달성과 전망을 구분해요.",
-    evidence: { claimId: "tr-forecast", label: "문체부의 2천만 명 돌파 전망은 11월 2일 현재 달성 전" },
+    skeleton: "admit",
+    why: "답변이 “넘었다”로 시작해 돌파를 인정하고, 그 날짜가 문체부 추정이며 연말 목표는 남았다고 덧붙여요.",
+    evidence: { claimId: "tr-20m", label: "문체부는 11월 12일 방한객 사상 첫 2,000만 명 돌파 발표" },
     decoys: [{ claimId: "tr-spend", label: "1~9월 외국인 관광 카드 소비액 15조 9천억 원" }, { claimId: "tr-compare", label: "1~9월 일본 방문객은 2.9% 감소" }],
   },
   {
@@ -130,8 +130,8 @@ export const DEBATE_ITEMS: DebateItem[] = [
     message: "출생아가 늘어난 게 정부 정책 덕분이야?",
     skeleton: "unknown",
     why: "답변이 “가를 수 없다”로 시작해 정책 덕분이라고 판단할 수 없음을 먼저 밝혀요.",
-    evidence: { claimId: "br-streak", label: "출생아는 2024년 7월부터 26개월 연속 증가" },
-    decoys: [{ claimId: "br-natural", label: "2026년 1~8월 인구는 4만 4,269명 자연감소" }, { claimId: "br-marriage", label: "1~8월 혼인은 늘었지만 8월은 1.2% 감소" }],
+    evidence: { claimId: "br-streak", label: "출생아는 2024년 7월부터 27개월 연속 증가" },
+    decoys: [{ claimId: "br-natural", label: "2026년 1~9월 인구는 4만 8,975명 자연감소" }, { claimId: "br-marriage", label: "1~9월 혼인은 늘었지만 9월은 11.7% 감소" }],
   },
   {
     id: "d11",
@@ -140,7 +140,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     message: "출생아가 늘면 인구도 늘고 있다는 거야?",
     skeleton: "correct",
     why: "답변이 “아니다”로 시작하고 사망자가 더 많아 자연감소했다는 사실을 제시해요.",
-    evidence: { claimId: "br-natural", label: "2026년 1~8월 인구는 4만 4,269명 자연감소" },
+    evidence: { claimId: "br-natural", label: "2026년 1~9월 인구는 4만 8,975명 자연감소" },
     decoys: [{ claimId: "br-tfr", label: "2026년 8월 합계출산율은 0.87명" }, { claimId: "br-plan", label: "인구전략 계획은 출산율 대신 삶의 질 지표 채택" }],
   },
   {
@@ -149,8 +149,8 @@ export const DEBATE_ITEMS: DebateItem[] = [
     counterpointId: "br-cp-marriage",
     message: "결혼하는 사람도 계속 늘고 있는 거야?",
     skeleton: "admit",
-    why: "답변은 올해 누적으로 늘었다는 점을 먼저 인정하고 8월 감소를 함께 놓아요.",
-    evidence: { claimId: "br-marriage", label: "1~8월 혼인은 늘었지만 8월은 1.2% 감소" },
+    why: "답변은 올해 누적으로 늘었다는 점을 먼저 인정하고 최근 두 달 감소를 함께 놓아요.",
+    evidence: { claimId: "br-marriage", label: "1~9월 혼인은 늘었지만 9월은 11.7% 감소" },
     decoys: [{ claimId: "br-tfr", label: "2026년 8월 합계출산율은 0.87명" }, { claimId: "br-plan", label: "인구전략 계획은 출산율 대신 삶의 질 지표 채택" }],
   },
   {
@@ -161,7 +161,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     skeleton: "admit",
     why: "답변은 계획의 특징을 말한 뒤 전문가 비판을 그대로 소개해요. 평가를 물으면 비판도 함께 말해요.",
     evidence: { claimId: "br-plan-critique", label: "조영태 교수는 인구 변화에 맞춘 개별 정책 부재 지적" },
-    decoys: [{ claimId: "br-aug", label: "2026년 8월 출생아는 2만 3,703명" }, { claimId: "br-marriage", label: "1~8월 혼인은 늘었지만 8월은 1.2% 감소" }],
+    decoys: [{ claimId: "br-aug", label: "2026년 8월 출생아는 2만 3,703명" }, { claimId: "br-marriage", label: "1~9월 혼인은 늘었지만 9월은 11.7% 감소" }],
   },
   {
     id: "d14",
@@ -171,7 +171,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     skeleton: "correct",
     why: "답변이 “아니다”로 시작해 은행 금리와 환산 효과를 구분해요.",
     evidence: { claimId: "ys-rate", label: "19.4%는 기여금·비과세를 포함한 환산 효과" },
-    decoys: [{ claimId: "ys-launch-fact", label: "청년미래적금 신청은 2026년 6월 22일 시작" }, { claimId: "ys-second", label: "2차 계좌 개설 예정 기간은 11월 16~27일" }],
+    decoys: [{ claimId: "ys-launch-fact", label: "청년미래적금 신청은 2026년 6월 22일 시작" }, { claimId: "ys-second", label: "2차 계좌 개설 기간은 11월 16~27일" }],
   },
   {
     id: "d15",
@@ -181,7 +181,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     skeleton: "correct",
     why: "답변은 금융위 수치가 누적 신청자라고 시작해 가입 완료 수치라는 해석을 바로잡아요.",
     evidence: { claimId: "ys-demand", label: "금융위의 201.2만 명은 가입 완료가 아닌 신청자 수" },
-    decoys: [{ claimId: "ys-launch-fact", label: "청년미래적금 신청은 2026년 6월 22일 시작" }, { claimId: "ys-second", label: "2차 계좌 개설 예정 기간은 11월 16~27일" }],
+    decoys: [{ claimId: "ys-launch-fact", label: "청년미래적금 신청은 2026년 6월 22일 시작" }, { claimId: "ys-second", label: "2차 계좌 개설 기간은 11월 16~27일" }],
   },
   {
     id: "d16",
@@ -191,7 +191,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     skeleton: "correct",
     why: "답변은 연령과 소득 등 요건을 충족해야 한다고 시작해 모든 청년이 받는다는 전제를 고쳐요.",
     evidence: { claimId: "ys-eligibility", label: "만 19~34세 외에 개인·가구소득 요건 적용" },
-    decoys: [{ claimId: "ys-launch-fact", label: "청년미래적금 신청은 2026년 6월 22일 시작" }, { claimId: "ys-second", label: "2차 계좌 개설 예정 기간은 11월 16~27일" }],
+    decoys: [{ claimId: "ys-launch-fact", label: "청년미래적금 신청은 2026년 6월 22일 시작" }, { claimId: "ys-second", label: "2차 계좌 개설 기간은 11월 16~27일" }],
   },
   {
     id: "d17",
@@ -220,7 +220,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     message: "한 번 다녀왔다고 상업 항로가 된 거야?",
     skeleton: "correct",
     why: "답변이 “아니다”로 시작해 시범 왕복과 상업 항로 정착을 구분해요.",
-    evidence: { claimId: "claim-next-voyage", label: "해수부는 후속 시범운항과 상업 운항 준비 방침" },
+    evidence: { claimId: "claim-trial-analysis", label: "시범운항 적재율 16%, 화물 확보가 상업 운항의 과제" },
     decoys: [{ claimId: "claim-hq-relocation", label: "해수부 부산 이전 완료와 북극항로추진본부 출범" }, { claimId: "claim-icebreaker-support", label: "극지항해 선박 건조 시 최대 110억 원 지원" }],
   },
   {
@@ -280,7 +280,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     message: "지수가 결국 밀렸는데 개선됐다고 할 수 있어?",
     skeleton: "correct",
     why: "답변은 “지수와 제도는 분리해서 봐야 한다”로 시작해 지수만으로 제도 개선을 읽는 해석을 고쳐요.",
-    evidence: { claimId: "claim-drawdown", label: "코스피는 2026년 6월 고점 대비 약 37.5% 하락" },
+    evidence: { claimId: "claim-drawdown", label: "코스피 12월 11일 종가는 6월 고점보다 약 44.1% 낮음" },
     decoys: [{ claimId: "claim-capgains", label: "정부는 대주주 과세 기준을 종목당 50억 원으로 유지" }, { claimId: "claim-transactiontax", label: "2025년 세제개편안에 증권거래세율 환원 포함" }],
   },
   {
@@ -660,7 +660,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     message: "검찰청을 바꾸면 수사 공백 생기는 거 아냐?",
     skeleton: "admit",
     why: "답변은 “그 지적이 가장 크게 제기됐다”로 수사 공백 우려를 먼저 인정해요.",
-    evidence: { claimId: "claim-staffing", label: "중수청 지원자는 9월 16일 정원의 61.3%" },
+    evidence: { claimId: "claim-launch", label: "중수청은 정원의 66.1%인 1,900명으로 출범" },
     decoys: [{ claimId: "claim-law", label: "검찰청 폐지와 수사·기소 분리 시행일은 10월 2일" }, { claimId: "claim-agencies", label: "중수청은 권력형 부패와 대규모 경제범죄 수사" }],
   },
   {
@@ -668,9 +668,9 @@ export const DEBATE_ITEMS: DebateItem[] = [
     unit: "a:prosecution-reform",
     counterpointId: "pr-cp-done",
     message: "그럼 검찰청은 이제 없어진 거야?",
-    skeleton: "correct",
-    why: "답변이 “아직 아니다”로 시작해 문서 기준일과 법 시행일을 구분해요.",
-    evidence: { claimId: "claim-law", label: "검찰청 폐지와 수사·기소 분리 시행일은 10월 2일" },
+    skeleton: "admit",
+    why: "답변이 “그렇다”로 시작해 10월 2일 검찰청이 실제로 폐지됐다고 인정해요.",
+    evidence: { claimId: "claim-launch", label: "10월 2일 중수청·공소청 출범, 검찰청은 전날 폐지" },
     decoys: [{ claimId: "claim-agencies", label: "중수청은 권력형 부패와 대규모 경제범죄 수사" }, { claimId: "claim-staffing", label: "중수청 지원자는 9월 16일 정원의 61.3%" }],
   },
   {
@@ -740,8 +740,8 @@ export const DEBATE_ITEMS: DebateItem[] = [
     message: "핵잠수함을 연료 없이도 지을 수 있는 거야?",
     skeleton: "correct",
     why: "답변은 원자로를 쓰므로 농축 우라늄이 있어야 한다고 먼저 밝혀 연료 없는 건조라는 전제를 고쳐요.",
-    evidence: { claimId: "claim-fuel", label: "9월 19일 기준 연료 확보 위한 협정 개정 협상 미타결" },
-    decoys: [{ claimId: "claim-cost", label: "팩트시트에 조선 1,500억 달러·추가 2천억 달러 투자 포함" }, { claimId: "claim-yard", label: "9월 19일 기준 핵잠수함 건조사 선정 미완료" }],
+    evidence: { claimId: "claim-fuel", label: "12월 13일 기준 연료 확보 위한 협정 개정 협상 미타결" },
+    decoys: [{ claimId: "claim-cost", label: "팩트시트에 조선 1,500억 달러·추가 2천억 달러 투자 포함" }, { claimId: "claim-yard", label: "12월 13일 기준 핵잠수함 건조사 선정 미완료" }],
   },
   {
     id: "d72",
@@ -751,7 +751,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     skeleton: "correct",
     why: "답변이 “아니다”로 시작해 투자와 관세가 함께 담긴 합의라고 설명해요.",
     evidence: { claimId: "claim-cost", label: "팩트시트에 조선 1,500억 달러·추가 2천억 달러 투자 포함" },
-    decoys: [{ claimId: "claim-civil", label: "미국은 법적 요건 범위에서 한국의 민간 농축 절차 지지" }, { claimId: "claim-yard", label: "9월 19일 기준 핵잠수함 건조사 선정 미완료" }],
+    decoys: [{ claimId: "claim-civil", label: "미국은 법적 요건 범위에서 한국의 민간 농축 절차 지지" }, { claimId: "claim-yard", label: "12월 13일 기준 핵잠수함 건조사 선정 미완료" }],
   },
   {
     id: "d73",
@@ -800,7 +800,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     message: "원유 대책으로 기름값이 싸진 거야?",
     skeleton: "correct",
     why: "답변이 “아니다”로 시작해 싸졌다는 말과 국제 가격 상승 중 국내 가격 하락을 구분해요.",
-    evidence: { claimId: "claim-price", label: "9월 둘째 주 휘발유 평균가는 리터당 1,859.1원" },
+    evidence: { claimId: "claim-price", label: "12월 둘째 주 휘발유 평균가는 리터당 1,852.2원" },
     decoys: [{ claimId: "claim-freight", label: "2026년 9월분부터 다변화 운임 차액 전액 지원 재시행" }, { claimId: "claim-swap", label: "비축유 스와프는 대체유 도입 뒤 같은 양 반환 방식" }],
   },
   {
@@ -819,9 +819,9 @@ export const DEBATE_ITEMS: DebateItem[] = [
     counterpointId: "os-cp-fifty",
     message: "원유 중동 의존도가 정말 50%대가 된 거야?",
     skeleton: "unknown",
-    why: "답변이 “확인하지 못했다”로 시작해 대통령 발언과 대조 가능한 통계를 구분해요.",
+    why: "답변이 “연간 정부 통계로는 아직 확인하지 못했다”로 시작해 대통령 발언, 보도 수치, 정부 통계를 구분해요.",
     evidence: { claimId: "claim-share", label: "산업통상부 공개 중동산 비중은 1~5월 62.8%" },
-    decoys: [{ claimId: "claim-cap", label: "석유 최고가격제는 정유사 공급가격에 상한 적용" }, { claimId: "claim-price", label: "9월 둘째 주 휘발유 평균가는 리터당 1,859.1원" }],
+    decoys: [{ claimId: "claim-cap", label: "석유 최고가격제는 정유사 공급가격에 상한 적용" }, { claimId: "claim-price", label: "12월 둘째 주 휘발유 평균가는 리터당 1,852.2원" }],
   },
   {
     id: "d80",
@@ -831,7 +831,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     skeleton: "admit",
     why: "답변은 비축량을 밝히면서 사용·회복 수준의 공개가 부족하다는 입법조사처 지적을 먼저 받아들여요.",
     evidence: { claimId: "claim-reserve", label: "입법조사처는 비축유 사용·회복 수준 공개 부족 지적" },
-    decoys: [{ claimId: "claim-price", label: "9월 둘째 주 휘발유 평균가는 리터당 1,859.1원" }, { claimId: "claim-cap", label: "석유 최고가격제는 정유사 공급가격에 상한 적용" }],
+    decoys: [{ claimId: "claim-price", label: "12월 둘째 주 휘발유 평균가는 리터당 1,852.2원" }, { claimId: "claim-cap", label: "석유 최고가격제는 정유사 공급가격에 상한 적용" }],
   },
   {
     id: "d81",
@@ -869,7 +869,7 @@ export const DEBATE_ITEMS: DebateItem[] = [
     counterpointId: "hs-cp-stable",
     message: "부동산 대책 뒤 집값이 안정된 거야?",
     skeleton: "correct",
-    why: "답변은 “서울 전체로는 아니다”로 시작해 일부 지역 하락을 서울 전체 안정과 구분해요.",
+    why: "답변은 “1년으로 보면 아니다”로 시작해 1년 상승과 최근 하락, 지역 차이를 구분해요.",
     evidence: { claimId: "hs-seoul-price", label: "서울 아파트값은 2026년 10월 5일 기준 87주 연속 상승" },
     decoys: [{ claimId: "hs-supply", label: "2026~2030년 수도권 135만 호 착공 계획" }, { claimId: "hs-tax", label: "2026년 5월 10일부터 다주택자 양도세 중과 재개" }],
   },

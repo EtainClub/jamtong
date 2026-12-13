@@ -133,7 +133,7 @@ export const ACHIEVEMENT_OX: Record<string, OxItem[]> = {
     { id: "ox1", answer: true, statement: "한국 정부는 핵추진잠수함의 운용·정비 자립성을 확보하기 위해 국내 개발·건조 방침을 밝혔다.", explain: "정부는 전력 획득·유지·정비의 자립성과 안정성을 위해 한국에서 개발·건조하겠다고 밝혔어요.", claimIds: ["claim-where"] },
     { id: "ox2", answer: true, statement: "한미 공동 팩트시트에는 핵추진잠수함 건조 승인과 연료 조달 방안에 관한 협의가 함께 담겼다.", explain: "미국이 한국의 핵추진잠수함 건조를 승인한다는 내용이 담겼어요. 연료 조달 방안을 포함한 관련 요건은 긴밀히 협의하기로 했어요.", claimIds: ["claim-approve"] },
     { id: "ox3", answer: false, statement: "핵추진잠수함 건조 승인은 정부가 계획한 잠수함의 건조와 전력 배치까지 끝났다는 뜻이다.", explain: "정부가 제시한 것은 앞으로의 건조와 전력화 계획이에요. 착공과 진수, 전력화는 모두 이후 목표로 제시됐어요.", claimIds: ["claim-plan"] },
-    { id: "ox4", answer: false, statement: "핵추진잠수함 연료는 건조 승인만 있으면 별도 협정이나 미국 의회 동의 없이 이전받을 수 있다.", explain: "핵연료 이전에는 별도 협정 체결과 미국 의회 동의가 필요해요. 2026년 9월 19일 기준으로 관련 협상도 타결되지 않았어요.", claimIds: ["claim-fuel"] },
+    { id: "ox4", answer: false, statement: "핵추진잠수함 연료는 건조 승인만 있으면 별도 협정이나 미국 의회 동의 없이 이전받을 수 있다.", explain: "핵연료 이전에는 별도 협정 체결과 미국 의회 동의가 필요해요. 2026년 12월 13일 기준으로 관련 협상도 타결되지 않았어요.", claimIds: ["claim-fuel"] },
   ],
   "oil-supply": [
     { id: "ox1", answer: true, statement: "산업통상부는 중동산 원유 의존도를 낮추려고 미국·호주·알제리 등으로 수입처를 넓히겠다고 밝혔다.", explain: "산업통상부는 미국·호주·알제리 등으로 도입선을 넓혀 중동산 비중을 낮추겠다고 발표했어요. 한 지역에 대한 의존도를 줄이려는 방향이에요.", claimIds: ["claim-share"] },

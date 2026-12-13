@@ -1,7 +1,7 @@
 ---
 title: 개혁
 kind: concept
-updated: 2026-09-20
+updated: 2026-12-13
 ---
 
 # 개혁
@@ -47,13 +47,14 @@ updated: 2026-09-20
 
 - **2026-03-12 시행됨** — 법왜곡죄, 재판소원. ^[judicial-reform#claim-distort]
   ^[judicial-reform#claim-appeal] (3법 공포도 같은 날이다. ^[judicial-reform#claim-pass])
-- **2026-10-02 시행 예정** — 중수청·공소청 출범, 검찰청 폐지.
-  ^[prosecution-reform#claim-law]
+- **2026-10-02 시행됨** — 중수청·공소청 출범, 검찰청 폐지. 중수청은 정원의 66.1%로
+  출발했다. ^[prosecution-reform#claim-launch]
 - **2028-03 시작 예정** — 대법관 증원. 3년에 걸쳐 14명 → 26명.
   ^[judicial-reform#claim-bench]
 
-절반 이상이 아직 오지 않았다. 「검찰개혁을 했다」는 문장은 이 위키에서
-2026-09-20 현재 쓸 수 없다. ^[prosecution-reform]
+2026-09-20에는 「검찰개혁을 했다」는 문장을 쓸 수 없었다. 2026-12-13 현재
+수사·기소 분리는 시행됐고, ^[prosecution-reform#claim-launch] 대법관 증원은 아직
+오지 않았다. ^[judicial-reform#claim-bench]
 
 ## 말과 일의 맞물림
 

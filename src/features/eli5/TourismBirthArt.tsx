@@ -62,20 +62,20 @@ export function TrNeighbors() {
   );
 }
 
-/** 카드 지출 10.8조 → 15.9조. */
+/** 카드 지출 12.2조 → 18.0조 (1~10월). */
 export function TrSpend() {
   const base = 190;
-  const k = 140 / 15.9;
+  const k = 140 / 18.0;
   return (
     <svg viewBox="0 0 320 240" className="h-full w-full" role="img"
-         aria-label="외국인 카드 소비 1~9월 10.8조 원에서 15.9조 원으로">
+         aria-label="외국인 관광 카드 소비 1~10월 12.2조 원에서 18.0조 원으로">
       <line x1={50} x2={270} y1={base} y2={base} stroke="var(--stone)" strokeWidth={2} />
-      <rect x={80} y={base - 10.8 * k} width={60} height={10.8 * k} rx={6} fill="var(--graphite)" opacity={0.6} />
+      <rect x={80} y={base - 12.2 * k} width={60} height={12.2 * k} rx={6} fill="var(--graphite)" opacity={0.6} />
       <rect x={180} y={base - 140} width={60} height={140} rx={6} fill="var(--burgundy)" />
-      <text x={110} y={base - 10.8 * k - 8} textAnchor="middle" fontSize={14} {...LABEL} fill="var(--smoke)" style={NUM}>10.8조</text>
-      <text x={210} y={base - 148} textAnchor="middle" fontSize={15} {...LABEL} fill="var(--burgundy)" style={NUM}>15.9조</text>
-      <text x={110} y={212} textAnchor="middle" fontSize={12} fill="var(--ash)">2025년 1~9월</text>
-      <text x={210} y={212} textAnchor="middle" fontSize={12} fill="var(--ink)">2026년 1~9월</text>
+      <text x={110} y={base - 12.2 * k - 8} textAnchor="middle" fontSize={14} {...LABEL} fill="var(--smoke)" style={NUM}>12.2조</text>
+      <text x={210} y={base - 148} textAnchor="middle" fontSize={15} {...LABEL} fill="var(--burgundy)" style={NUM}>18.0조</text>
+      <text x={110} y={212} textAnchor="middle" fontSize={12} fill="var(--ash)">2025년 1~10월</text>
+      <text x={210} y={212} textAnchor="middle" fontSize={12} fill="var(--ink)">2026년 1~10월</text>
     </svg>
   );
 }
@@ -84,14 +84,14 @@ export function TrSpend() {
 export function TrRegion() {
   return (
     <svg viewBox="0 0 320 240" className="h-full w-full" role="img"
-         aria-label="수도권이 아닌 공항과 항만 입국 외국인 374만 명에서 482만 명으로">
+         aria-label="수도권이 아닌 공항과 항만 입국 외국인 1~10월 420만 명에서 543만 명으로">
       <rect x={40} y={70} width={240} height={34} rx={8} fill="var(--stone)" />
-      <rect x={40} y={70} width={240 * (374 / 482)} height={34} rx={8} fill="var(--graphite)" opacity={0.65} />
-      <text x={48} y={60} fontSize={13} {...LABEL} fill="var(--smoke)">2025년 1~9월</text>
-      <text x={40 + 240 * (374 / 482) - 8} y={92} textAnchor="end" fontSize={13} {...LABEL} fill="var(--canvas)" style={NUM}>374만</text>
-      <text x={48} y={142} fontSize={13} {...LABEL} fill="var(--navy)">2026년 1~9월</text>
+      <rect x={40} y={70} width={240 * (420 / 543)} height={34} rx={8} fill="var(--graphite)" opacity={0.65} />
+      <text x={48} y={60} fontSize={13} {...LABEL} fill="var(--smoke)">2025년 1~10월</text>
+      <text x={40 + 240 * (420 / 543) - 8} y={92} textAnchor="end" fontSize={13} {...LABEL} fill="var(--canvas)" style={NUM}>420만</text>
+      <text x={48} y={142} fontSize={13} {...LABEL} fill="var(--navy)">2026년 1~10월</text>
       <rect x={40} y={152} width={240} height={34} rx={8} fill="var(--navy)" />
-      <text x={272} y={174} textAnchor="end" fontSize={14} {...LABEL} fill="var(--canvas)" style={NUM}>482만</text>
+      <text x={272} y={174} textAnchor="end" fontSize={14} {...LABEL} fill="var(--canvas)" style={NUM}>543만</text>
       <text x={160} y={218} textAnchor="middle" fontSize={12} fill="var(--ash)">비수도권 공항·항만 입국</text>
     </svg>
   );
@@ -125,19 +125,19 @@ export function TrVisa() {
 
 /* ───────────── 출생아 ───────────── */
 
-/** 26개의 작은 막대가 모두 기준선 위에 선다. */
+/** 27개의 작은 막대가 모두 기준선 위에 선다. */
 export function BrStreak() {
   return (
     <svg viewBox="0 0 320 240" className="h-full w-full" role="img"
-         aria-label="2024년 7월부터 26개월 동안 매달 전년보다 많이 태어남">
+         aria-label="2024년 7월부터 27개월 동안 매달 전년보다 많이 태어남">
       <line x1={20} x2={300} y1={160} y2={160} stroke="var(--ink)" strokeWidth={1.5} />
       <text x={22} y={180} fontSize={11} fill="var(--ash)">작년 같은 달</text>
-      {Array.from({ length: 26 }, (_, i) => (
-        <rect key={i} x={24 + i * 10.5} y={130} width={7} height={30} rx={2} fill="var(--navy)" opacity={0.45 + (i / 26) * 0.55} />
+      {Array.from({ length: 27 }, (_, i) => (
+        <rect key={i} x={24 + i * 10.2} y={130} width={7} height={30} rx={2} fill="var(--navy)" opacity={0.45 + (i / 27) * 0.55} />
       ))}
       <text x={24} y={118} fontSize={11} {...LABEL} fill="var(--smoke)">24.7</text>
-      <text x={296} y={118} textAnchor="end" fontSize={11} {...LABEL} fill="var(--navy)">26.8</text>
-      <text x={160} y={70} textAnchor="middle" fontSize={17} {...LABEL} fill="var(--ink)">26개월 연속 ↑</text>
+      <text x={296} y={118} textAnchor="end" fontSize={11} {...LABEL} fill="var(--navy)">26.9</text>
+      <text x={160} y={70} textAnchor="middle" fontSize={17} {...LABEL} fill="var(--ink)">27개월 연속 ↑</text>
       <text x={160} y={214} textAnchor="middle" fontSize={11} fill="var(--ash)">막대 하나 = 한 달 · 높이는 도식</text>
     </svg>
   );
@@ -162,19 +162,19 @@ export function BrAug() {
   );
 }
 
-/** 1~8월 누적: 16.9만 → 19.4만. */
+/** 1~9월 누적: 19.2만 → 21.9만. */
 export function BrCum() {
-  const k = 240 / 193783;
+  const k = 240 / 218896;
   return (
     <svg viewBox="0 0 320 240" className="h-full w-full" role="img"
-         aria-label="1~8월 누적 출생아 16만 9,211명에서 19만 3,783명으로 14.5% 증가">
-      <text x={40} y={66} fontSize={13} {...LABEL} fill="var(--smoke)">2025년 1~8월</text>
-      <rect x={40} y={74} width={169211 * k} height={30} rx={8} fill="var(--graphite)" opacity={0.6} />
-      <text x={40 + 169211 * k - 8} y={95} textAnchor="end" fontSize={12} {...LABEL} fill="var(--canvas)" style={NUM}>169,211</text>
-      <text x={40} y={140} fontSize={13} {...LABEL} fill="var(--navy)">2026년 1~8월</text>
+         aria-label="1~9월 누적 출생아 19만 1,593명에서 21만 8,896명으로 14.3% 증가">
+      <text x={40} y={66} fontSize={13} {...LABEL} fill="var(--smoke)">2025년 1~9월</text>
+      <rect x={40} y={74} width={191593 * k} height={30} rx={8} fill="var(--graphite)" opacity={0.6} />
+      <text x={40 + 191593 * k - 8} y={95} textAnchor="end" fontSize={12} {...LABEL} fill="var(--canvas)" style={NUM}>191,593</text>
+      <text x={40} y={140} fontSize={13} {...LABEL} fill="var(--navy)">2026년 1~9월</text>
       <rect x={40} y={148} width={240} height={30} rx={8} fill="var(--navy)" />
-      <text x={272} y={169} textAnchor="end" fontSize={13} {...LABEL} fill="var(--canvas)" style={NUM}>193,783</text>
-      <text x={160} y={214} textAnchor="middle" fontSize={15} {...LABEL} fill="var(--ink)">+14.5% · 역대 최고 증가율</text>
+      <text x={272} y={169} textAnchor="end" fontSize={13} {...LABEL} fill="var(--canvas)" style={NUM}>218,896</text>
+      <text x={160} y={214} textAnchor="middle" fontSize={15} {...LABEL} fill="var(--ink)">+14.3% · 역대 최고 증가율</text>
     </svg>
   );
 }
@@ -183,19 +183,19 @@ export function BrCum() {
 export function BrNatural() {
   return (
     <svg viewBox="0 0 320 240" className="h-full w-full" role="img"
-         aria-label="8월 출생 2만 3,703명보다 사망 3만 308명이 많아 저울이 사망 쪽으로 기움">
+         aria-label="9월 출생 2만 5,113명보다 사망 2만 9,818명이 많아 저울이 사망 쪽으로 기움">
       <path d="M160 70 V190" stroke="var(--ink)" strokeWidth={3} />
       <path d="M130 196 H190" stroke="var(--ink)" strokeWidth={4} strokeLinecap="round" />
       <g transform="rotate(-9 160 80)">
         <line x1={60} x2={260} y1={80} y2={80} stroke="var(--ink)" strokeWidth={3} />
         <rect x={34} y={84} width={70} height={36} rx={6} fill="var(--navy)" />
-        <text x={69} y={108} textAnchor="middle" fontSize={13} {...LABEL} fill="var(--canvas)" style={NUM}>23,703</text>
+        <text x={69} y={108} textAnchor="middle" fontSize={13} {...LABEL} fill="var(--canvas)" style={NUM}>25,113</text>
         <rect x={216} y={84} width={80} height={46} rx={6} fill="var(--graphite)" />
-        <text x={256} y={113} textAnchor="middle" fontSize={13} {...LABEL} fill="var(--canvas)" style={NUM}>30,308</text>
+        <text x={256} y={113} textAnchor="middle" fontSize={13} {...LABEL} fill="var(--canvas)" style={NUM}>29,818</text>
       </g>
       <text x={69} y={150} textAnchor="middle" fontSize={12} {...LABEL} fill="var(--navy)">출생</text>
       <text x={256} y={168} textAnchor="middle" fontSize={12} {...LABEL} fill="var(--smoke)">사망</text>
-      <text x={160} y={226} textAnchor="middle" fontSize={14} {...LABEL} fill="var(--burgundy)" style={NUM}>6,605명 자연감소 · 2026년 8월</text>
+      <text x={160} y={226} textAnchor="middle" fontSize={14} {...LABEL} fill="var(--burgundy)" style={NUM}>4,705명 자연감소 · 2026년 9월</text>
     </svg>
   );
 }

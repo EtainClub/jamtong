@@ -13,6 +13,7 @@ import type { PolicyInput } from "./schema";
  * ★ 2026-11-03 시정연설(11.2)의 재정 수치를 더했다. 정부 설명이므로 CLAIM이다.
  *   연설 원문은 언행 `words:budget-speech-2027`에 있다.
  * ★ 2026-12-05 보충 — 잼통 Voice 이슈 #332(미래대응기금 확정과 초과세수).
+ * ★ 2026-12-13 확정 예산 총지출(825조 원)·증감·국가채무비율을 보도 세 건으로 대조해 더했다. 홈의 예산 카드가 이 claim을 쓴다.
  */
 export const BUDGET_2027: PolicyInput = {
   slug: "budget-2027",
@@ -21,7 +22,7 @@ export const BUDGET_2027: PolicyInput = {
     "2026년 9월 1일 정부가 낸 2027년 예산안의 총지출·세입, 미래대응기금, 청년 공공임대·청년미래적금·우리아이자립펀드, 정부 R&D 예산, 12월 2일 국회 통과 때 바뀐 미래대응기금 규모와 운용 규칙",
   ministries: ["기획예산처", "과학기술정보통신부"],
   categories: ["economy", "welfare"],
-  asOf: "2026-12-05",
+  asOf: "2026-12-13",
   rumors: [
     {
       id: "rumor-generations",
@@ -127,6 +128,16 @@ export const BUDGET_2027: PolicyInput = {
       verified: true,
     },
     {
+      id: "claim-passed-total",
+      text:
+        "국회가 2026년 12월 2일 확정한 2027년 예산의 총지출은 825조 원(825조 260억 원)이다. 정부안(820조 9천억 원)에서 6조 2천억 원을 깎고 " +
+        "10조 3천억 원을 늘려 4조 1천억 원 순증했고, 2026년 본예산(727조 9천억 원)보다 13.3% 많다. GDP 대비 국가채무 비율은 정부안 48.3%에서 48.0%로 낮아졌다. " +
+        "예산안은 재석 251명 중 찬성 181명, 반대 34명, 기권 36명으로 의결됐다.",
+      assertionType: "FACT",
+      sourceIds: ["src-korea-20261203", "src-jkn-20261203", "src-issueon-20261209"],
+      verified: true,
+    },
+    {
       id: "claim-passed-rules",
       text:
         "국회 심사에서 정부가 국회 의결 없이 기금 주요 항목 지출을 바꿀 수 있는 한도는 정부안 30%에서 20%로 줄었고, 기금 여유자금으로 국채를 " +
@@ -166,17 +177,44 @@ export const BUDGET_2027: PolicyInput = {
       date: "2026-12-02",
       datePrecision: "day",
       title: "2027년 예산안 국회 통과",
-      summary: "미래대응기금 201조 5천억 원, 지출사업 39조 원.",
-      claimIds: ["claim-passed-fund", "claim-passed-rules"],
+      summary: "총지출 825조 원(정부안 대비 4조 1천억 원 순증). 미래대응기금 201조 5천억 원, 지출사업 39조 원.",
+      claimIds: ["claim-passed-total", "claim-passed-fund", "claim-passed-rules"],
     },
   ],
   gaps: [
     "연령·세대별 예산 배분을 집계한 정부 자료는 찾지 못했다.",
     "2027년 예산안의 행복기숙사 지원 규모와 1인실 비중은 교육부 예산안 원문에서 확인하지 못했다.",
-    "확정 예산 총지출과 분야별 증감은 국회 의결 원문으로 대조하지 못했다(미래대응기금만 반영).",
+    "확정 예산의 분야별 증감은 국회 의결 원문으로 대조하지 못했다(총지출·순증액·국가채무비율은 정책브리핑과 보도로 대조).",
     "미래대응기금 설치법의 표결 결과와 공포·시행일은 원문으로 확인하지 못했다.",
   ],
   sources: [
+    {
+      id: "src-korea-20261203",
+      title: "2027년 예산 825조 원 확정…양극화 해소·민생안정 대폭 보강",
+      publisher: "대한민국 정책브리핑",
+      url: "https://www.korea.kr/news/policyNewsView.do?newsId=148977090",
+      publishedAt: "2026-12-03",
+      type: "official",
+      license: "public",
+    },
+    {
+      id: "src-jkn-20261203",
+      title: "2027년 예산 825조원 확정…국회서 4.1조원 순증",
+      publisher: "재경일보",
+      url: "https://news.jkn.co.kr/post/1141126",
+      publishedAt: "2026-12-03",
+      type: "press",
+      license: "link-only",
+    },
+    {
+      id: "src-issueon-20261209",
+      title: "국회, 2027년 예산 825조 원 확정…재석 251명 중 찬성 181명, 5년 만에 정부안보다 4조1000억 원 늘렸다",
+      publisher: "이슈온",
+      url: "https://www.issueon.co.kr/news/articleView.html?idxno=14571",
+      publishedAt: "2026-12-09",
+      type: "press",
+      license: "link-only",
+    },
     {
       id: "src-herald-20261202",
       title: "미래대응기금 201조원 규모 확정…사업비는 6.4조 줄어 39조원[2027년 예산]",

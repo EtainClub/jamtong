@@ -55,7 +55,7 @@ const raw: AchievementInput = {
   sourceNote:
     "정상회담 결과는 공동언론발표를 전한 보도로 확인했습니다. 17건의 문건 원문과 " +
     "공동행동계획 원문은 아직 대조하지 못했습니다. 투자보장협정은 이 업적 기준일인 " +
-    "2026년 9월 27일 현재 타결 단계이며 서명·비준·발효 전입니다. 방산 분야의 " +
+    "2026년 12월 13일 현재 타결 단계이며, 이날까지 서명·국회 비준동의안 제출 소식은 찾지 못했습니다. 방산 분야의 " +
     "‘현지 생산·제3국 공동 진출’은 합의가 아니라 대통령의 요청으로 적었습니다.",
 
   headlineKeyNumberId: "kn-bit",
@@ -107,7 +107,7 @@ const raw: AchievementInput = {
                 { id: "consent", label: "국회 비준동의", status: "pending" },
                 { id: "effect", label: "발효", status: "pending" },
               ],
-              asOfLabel: "2026년 9월 27일 기준",
+              asOfLabel: "2026년 12월 13일 기준",
               pendingLabel: "남은 관문",
             },
             takeaway: "타결은 끝이 아니다. 서명·비준동의·발효, 세 관문이 남았다.",

@@ -1,7 +1,7 @@
 ---
 title: 권한과 책임
 kind: concept
-updated: 2026-09-20
+updated: 2026-12-13
 ---
 
 # 권한과 책임
@@ -39,8 +39,9 @@ updated: 2026-09-20
 ## 적용 — 제도 쪽에서 세 가지
 
 - **수사와 기소를 가른다.** 한 기관이 쥐던 둘을 중수청과 공소청으로 나눈다.
-  ^[prosecution-reform#claim-agencies] 2026-10-02 시행 예정이라
-  **아직 일어나지 않았다.** ^[prosecution-reform#claim-law]
+  ^[prosecution-reform#claim-agencies] 2026-10-02 시행돼 검찰청이 폐지되고
+  두 기관이 출범했다. ^[prosecution-reform#claim-launch] 다만 중수청은 정원의 66.1%로
+  출발했다.
 - **판결을 다시 볼 문을 낸다.** 재판소원으로 헌재가 법원 재판의 위헌성을
   보게 했고, ^[judicial-reform#claim-appeal] 법왜곡죄로 판·검사의 고의적
   법 왜곡에 형벌을 붙였다. ^[judicial-reform#claim-distort]

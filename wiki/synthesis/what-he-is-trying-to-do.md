@@ -122,7 +122,8 @@ updated: 2026-09-20
 아직 오지 않은 것이 더 많다.
 
 - 검찰개혁 시행은 **2026-10-02**, 이 답을 쓰는 날 기준 열이틀 뒤다.
-  ^[prosecution-reform#claim-law]
+  ^[prosecution-reform#claim-law] (2026-12-13 덧붙임: 예정대로 시행됐다.
+  ^[prosecution-reform#claim-launch])
 - 대법관 증원은 **2028년 3월** 시작. ^[judicial-reform#claim-bench]
 - 핵추진잠수함은 착공 2031년 이후이고 **연료 협상이 타결되지 않았다.**
   ^[nuclear-submarine#claim-plan]

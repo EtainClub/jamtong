@@ -134,7 +134,7 @@ export const LEAP_ITEMS: LeapItem[] = [
   { id: "l11", source: "caveat", slug: "ex-prosecutor-nominee", overreach: "논란이 된 검사 출신 후보자의 임명은 이미 끝났다.", leap: "plan-as-done", clue: "임명을 끝냈다는 글이 아니에요. 후보를 바꿀지 아직 고민하고 판단하는 중이라고 했어요." },
   { id: "l12", source: "caveat", slug: "youth-day", overreach: "청년 문제를 한곳에서 맡는 전담 조직은 이미 신설됐다.", leap: "plan-as-done", clue: "전담 조직은 고민하고 있다는 단계예요. 언제 어떻게 만들지는 정해지지 않았어요." },
   { id: "l13", source: "caveat", slug: "chuseok-press-conference", overreach: "추석 기자회견 당시 행정수도 세종은 이미 완성됐다.", leap: "plan-as-done", clue: "회견에서는 행정수도 세종을 빨리 완성하겠다고 했어요. 이미 완성했다는 내용은 아니에요." },
-  { id: "l14", source: "caveat", slug: "oil-price", overreach: "한국의 중동 원유 수입 비중이 50%대로 낮아진 사실은 확인됐다.", leap: "claim-as-fact", clue: "50%대로 낮췄다는 것은 대통령의 말이에요. 이 위키가 찾은 정부 통계는 2026년 1~5월의 62.8%까지예요." },
+  { id: "l14", source: "caveat", slug: "oil-price", overreach: "한국의 중동 원유 수입 비중이 50%대로 낮아진 사실은 확인됐다.", leap: "claim-as-fact", clue: "50%대로 낮췄다는 것은 대통령의 말이에요. 이 위키가 찾은 정부 통계는 2026년 1~5월의 62.8%까지이고, 3~9월 55.6%는 집계 기관이 밝혀지지 않은 보도 수치예요." },
   { id: "l15", source: "caveat", slug: "developmental-care", overreach: "발달장애인을 위한 24시간 돌봄과 낮 활동 지원 확대는 이미 끝났다.", leap: "plan-as-done", clue: "일어난 일은 대책 발표까지예요. 24시간 돌봄과 낮 활동 지원 확대는 앞으로 하겠다는 내용이에요." },
   { id: "l16", source: "caveat", slug: "housing-supply", overreach: "내년 1분기의 금리는 반드시 3.5%가 된다.", leap: "forecast-as-fact", clue: "3.5%는 기사에 실린 전망이에요. 같은 글에서 금리는 정부가 정하는 것이 아니라고 밝혀요." },
   { id: "l17", source: "caveat", slug: "bent-arm-tax", overreach: "2017년 책에 담긴 법인세 새 구간 도입은 이미 실행됐다.", leap: "plan-as-done", clue: "책에는 새 법인세 구간을 만들자는 제안을 추진하겠다고 적혀 있어요. 실제 세율 변화는 이 글로 알 수 없어요." },
