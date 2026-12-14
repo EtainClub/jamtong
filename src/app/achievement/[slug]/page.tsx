@@ -14,6 +14,7 @@ import { Section } from "@/features/achievement/Section";
 import { ShortsSection } from "@/features/achievement/ShortsSection";
 import { EvidenceStatus } from "@/features/achievement/EvidenceStatus";
 import { QuickCheck } from "@/features/achievement/QuickCheck";
+import { StorySection } from "@/features/achievement/StorySection";
 import { SeedGiftLink } from "@/features/garden/SeedGiftLink";
 import { StudyPracticeLink } from "@/features/study/StudyPracticeLink";
 import { PageQuiz } from "@/features/study/PageQuiz";
@@ -1127,6 +1128,7 @@ export default async function AchievementPage({ params }: PageProps<"/achievemen
         <AchievementHero achievement={achievement} highlights={heroHighlights} />
         <EvidenceStatus achievement={achievement} />
         <QuickCheck achievement={achievement} />
+        <StorySection achievement={achievement} />
 
         {achievement.eli5 && (
           <div className="mx-auto max-w-5xl px-5 pb-8">
