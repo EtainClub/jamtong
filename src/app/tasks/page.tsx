@@ -12,6 +12,7 @@ import {
 import { AppTopBar } from "@/features/app/AppTopBar";
 import { BottomNav } from "@/features/app/BottomNav";
 import {
+  ImplementationRate,
   PledgeBar,
   PledgeLegend,
   StatusGuide,
@@ -73,6 +74,7 @@ export default function TasksPage() {
             {asOf && <> · 근거 기준일 {koreanDate(asOf)}</>}
           </p>
           <div className="mt-3">
+            <ImplementationRate count={total} />
             <PledgeBar count={total} />
           </div>
           <div className="mt-2.5">
@@ -102,6 +104,7 @@ export default function TasksPage() {
               );
             })}
           </ul>
+          <p className="mt-3 text-xs leading-relaxed text-smoke">전체 항목 중 시행을 확인한 비율입니다. 확인 전 항목은 이행 여부를 아직 알 수 없습니다.</p>
           <StatusGuide />
         </section>
 

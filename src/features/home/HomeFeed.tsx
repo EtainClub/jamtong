@@ -11,7 +11,7 @@ import { EvidenceButton } from "@/features/evidence/EvidenceButton";
 import { KIND_LABEL, search, type SearchEntry } from "@/content/search";
 import type { WikiConceptCard } from "@/lib/wiki/load";
 import type { StatusCount } from "@/content/pledges";
-import { PledgeBar, PledgeLegend } from "@/features/pledges/PledgeProgress";
+import { ImplementationRate, PledgeBar, PledgeLegend } from "@/features/pledges/PledgeProgress";
 import { GardenHomeCard } from "@/features/garden/GardenHomeCard";
 import { StudyHomeCard } from "@/features/study/StudyHomeCard";
 import { CheerHomeCard } from "@/features/words/CheerHomeCard";
@@ -76,6 +76,7 @@ const TABS: { id: string; label: string; match: (a: Milestone) => boolean }[] = 
 ];
 
 export function HomeFeed({
+  trend,
   slides,
   lifeCards,
   achievements,
@@ -87,6 +88,7 @@ export function HomeFeed({
   tasks,
   watch,
 }: {
+  trend: React.ReactNode;
   slides: HeroSlide[];
   /** 생활에서 달라진 것. 비어 있으면 묶음을 내보내지 않는다. */
   lifeCards: LifeCard[];
@@ -245,6 +247,8 @@ export function HomeFeed({
           </ul>
         </section>
       )}
+
+      {trend}
 
       {/*
        * 약속과 그 진행. 업적이 "한 일"이라면 이쪽은 "하겠다고 한 일"이다.
@@ -709,6 +713,7 @@ function PledgeHomeCard({ count, total }: { count: StatusCount; total: number })
       </p>
 
       <div className="mt-auto pt-3">
+        <ImplementationRate count={count} />
         <PledgeBar count={count} size="sm" />
         <div className="mt-2">
           <PledgeLegend count={count} />
@@ -777,6 +782,7 @@ function TasksHomeCard({ count }: { count: StatusCount }) {
       </p>
 
       <div className="mt-auto pt-3">
+        <ImplementationRate count={count} />
         <PledgeBar count={count} size="sm" />
         <div className="mt-2">
           <PledgeLegend count={count} />

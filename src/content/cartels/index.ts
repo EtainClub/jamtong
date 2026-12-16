@@ -173,7 +173,7 @@ export function cartelProgress(cartel: Cartel): ProgressItem[] {
   );
 }
 
-export function countProgress(items: ProgressItem[]): ProgressCount {
+export function countProgress(items: Pick<ProgressItem, "status">[]): ProgressCount {
   return {
     done: items.filter((i) => i.status === "done").length,
     ongoing: items.filter((i) => i.status === "ongoing").length,

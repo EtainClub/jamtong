@@ -1,3 +1,4 @@
+import { ReformTrend } from "@/features/cartel/ReformTrend";
 import type { Metadata } from "next";
 
 import Link from "next/link";
@@ -130,6 +131,8 @@ export default function CartelPage() {
           </div>
           <ProgressGuide />
         </section>
+
+        <ReformTrend overview />
 
         {/* 표적별 진행. 지도는 한눈에 보는 자리이고, 숫자는 여기서 읽는다. */}
         <section aria-labelledby="ct-rows" className="mt-9">

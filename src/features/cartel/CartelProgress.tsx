@@ -99,7 +99,7 @@ export function ProgressGuide() {
 /** 조치 하나. 상태 칩이 맨 앞이다 — 「계획」이 제목 뒤에 작게 붙으면 된 일로 읽힌다. */
 export function ProgressItemCard({ item }: { item: ProgressItem }) {
   return (
-    <li className="rounded-card border border-stone bg-taupe px-4 py-3.5">
+    <li id={`action-${item.id}`} className="scroll-mt-20 rounded-card border border-stone bg-taupe px-4 py-3.5">
       <div className="flex flex-wrap items-center gap-2">
         <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${PROGRESS_CHIP[item.status]}`}>
           {STATUS_LABEL[item.status]}

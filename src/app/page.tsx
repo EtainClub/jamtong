@@ -1,3 +1,4 @@
+import { ReformTrend } from "@/features/cartel/ReformTrend";
 import type { Metadata } from "next";
 
 import { ACHIEVEMENT_CARDS, byRecency, getPublishedAchievements } from "@/content/achievements";
@@ -152,6 +153,7 @@ export default function Home() {
         </h1>
 
         <HomeFeed
+          trend={<ReformTrend />}
           slides={slides}
           lifeCards={lifeCards}
           achievements={ACHIEVEMENT_CARDS}

@@ -28,6 +28,16 @@ export const STATUS_CHIP: Record<LineStatus, string> = {
   untracked: "bg-stone/60 text-ash",
 };
 
+export function ImplementationRate({ count }: { count: StatusCount }) {
+  if (!count.total) return null;
+  return (
+    <p className="mb-2 text-[12px] font-medium text-navy">
+      시행 확인 <strong className="tabular text-lg">{((count.done / count.total) * 100).toFixed(1)}%</strong>
+      <span className="sr-only"> (전체 {count.total}개 중 {count.done}개)</span>
+    </p>
+  );
+}
+
 export function PledgeBar({ count, size = "md" }: { count: StatusCount; size?: "sm" | "md" }) {
   const pct = (n: number) => (count.total === 0 ? 0 : (n / count.total) * 100);
   return (
