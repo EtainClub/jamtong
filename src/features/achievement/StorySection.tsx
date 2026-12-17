@@ -1,8 +1,21 @@
 import Image from "next/image";
 import type { Achievement } from "@/content/schema";
 import { aiTop3Story, type WebtoonPanel } from "@/content/stories/ai-top3";
+import { housingStory } from "@/content/stories/housing-stabilization";
 import { oilSupplyStory } from "@/content/stories/oil-supply";
 import { EvidenceButton } from "@/features/evidence/EvidenceButton";
+
+const stories = new Map<string, {
+  title: string;
+  cover: number;
+  note: string;
+  panels: WebtoonPanel[];
+  evidence: string[][];
+}>([
+  ["ai-top3", aiTop3Story],
+  ["oil-supply", oilSupplyStory],
+  ["housing-stabilization", housingStory],
+]);
 
 const art = (slug: string, image: number) => `/images/webtoons/${slug}/${image}.webp`;
 
@@ -24,11 +37,11 @@ function Panel({ panel, slug }: { panel: WebtoonPanel; slug: string }) {
       )}
       {closing && <p className="mt-6 ml-auto max-w-[90%]">{closing}</p>}
       {impact && (
-        <p className="mt-6 -rotate-2 text-center text-[clamp(1.45rem,6vw,2rem)] leading-tight font-black tracking-tight text-amber-300 italic">
+        <p className="mt-6 -rotate-2 whitespace-pre-line text-center text-[clamp(1.45rem,6vw,2rem)] leading-tight font-black tracking-tight text-amber-300 italic">
           {impact}
         </p>
       )}
-      {after && <p className="mt-6 ml-auto max-w-[90%]">{after}</p>}
+      {after && <p className="mt-6 ml-auto max-w-[90%] whitespace-pre-line">{after}</p>}
     </figure>
   );
 }
@@ -36,7 +49,7 @@ function Panel({ panel, slug }: { panel: WebtoonPanel; slug: string }) {
 export function StorySection({ achievement, embedded = false }: { achievement: Achievement; embedded?: boolean }) {
   const Heading = embedded ? "h3" : "h2";
   const { slug } = achievement;
-  const story = slug === "ai-top3" ? aiTop3Story : slug === "oil-supply" ? oilSupplyStory : null;
+  const story = stories.get(slug);
   if (!story) return null;
 
   return (
