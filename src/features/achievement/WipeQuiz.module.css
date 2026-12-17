@@ -1,0 +1,83 @@
+.quiz {
+  display: grid;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(130deg, #173f46, #091c24);
+  color: #fffdf4;
+  word-break: keep-all;
+  scroll-margin-block: 76px;
+}
+.glass {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  align-self: center;
+  overflow: hidden;
+}
+.glass img { object-fit: cover; object-position: center 23%; }
+.bubble {
+  position: absolute;
+  bottom: 9%;
+  left: 6%;
+  color: #13252a;
+  background: #fffdf4;
+  border-radius: 32px;
+  border: 2px solid;
+  padding: 8px 16px;
+  box-shadow: 2px 3px #13252a;
+  font-size: 18px;
+  font-weight: 900;
+  transform: rotate(-4deg);
+}
+.answer, .demo, .digitalDemo, .glass canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.answer, .demo, .digitalDemo {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  font-weight: 800;
+}
+.answer { background: #03151cad; text-shadow: 0 2px 7px #0009; }
+.answer strong { color: #ffdf56; font-size: clamp(28px, 8vw, 38px); }
+.glass canvas { cursor: grab; touch-action: none; }
+.glass canvas:active { cursor: grabbing; }
+.demo, .digitalDemo { color: #11313b; pointer-events: none; font-size: 19px; }
+.glass progress { position: absolute; bottom: 0; width: 100%; height: 7px; accent-color: #08ba99; pointer-events: none; }
+.body { align-self: center; padding: clamp(16px, 4vw, 28px); }
+.label { color: #75f3ce; font-size: 14px; font-weight: 800; }
+.body h3 { font-size: clamp(20px, 5vw, 26px); font-weight: 850; line-height: 1.3; margin: 8px 0 16px; }
+.body p { color: #d3e7e7; font-size: 16px; line-height: 1.55; }
+.options { display: flex; gap: 8px; }
+.options button {
+  flex: 1;
+  background: #fffbed;
+  border-radius: 13px;
+  box-shadow: 0 4px #94b6ad;
+  padding: 13px 2px;
+  font-size: clamp(14px, 4vw, 18px);
+  font-weight: 800;
+  color: #13252a;
+  cursor: pointer;
+}
+.options b { color: #086455; margin-right: 5px; }
+.options button:hover { background: #75f3ce; }
+.link { color: #75f3ce; font-weight: 700; padding: 12px 0; cursor: pointer; }
+.quiz button:focus-visible { outline: 3px solid #ffdf56; outline-offset: 4px; }
+@media (min-width: 768px) {
+  .quiz { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo svg, .digitalDemo svg { animation: wipe 1.5s ease-in-out infinite; }
+  @keyframes wipe {
+    0%, 100% { transform: translateX(-60px) rotate(-22deg); }
+    50% { transform: translateX(60px) rotate(22deg); }
+  }
+}
+.digitalDemo { color: #bcffed; text-shadow: 0 2px 6px #000; }

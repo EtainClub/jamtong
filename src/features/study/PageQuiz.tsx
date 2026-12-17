@@ -24,7 +24,7 @@ export function PageQuiz({
   inset = true,
 }: {
   items: PageQuizItem[];
-  where: "achievement" | "cartel" | "words" | "wiki";
+  where: QuizLocation;
   heading?: string;
   /** 바깥 여백(넓은 페이지용). 이미 여백이 있는 좁은 본문(카르텔·언행·위키)에서는 false. */
   inset?: boolean;
@@ -52,8 +52,7 @@ export function PageQuiz({
     if (!item || picked !== null) return;
     setPicked(yes);
     const ok = yes === item.answer;
-    useStudy.getState().answer(item.id, ok, item.card);
-    track("page_quiz", { where, slug: item.slug, correct: ok });
+    recordQuizAnswer(item, where, ok);
   };
 
   const next = () => {
@@ -103,41 +102,7 @@ export function PageQuiz({
                   </Link>
                 )}
 
-                {right && (
-                  <Link
-                    href={`/garden?gift=${encodeURIComponent(`a:${item.slug}`)}&quiz=${encodeURIComponent(item.id)}`}
-                    onClick={() => track("page_quiz_prize", { where, slug: item.slug })}
-                    className="flex items-center gap-3 rounded-card border border-[#2f8a57]/40 bg-canvas px-4 py-3 transition-colors hover:border-[#2f8a57]"
-                  >
-                    <span className="text-xl" aria-hidden>
-                      🎁
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-semibold text-ink">정원에서 정답 선물 받기</span>
-                      <span className="block text-[12px] text-smoke">
-                        「{item.title}」 씨앗과 내 방에 둘 가구 하나. 업적마다 한 번이고, 가구는 상점 가구 가운데 모두 같은 확률이에요.
-                      </span>
-                    </span>
-                    <span aria-hidden>→</span>
-                  </Link>
-                )}
-
-                <Link
-                  href={`/study?unit=${encodeURIComponent(item.slug)}`}
-                  onClick={() => track("page_quiz_study", { where, slug: item.slug })}
-                  className="flex items-center gap-3 rounded-card border border-stone bg-canvas px-4 py-3 transition-colors hover:border-graphite"
-                >
-                  <span className="text-xl" aria-hidden>
-                    📖
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold text-ink">잼공에서 이어 풀기</span>
-                    <span className="block text-[12px] text-smoke">
-                      방금 푼 문제는 잼공에 기록됐어요.{right && item.card ? " 이 문장은 근거노트 카드가 됐어요." : " 틀린 문제는 며칠 뒤 다시 물어봐요."}
-                    </span>
-                  </span>
-                  <span aria-hidden>→</span>
-                </Link>
+                <QuizLinks item={item} where={where} right={right} />
 
                 {items.length > 1 && (
                   <button type="button" onClick={next} className="min-h-[40px] text-[12.5px] font-semibold text-smoke underline underline-offset-2">
@@ -150,5 +115,56 @@ export function PageQuiz({
         )}
       </div>
     </section>
+  );
+}
+
+type QuizLocation = "achievement" | "cartel" | "words" | "wiki";
+
+export function recordQuizAnswer(item: PageQuizItem, where: QuizLocation, correct: boolean) {
+  const store = useStudy.getState();
+  if (!store.data) store.boot();
+  useStudy.getState().answer(item.id, correct, item.card);
+  track("page_quiz", { where, slug: item.slug, correct });
+}
+
+export function QuizLinks({ item, where, right }: { item: PageQuizItem; where: QuizLocation; right: boolean }) {
+  return (
+    <>
+      {right && (
+        <Link
+          href={`/garden?gift=${encodeURIComponent(`a:${item.slug}`)}&quiz=${encodeURIComponent(item.id)}`}
+          onClick={() => track("page_quiz_prize", { where, slug: item.slug })}
+          className="flex items-center gap-3 rounded-card border border-[#2f8a57]/40 bg-canvas px-4 py-3 transition-colors hover:border-[#2f8a57]"
+        >
+          <span className="text-xl" aria-hidden>
+            🎁
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-ink">정원에서 정답 선물 받기</span>
+            <span className="block text-[12px] text-smoke">
+              「{item.title}」 씨앗과 내 방에 둘 가구 하나. 업적마다 한 번이고, 가구는 상점 가구 가운데 모두 같은 확률이에요.
+            </span>
+          </span>
+          <span aria-hidden>→</span>
+        </Link>
+      )}
+
+      <Link
+        href={`/study?unit=${encodeURIComponent(item.slug)}`}
+        onClick={() => track("page_quiz_study", { where, slug: item.slug })}
+        className="flex items-center gap-3 rounded-card border border-stone bg-canvas px-4 py-3 transition-colors hover:border-graphite"
+      >
+        <span className="text-xl" aria-hidden>
+          📖
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold text-ink">잼공에서 이어 풀기</span>
+          <span className="block text-[12px] text-smoke">
+            방금 푼 문제는 잼공에 기록됐어요.{right && item.card ? " 이 문장은 근거노트 카드가 됐어요." : " 틀린 문제는 며칠 뒤 다시 물어봐요."}
+          </span>
+        </span>
+        <span aria-hidden>→</span>
+      </Link>
+    </>
   );
 }
