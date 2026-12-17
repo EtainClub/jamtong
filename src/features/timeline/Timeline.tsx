@@ -78,66 +78,69 @@ export function Timeline({ events, claims }: Props) {
         role="group"
         aria-label="연표. 좌우 화살표 키로 시점을 이동합니다."
         onKeyDown={onKeyDown}
-        className="relative"
+        className="-mx-1 overflow-x-auto px-1 pb-2 pt-1"
       >
-        {/* 축 */}
-        <div
-          aria-hidden="true"
-          className="absolute left-0 right-0 top-[11px] h-px bg-ash"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute left-0 top-[11px] h-px bg-ink transition-all duration-300"
-          style={{
-            width: `${(activeIndex / Math.max(1, events.length - 1)) * 100}%`,
-          }}
-        />
+        {/* 사건이 많으면 연표만 가로로 스크롤한다 — 페이지 전체가 밀리지 않게 */}
+        <div className="relative" style={{ minWidth: events.length * 88 }}>
+          {/* 축 */}
+          <div
+            aria-hidden="true"
+            className="absolute left-0 right-0 top-[11px] h-px bg-ash"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute left-0 top-[11px] h-px bg-ink transition-all duration-300"
+            style={{
+              width: `${(activeIndex / Math.max(1, events.length - 1)) * 100}%`,
+            }}
+          />
 
-        <ol className="relative flex justify-between gap-2">
-          {events.map((event, index) => {
-            const isActive = index === activeIndex;
-            const isPassed = index <= activeIndex;
-            return (
-              <li key={event.id} className="flex-1">
-                <button
-                  type="button"
-                  data-event-id={event.id}
-                  tabIndex={isActive ? 0 : -1}
-                  aria-current={isActive ? "step" : undefined}
-                  onClick={() => seekTimeline(event.id)}
-                  className="group flex w-full flex-col items-start gap-3 text-left"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`h-[22px] w-[22px] shrink-0 rounded-full border-2 transition-all ${
-                      isActive
-                        ? "border-navy bg-navy scale-110"
-                        : isPassed
-                          ? "border-graphite bg-taupe"
-                          : "border-stone bg-taupe group-hover:border-stone"
-                    }`}
-                  />
-                  <span className="min-w-0">
+          <ol className="relative flex justify-between gap-2">
+            {events.map((event, index) => {
+              const isActive = index === activeIndex;
+              const isPassed = index <= activeIndex;
+              return (
+                <li key={event.id} className="min-w-0 flex-1">
+                  <button
+                    type="button"
+                    data-event-id={event.id}
+                    tabIndex={isActive ? 0 : -1}
+                    aria-current={isActive ? "step" : undefined}
+                    onClick={() => seekTimeline(event.id)}
+                    className="group flex w-full flex-col items-start gap-3 text-left"
+                  >
                     <span
-                      className={`tabular block text-sm font-semibold ${
-                        isActive ? "text-ink" : "text-ash"
+                      aria-hidden="true"
+                      className={`h-[22px] w-[22px] shrink-0 rounded-full border-2 transition-all ${
+                        isActive
+                          ? "border-navy bg-navy scale-110"
+                          : isPassed
+                            ? "border-graphite bg-taupe"
+                            : "border-stone bg-taupe group-hover:border-stone"
                       }`}
-                    >
-                      {event.displayDate ?? event.date}
+                    />
+                    <span className="min-w-0">
+                      <span
+                        className={`tabular block text-sm font-semibold ${
+                          isActive ? "text-ink" : "text-ash"
+                        }`}
+                      >
+                        {event.displayDate ?? event.date}
+                      </span>
+                      <span
+                        className={`mt-0.5 block text-xs leading-snug ${
+                          isActive ? "text-smoke" : "text-ash"
+                        }`}
+                      >
+                        {event.title}
+                      </span>
                     </span>
-                    <span
-                      className={`mt-0.5 block text-xs leading-snug ${
-                        isActive ? "text-smoke" : "text-ash"
-                      }`}
-                    >
-                      {event.title}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
 
       <div
@@ -155,7 +158,9 @@ export function Timeline({ events, claims }: Props) {
             </span>
           )}
         </div>
-        <p className="mt-3 text-[15px] leading-relaxed text-smoke">{active.summary}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-smoke">
+          {active.summary}
+        </p>
 
         {activeClaims.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">
