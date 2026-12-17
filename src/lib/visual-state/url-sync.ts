@@ -29,6 +29,7 @@ const SCENES: SceneId[] = [
   "reactions",
   "outlook",
   "timeline",
+  "shorts",
   "share",
 ];
 
@@ -102,10 +103,14 @@ export function useUrlSync(achievementId: string) {
   useEffect(() => {
     if (hydrated.current) return;
     hydrated.current = true;
-    useVisualState.getState().hydrate({
-      achievementId,
-      ...readFromParams(new URLSearchParams(searchParams.toString())),
-    });
+    const initial = readFromParams(new URLSearchParams(searchParams.toString()));
+    useVisualState.getState().hydrate({ achievementId, ...initial });
+    // 원문/쉬운 보기 전환으로 섹션이 교체된 뒤 공유 링크의 위치를 찾는다.
+    if (initial.sceneId === "shorts") {
+      requestAnimationFrame(() => {
+        document.querySelector('[data-scene="shorts"]')?.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    }
   }, [achievementId, searchParams]);
 
   // 상태 → URL (드래그 중에는 rAF로 묶어 히스토리 폭주를 막는다)

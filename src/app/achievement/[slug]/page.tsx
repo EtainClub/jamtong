@@ -1049,9 +1049,11 @@ export default async function AchievementPage({ params }: PageProps<"/achievemen
    * 쉬운 카드보다 안쪽으로 밀려 두 덩어리의 세로선이 어긋난다.
    */
   const SHORTS_HEADING = "짧게 보기";
-  const SHORTS_LEDE =
-    "이 업적을 1분 안에 전하는 영상입니다. 영상에서 말한 내용의 근거도 함께 있습니다.";
   const hasShorts = achievement.shorts.length > 0;
+  const storyInShorts = hasShorts && achievement.slug === "oil-supply";
+  const SHORTS_LEDE = storyInShorts
+    ? "석유 최고가격제는 웹툰으로, 원유 수급 대책은 영상으로 살펴보세요."
+    : "이 업적을 1분 안에 전하는 영상입니다. 영상에서 말한 내용의 근거도 함께 있습니다.";
 
   /*
    * 프레임은 두 곳에서 각자 만든다.
@@ -1064,6 +1066,7 @@ export default async function AchievementPage({ params }: PageProps<"/achievemen
    */
   const shortsFull = hasShorts ? (
     <Section scene="shorts" heading={SHORTS_HEADING} lede={SHORTS_LEDE} first>
+      {storyInShorts && <StorySection achievement={achievement} embedded />}
       <ShortsSection shorts={achievement.shorts} claims={achievement.claims} />
     </Section>
   ) : null;
@@ -1080,6 +1083,7 @@ export default async function AchievementPage({ params }: PageProps<"/achievemen
       </h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-smoke">{SHORTS_LEDE}</p>
       <div className="mt-6">
+        {storyInShorts && <StorySection achievement={achievement} embedded />}
         <ShortsSection shorts={achievement.shorts} claims={achievement.claims} />
       </div>
     </section>
@@ -1128,7 +1132,7 @@ export default async function AchievementPage({ params }: PageProps<"/achievemen
         <AchievementHero achievement={achievement} highlights={heroHighlights} />
         <EvidenceStatus achievement={achievement} />
         <QuickCheck achievement={achievement} />
-        <StorySection achievement={achievement} />
+        {!storyInShorts && <StorySection achievement={achievement} />}
 
         {achievement.eli5 && (
           <div className="mx-auto max-w-5xl px-5 pb-8">

@@ -10,6 +10,8 @@ export interface WebtoonPanel {
 }
 
 export const aiTop3Story = {
+  cover: 6,
+  note: "정책 기록과 대통령의 공개 발언을 바탕으로 그린 AI 생성 웹툰입니다. 제목은 웹툰을 위해 지었습니다. 준과 수진, 팀장은 가상 인물이며 연구실 지원 사례도 허구입니다.",
   title: "대한민국에 GPU\n26만 장을 가져와라",
   panels: [
     {
