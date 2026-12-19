@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Achievement } from "@/content/schema";
 import { aiTop3Story, type WebtoonPanel } from "@/content/stories/ai-top3";
 import { housingStory } from "@/content/stories/housing-stabilization";
+import { nuclearSubmarineStory } from "@/content/stories/nuclear-submarine";
 import { oilSupplyStory } from "@/content/stories/oil-supply";
 import { stockMarketStory } from "@/content/stories/stock-market";
 import { EvidenceButton } from "@/features/evidence/EvidenceButton";
@@ -12,11 +13,13 @@ const stories = new Map<string, {
   note: string;
   panels: WebtoonPanel[];
   evidence: string[][];
+  sources?: { label: string; url: string }[];
 }>([
   ["ai-top3", aiTop3Story],
   ["oil-supply", oilSupplyStory],
   ["housing-stabilization", housingStory],
   ["stock-market", stockMarketStory],
+  ["nuclear-submarine", nuclearSubmarineStory],
 ]);
 
 const art = (slug: string, image: number) => `/images/webtoons/${slug}/${image}.webp`;
@@ -85,6 +88,11 @@ export function StorySection({ achievement, embedded = false }: { achievement: A
               return claim && <EvidenceButton key={claimId} claimId={claimId} label={label} count={claim.sourceIds.length} />;
             })}
           </div>
+          {story.sources?.map(({ label, url }) => (
+            <a key={url} href={url} className="mt-3 block text-sm text-navy underline underline-offset-4">
+              {label}
+            </a>
+          ))}
         </div>
       </details>
     </section>

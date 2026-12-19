@@ -2,6 +2,15 @@ import type { PageQuizItem } from "@/features/study/build";
 
 // 같은 내용을 묻는 잼공 문항에 풀이 기록과 선물을 연결한다.
 const quizzes = {
+  "a:nuclear-submarine/ox2": {
+    title: "잠망경 닦기", before: 1, after: 9,
+    bubble: "대한민국 핵추진잠수함",
+    question: ["한미 공동 팩트시트에서 미국이", "한국에 승인한 것은 무엇일까요?"],
+    labels: "①②③", choices: ["연료 이전", "잠수함 건조", "작전 배치"], correct: 1,
+    lead: "미국이 승인한 것은", note: "연료 조달은 후속 협의 사항",
+    answer: "핵추진잠수함 건조예요.",
+    instruction: "잠망경을 문질러 정답을 확인해 보세요!",
+  },
   "a:oil-supply/ox3": {
     title: "차창 닦기", before: 2, after: 5,
     bubble: "기름값에 상한이 있다고?!",
