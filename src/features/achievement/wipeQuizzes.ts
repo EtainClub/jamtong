@@ -2,6 +2,15 @@ import type { PageQuizItem } from "@/features/study/build";
 
 // 같은 내용을 묻는 잼공 문항에 풀이 기록과 선물을 연결한다.
 const quizzes = {
+  "a:export-surplus/ox3": {
+    title: "노트북 화면 닦기", before: 1, after: 5,
+    bubble: "반도체를 빼도 늘었을까?",
+    question: ["2026년 1~10월, 전년 동기 대비", "반도체를 뺀 한국 수출액은?"],
+    labels: "①②③", choices: ["20% 감소", "변동 없음", "20% 증가"], correct: 2,
+    lead: "반도체를 뺀 수출액도", note: "20대 수출 품목 중 16개 품목에서 수출 증가",
+    answer: "20% 늘었어요.",
+    instruction: "노트북 화면을 문질러 결과를 확인해 보세요!",
+  },
   "a:arctic-route/ox1": {
     title: "선교 유리창 닦기", before: 4, after: 7,
     bubble: "부산으로 돌아갈 땐?",

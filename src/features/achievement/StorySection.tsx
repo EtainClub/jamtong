@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Achievement } from "@/content/schema";
 import { aiTop3Story, type WebtoonPanel } from "@/content/stories/ai-top3";
 import { arcticRouteStory } from "@/content/stories/arctic-route";
+import { exportSurplusStory } from "@/content/stories/export-surplus";
 import { housingStory } from "@/content/stories/housing-stabilization";
 import { nuclearSubmarineStory } from "@/content/stories/nuclear-submarine";
 import { oilSupplyStory } from "@/content/stories/oil-supply";
@@ -18,6 +19,7 @@ const stories = new Map<string, {
 }>([
   ["ai-top3", aiTop3Story],
   ["arctic-route", arcticRouteStory],
+  ["export-surplus", exportSurplusStory],
   ["oil-supply", oilSupplyStory],
   ["housing-stabilization", housingStory],
   ["stock-market", stockMarketStory],
