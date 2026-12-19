@@ -1,5 +1,5 @@
 import type { Eli5Art } from "@/content/schema";
-import { SavingsApply, SavingsMatch } from "./YouthSavingsArt";
+import { Savings2027, SavingsApply, SavingsMatch } from "./YouthSavingsArt";
 import { EsChip, EsDeJp, EsJump, EsRank, EsTrillion } from "./ExportSurplusArt";
 import {
   BrAug,
@@ -3136,6 +3136,7 @@ function MxJet() {
 export const ELI5_ART: Record<Eli5Art, () => React.ReactNode> = {
   "ys-match": SavingsMatch,
   "ys-apply": SavingsApply,
+  "ys-2027": Savings2027,
   "es-jump": EsJump,
   "es-rank": EsRank,
   "es-dejp": EsDeJp,

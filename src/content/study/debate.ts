@@ -187,10 +187,10 @@ export const DEBATE_ITEMS: DebateItem[] = [
     id: "d16",
     unit: "a:youth-future-savings",
     counterpointId: "ys-cp-all",
-    message: "청년이면 누구나 정부 기여금을 받는 거야?",
+    message: "2026년 2차 모집 때 청년이면 누구나 정부 기여금을 받았어?",
     skeleton: "correct",
     why: "답변은 연령과 소득 등 요건을 충족해야 한다고 시작해 모든 청년이 받는다는 전제를 고쳐요.",
-    evidence: { claimId: "ys-eligibility", label: "만 19~34세 외에 개인·가구소득 요건 적용" },
+    evidence: { claimId: "ys-eligibility", label: "2026년 2차는 연령 외에 개인·가구소득 요건 적용" },
     decoys: [{ claimId: "ys-launch-fact", label: "청년미래적금 신청은 2026년 6월 22일 시작" }, { claimId: "ys-second", label: "2차 계좌 개설 기간은 11월 16~27일" }],
   },
   {

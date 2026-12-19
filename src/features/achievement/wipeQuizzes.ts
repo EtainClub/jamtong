@@ -2,6 +2,15 @@ import type { PageQuizItem } from "@/features/study/build";
 
 // 같은 내용을 묻는 잼공 문항에 풀이 기록과 선물을 연결한다.
 const quizzes = {
+  "a:youth-future-savings/ox1": {
+    title: "통장 닦기", before: 5, after: 7,
+    bubble: "2027년 청년미래적금 예산",
+    question: ["지방 중소기업 우대 대상이라면", "월 20만 원 넣을 때 정부 기여금은?"],
+    labels: "①②③", choices: ["1만 2천 원", "5만 원", "3만 원"], correct: 1,
+    lead: "20만 원 × 25%", note: "2027년 예산 · 지방 중소기업 우대 대상",
+    answer: "정부가 5만 원을 보태요.",
+    instruction: "통장을 문질러 정부 기여금을 확인해 보세요!",
+  },
   "a:export-surplus/ox3": {
     title: "노트북 화면 닦기", before: 1, after: 5,
     bubble: "반도체를 빼도 늘었을까?",

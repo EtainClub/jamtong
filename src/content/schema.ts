@@ -947,6 +947,7 @@ export const Eli5Art = z.enum([
   "mx-jet",
   "ys-match",
   "ys-apply",
+  "ys-2027",
 
   // 경상수지 세계 2위·수출 1조 달러
   "es-jump",

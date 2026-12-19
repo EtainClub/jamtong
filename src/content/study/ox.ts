@@ -190,8 +190,8 @@ export const ACHIEVEMENT_OX: Record<string, OxItem[]> = {
     { id: "ox4", answer: false, statement: "일반주주도 경영권 프리미엄을 나누는 의무공개매수 제도는 이미 시행된 제도다.", explain: "의무공개매수 제도는 자본시장법 개정으로 추진 중이에요. 정부가 제시한 안을 이미 시행된 제도로 보면 안 돼요.", claimIds: ["claim-mto"] },
   ],
   "youth-future-savings": [
-    { id: "ox1", answer: true, statement: "청년미래적금은 청년의 저축에 정부 기여금과 이자소득세 면제 혜택을 더하는 상품이다.", explain: "자유롭게 납입하는 적금에 가입 유형별 정부 기여금이 붙고, 이자소득세가 면제돼요.", claimIds: ["ys-product"] },
-    { id: "ox2", answer: true, statement: "청년미래적금은 나이뿐 아니라 개인소득과 가구소득 등 가입요건도 따지는 상품이다.", explain: "가입 연령 외에도 개인소득·가구소득 요건이 있으며, 우대형 조건은 별도로 적용돼요.", claimIds: ["ys-eligibility"] },
+    { id: "ox1", answer: true, statement: "청년미래적금은 청년의 저축에 정부 기여금과 이자소득세 면제 혜택을 더하는 상품이다.", explain: "2027년 예산에 반영된 기여율은 일반형 6%, 우대형 15%, 지방 중소기업 우대 대상 25%예요. 이자소득은 비과세예요.", claimIds: ["ys-product", "ys-expansion"] },
+    { id: "ox2", answer: true, statement: "2026년 2차 청년미래적금은 나이뿐 아니라 개인소득과 가구소득 등 가입요건도 따지는 상품이다.", explain: "2026년 2차에는 개인·가구소득 요건이 있었어요. 2027년 일반형은 두 요건을 폐지할 예정이에요.", claimIds: ["ys-eligibility", "ys-expansion"] },
     { id: "ox3", answer: false, statement: "금융위원회가 발표한 청년미래적금 누적 신청자는 모두 계좌 개설까지 마친 사람들이다.", explain: "금융위원회가 발표한 것은 누적 가입 신청자 수예요. 신청 종료 후 자격심사와 계좌 개설이 별도로 진행돼요.", claimIds: ["ys-demand"] },
     { id: "ox4", answer: false, statement: "청년미래적금의 최대 수익 효과는 정부 기여금과 비과세를 뺀 은행 이자만 뜻한다.", explain: "안내된 최대 효과는 정부 기여금과 비과세 혜택을 포함해 단리 적금으로 환산한 값이에요. 은행 금리 자체와는 달라요.", claimIds: ["ys-rate"] },
   ],

@@ -424,7 +424,7 @@ const LAYOUTS: Record<string, LayoutConfig> = {
         {...props}
         copy={{
           timelineHeading: "출시와 다음 모집",
-          timelineLede: "첫 모집, 2차 신청과 최종 가입, 3차 예정 일정을 함께 봅니다.",
+          timelineLede: "1·2차 모집 실적과 2027년 지원 확대, 3차 모집 계획을 함께 봅니다.",
           numbersHeading: "지원 조건과 신청 규모",
           numbersLede: "금융위의 신청자 발표, 최종 가입자 발표, 상품 조건을 구분해 적었습니다.",
           relationsHeading: "누가 저축하고 누가 보태나",
@@ -434,11 +434,11 @@ const LAYOUTS: Record<string, LayoutConfig> = {
       />
     ),
     heroHighlights: [
-      { claimId: "ys-launch-fact", label: "첫 모집 시작" },
+      { claimId: "ys-expansion", label: "2027년 기여금 확대" },
       { claimId: "ys-product", label: "정부 기여금·비과세" },
       { claimId: "ys-second-final", label: "2차 최종 가입 41.4만" },
     ],
-    askSuggestions: ["누가 가입할 수 있나요?", "신청한 사람이 다 가입했나요?", "19.4%는 은행 금리인가요?"],
+    askSuggestions: ["2027년 기여금은 어떻게 달라지나요?", "3차 모집은 언제인가요?", "19.4%는 은행 금리인가요?"],
   },
   "arctic-route": {
     Layout: ArcticRouteLayout,

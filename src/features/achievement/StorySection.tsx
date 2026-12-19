@@ -7,6 +7,7 @@ import { housingStory } from "@/content/stories/housing-stabilization";
 import { nuclearSubmarineStory } from "@/content/stories/nuclear-submarine";
 import { oilSupplyStory } from "@/content/stories/oil-supply";
 import { stockMarketStory } from "@/content/stories/stock-market";
+import { youthFutureSavingsStory } from "@/content/stories/youth-future-savings";
 import { EvidenceButton } from "@/features/evidence/EvidenceButton";
 
 const stories = new Map<string, {
@@ -20,6 +21,7 @@ const stories = new Map<string, {
   ["ai-top3", aiTop3Story],
   ["arctic-route", arcticRouteStory],
   ["export-surplus", exportSurplusStory],
+  ["youth-future-savings", youthFutureSavingsStory],
   ["oil-supply", oilSupplyStory],
   ["housing-stabilization", housingStory],
   ["stock-market", stockMarketStory],
