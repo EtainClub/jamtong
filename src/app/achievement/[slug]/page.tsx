@@ -1057,12 +1057,14 @@ export default async function AchievementPage({ params }: PageProps<"/achievemen
    */
   const SHORTS_HEADING = "짧게 보기";
   const hasShorts = achievement.shorts.length > 0;
-  const storyInShorts = hasShorts && (achievement.slug === "oil-supply" || achievement.slug === "nuclear-submarine");
-  const SHORTS_LEDE = achievement.slug === "nuclear-submarine"
-    ? "경주 한미정상회담에서 장보고-N까지, 핵추진잠수함 건조 승인 과정을 웹툰과 영상으로 살펴보세요."
-    : achievement.slug === "oil-supply"
-      ? "석유 최고가격제는 웹툰으로, 원유 수급 대책은 영상으로 살펴보세요."
-      : "이 업적을 1분 안에 전하는 영상입니다. 영상에서 말한 내용의 근거도 함께 있습니다.";
+  const storyIntros: Record<string, string> = {
+    "oil-supply": "석유 최고가격제는 웹툰으로, 원유 수급 대책은 영상으로 살펴보세요.",
+    "nuclear-submarine": "경주 한미정상회담에서 장보고-N까지, 핵추진잠수함 건조 승인 과정을 웹툰과 영상으로 살펴보세요.",
+    "arctic-route": "팬스타 아크로호의 첫 왕복 항해는 웹툰으로, 북극항로와 수에즈 항로의 거리 차이는 영상으로 살펴보세요.",
+  };
+  const storyInShorts = hasShorts && Boolean(storyIntros[achievement.slug]);
+  const SHORTS_LEDE = storyIntros[achievement.slug] ??
+    "이 업적을 1분 안에 전하는 영상입니다. 영상에서 말한 내용의 근거도 함께 있습니다.";
 
   /*
    * 프레임은 두 곳에서 각자 만든다.
@@ -1185,6 +1187,11 @@ export default async function AchievementPage({ params }: PageProps<"/achievemen
          */}
         {outlook && (
           <Section scene="outlook" heading={outlook.heading} lede={outlook.lede}>
+            {achievement.slug === "arctic-route" && storyInShorts && (
+              <a href="#story-heading" className="mb-6 inline-block text-sm font-semibold text-navy underline underline-offset-4">
+                첫 왕복 항해 웹툰 보러 가기 ↑
+              </a>
+            )}
             <OutlookFork outlook={outlook.outlook} claims={achievement.claims} />
           </Section>
         )}

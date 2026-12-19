@@ -2,6 +2,15 @@ import type { PageQuizItem } from "@/features/study/build";
 
 // 같은 내용을 묻는 잼공 문항에 풀이 기록과 선물을 연결한다.
 const quizzes = {
+  "a:arctic-route/ox1": {
+    title: "선교 유리창 닦기", before: 4, after: 7,
+    bubble: "부산으로 돌아갈 땐?",
+    question: ["팬스타 아크로호가 유럽에서", "부산으로 돌아온 뱃길은?"],
+    labels: "①②③", choices: ["수에즈 운하", "희망봉", "북동항로"], correct: 2,
+    lead: "갈 때도, 돌아올 때도", note: "국내 선사 컨테이너선 첫 북극항로 왕복",
+    answer: "북동항로예요.",
+    instruction: "선교 유리창을 문질러 뱃길을 확인해 보세요!",
+  },
   "a:nuclear-submarine/ox2": {
     title: "잠망경 닦기", before: 1, after: 9,
     bubble: "대한민국 핵추진잠수함",

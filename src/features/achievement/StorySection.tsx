@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Achievement } from "@/content/schema";
 import { aiTop3Story, type WebtoonPanel } from "@/content/stories/ai-top3";
+import { arcticRouteStory } from "@/content/stories/arctic-route";
 import { housingStory } from "@/content/stories/housing-stabilization";
 import { nuclearSubmarineStory } from "@/content/stories/nuclear-submarine";
 import { oilSupplyStory } from "@/content/stories/oil-supply";
@@ -16,6 +17,7 @@ const stories = new Map<string, {
   sources?: { label: string; url: string }[];
 }>([
   ["ai-top3", aiTop3Story],
+  ["arctic-route", arcticRouteStory],
   ["oil-supply", oilSupplyStory],
   ["housing-stabilization", housingStory],
   ["stock-market", stockMarketStory],
@@ -59,7 +61,7 @@ export function StorySection({ achievement, embedded = false }: { achievement: A
 
   return (
     <section aria-labelledby="story-heading" className={embedded ? "mb-8" : "mx-auto my-8 max-w-5xl px-5"}>
-      <Heading id="story-heading" className="mb-3 text-xl font-semibold text-ink">웹툰</Heading>
+      <Heading id="story-heading" className="scroll-mt-20 mb-3 text-xl font-semibold text-ink">웹툰</Heading>
       <details className="group overflow-hidden rounded-card bg-[#101626] text-white">
         <summary className="relative isolate flex min-h-60 cursor-pointer list-none flex-col justify-end gap-3 p-5 focus-visible:outline-2 focus-visible:-outline-offset-4 sm:p-8 [&::-webkit-details-marker]:hidden">
           <Image src={art(slug, story.cover)} alt="" fill unoptimized className="-z-20 object-cover object-[center_33%] sm:left-auto! sm:w-1/2!" />
