@@ -3,6 +3,7 @@ import type { Achievement } from "@/content/schema";
 import { aiTop3Story, type WebtoonPanel } from "@/content/stories/ai-top3";
 import { housingStory } from "@/content/stories/housing-stabilization";
 import { oilSupplyStory } from "@/content/stories/oil-supply";
+import { stockMarketStory } from "@/content/stories/stock-market";
 import { EvidenceButton } from "@/features/evidence/EvidenceButton";
 
 const stories = new Map<string, {
@@ -15,6 +16,7 @@ const stories = new Map<string, {
   ["ai-top3", aiTop3Story],
   ["oil-supply", oilSupplyStory],
   ["housing-stabilization", housingStory],
+  ["stock-market", stockMarketStory],
 ]);
 
 const art = (slug: string, image: number) => `/images/webtoons/${slug}/${image}.webp`;

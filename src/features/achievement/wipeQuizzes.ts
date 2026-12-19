@@ -1,0 +1,51 @@
+import type { PageQuizItem } from "@/features/study/build";
+
+// 같은 내용을 묻는 잼공 문항에 풀이 기록과 선물을 연결한다.
+const quizzes = {
+  "a:oil-supply/ox3": {
+    title: "차창 닦기", before: 2, after: 5,
+    bubble: "기름값에 상한이 있다고?!",
+    question: ["휘발유 최고가격은", "어느 가격에 적용될까요?"],
+    labels: "AB", choices: ["주유소 판매가", "정유사 공급가"], correct: 1,
+    lead: "정부가 상한을 둔 건", note: "정유사 → 주유소·대리점",
+    answer: "정유사 공급가예요.",
+    instruction: "차창을 문질러 정답을 확인해 보세요!",
+  },
+  "a:ai-top3/ox2": {
+    title: "서버 화면 닦기", before: 6, after: 7,
+    bubble: "0 하나 더 붙인 거 아냐?!",
+    question: ["GPU 26만 장 이상 도입 계획,", "민간 기업 몫은 약 몇 장일까요?"],
+    labels: "ABC", choices: ["5만 장", "13만 장", "21만 장"], correct: 2,
+    lead: "민간 기업 도입 예정 물량", note: "전체의 약 81%",
+    answer: "약 21만 장이에요.",
+    instruction: "서버 화면을 문질러 숫자를 찾아보세요!",
+  },
+  "a:stock-market/ox1": {
+    title: "주총 화면 닦기", before: 1, after: 7,
+    bubble: "1주 가진 저도요?",
+    question: ["개정 상법에 따르면 이사는", "누구의 이익을 공평하게 대우해야 할까요?"],
+    labels: "①②③", choices: ["대주주만", "장기 주주만", "전체 주주"], correct: 2,
+    lead: "1주를 가진 주주도 포함한", note: "상법 제382조의3",
+    answer: "전체 주주의 이익이에요.",
+    instruction: "주총 화면을 문질러 정답을 확인해 보세요!",
+  },
+  "a:housing-stabilization/ox1": {
+    title: "창문 닦기", before: 2, after: 7,
+    bubble: "누나, 수도권에 135만 호래!",
+    question: ["2026~2030년 수도권 주택 공급 계획", "135만 호의 기준은?"],
+    labels: "①②③", choices: ["분양", "착공", "입주"], correct: 1,
+    lead: "수도권 주택 135만 호", note: "5년간 연평균 27만 호",
+    answer: "착공이에요.",
+    instruction: "창문을 문질러 공사 현장을 확인해 보세요!",
+  },
+};
+
+export type WipeQuizData = (typeof quizzes)[keyof typeof quizzes];
+
+export function findWipeQuiz(items: PageQuizItem[]) {
+  for (const item of items) {
+    if (Object.hasOwn(quizzes, item.id)) {
+      return { item, quiz: quizzes[item.id as keyof typeof quizzes] };
+    }
+  }
+}

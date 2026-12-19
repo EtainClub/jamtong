@@ -4,24 +4,9 @@ import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
 import { QuizLinks, recordQuizAnswer } from "@/features/study/PageQuiz";
 import type { PageQuizItem } from "@/features/study/build";
+import type { WipeQuizData } from "./wipeQuizzes";
 import styles from "./WipeQuiz.module.css";
 
-const oil = {
-  title: "차창 닦기", before: 2, after: 5,
-  bubble: "기름값에 상한이 있다고?!",
-  question: ["휘발유 최고가격은", "어느 가격에 적용될까요?"],
-  choices: ["주유소 판매가", "정유사 공급가"], correct: 1,
-  lead: "정부가 상한을 둔 건", note: "정유사 → 주유소·대리점",
-  instruction: "{quiz.instruction}",
-};
-const gpu = {
-  title: "서버 화면 닦기", before: 6, after: 7,
-  bubble: "0 하나 더 붙인 거 아냐?!",
-  question: ["GPU 26만 장 이상 도입 계획,", "민간 기업 몫은 약 몇 장일까요?"],
-  choices: ["5만 장", "13만 장", "21만 장"], correct: 2,
-  lead: "민간 기업 도입 예정 물량", note: "전체의 약 81%",
-  instruction: "서버 화면을 문질러 숫자를 찾아보세요!",
-};
 const width = 480;
 const height = 320;
 
@@ -130,9 +115,8 @@ function WipeLayer({ reveal, digital }: { reveal: () => void; digital: boolean }
   );
 }
 
-export function WipeQuiz({ item }: { item: PageQuizItem }) {
+export function WipeQuiz({ item, quiz }: { item: PageQuizItem; quiz: WipeQuizData }) {
   const digital = item.slug === "ai-top3";
-  const quiz = digital ? gpu : oil;
   const { choices, correct, title } = quiz;
   const [choice, setChoice] = useState<number | null>(null);
   const [done, setDone] = useState(false);
@@ -169,13 +153,13 @@ export function WipeQuiz({ item }: { item: PageQuizItem }) {
               <h3>{quiz.question[0]}<br />{quiz.question[1]}</h3>
               <div className={styles.options}>
                 {choices.map((text, i) => (
-                  <button key={text} onClick={() => select(i)}><b>{"ABC"[i]}</b>{text}</button>
+                  <button key={text} onClick={() => select(i)}><b>{quiz.labels[i]}</b>{text}</button>
                 ))}
               </div>
             </>
           ) : done ? (
             <>
-              <h3>{choice === correct ? "정답이에요!" : "아까워요!"} {digital ? "약 21만 장이에요." : "정유사 공급가예요."}</h3>
+              <h3>{choice === correct ? "정답이에요!" : "아까워요!"} {quiz.answer}</h3>
               <p>{item.explain}</p>
               <button className={styles.link} onClick={() => select(null)}>다시 풀기 ↻</button>
             </>

@@ -14,6 +14,7 @@ import { Section } from "@/features/achievement/Section";
 import { ShortsSection } from "@/features/achievement/ShortsSection";
 import { EvidenceStatus } from "@/features/achievement/EvidenceStatus";
 import { QuickCheck } from "@/features/achievement/QuickCheck";
+import { findWipeQuiz } from "@/features/achievement/wipeQuizzes";
 import { WipeQuiz } from "@/features/achievement/WipeQuiz";
 import { StorySection } from "@/features/achievement/StorySection";
 import { SeedGiftLink } from "@/features/garden/SeedGiftLink";
@@ -1040,7 +1041,7 @@ export default async function AchievementPage({ params }: PageProps<"/achievemen
   const quizItems = achievement.publishStatus === "published" && ACHIEVEMENT_OX[achievement.slug]?.length
     ? pageQuizItems([achievement.slug])
     : [];
-  const wipeItem = quizItems.find(({ id }) => id === "a:oil-supply/ox3" || id === "a:ai-top3/ox2");
+  const wipeQuiz = findWipeQuiz(quizItems);
 
   /*
    * ⑦ 쇼츠. 업적마다 따로 붙이면 빠뜨리는 곳이 생기므로 여기서 한 번에 건다.
@@ -1220,8 +1221,8 @@ export default async function AchievementPage({ params }: PageProps<"/achievemen
 
         {quizItems.length > 0 && (
           <div className="mt-10">
-            {wipeItem ? (
-              <WipeQuiz key={wipeItem.id} item={wipeItem} />
+            {wipeQuiz ? (
+              <WipeQuiz key={wipeQuiz.item.id} {...wipeQuiz} />
             ) : (
               <PageQuiz items={quizItems} where="achievement" />
             )}
