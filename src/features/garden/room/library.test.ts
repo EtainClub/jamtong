@@ -30,7 +30,7 @@ import {
 } from "./library";
 import { freshRoom, grantLibrarySets, publicRoom, roomFromPublic, stampBookSince } from "./rules";
 
-test("방의 책 일곱 권은 내용이 있는 자서전과 짝이고, 장 수가 같다", () => {
+test("방의 책은 내용이 있는 자서전과 짝이고, 장 수가 같다", () => {
   for (const b of ROOM_BOOKS) {
     const book = BOOKS.find((x) => x.slug === b.slug);
     assert.ok(book, b.slug);
@@ -43,7 +43,8 @@ test("방의 책 일곱 권은 내용이 있는 자서전과 짝이고, 장 수�
     for (const c of book.chapters) if (c.bodyKind === "excerpt") assert.equal(pack.chapters.find((x) => x.slug === c.slug)?.body, undefined);
   }
   assert.equal(BOOK_FURNITURE.length, ROOM_BOOKS.length);
-  assert.equal(roomBookOf("book-only-democracy"), undefined, "내용 없는 책은 방의 책이 아니다");
+  assert.equal(roomBookOf("book-only-democracy")?.chapters, 36);
+  assert.equal(roomBookOf("book-no-such-book"), undefined, "없는 책은 방의 책이 아니다");
   assert.equal(roomBookOf("piano"), undefined);
 });
 

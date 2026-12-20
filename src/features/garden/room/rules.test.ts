@@ -449,7 +449,7 @@ test("반응 소품도 구매·보관·공유 후 같은 id로 동작하며 공�
 
 test("자서전 소품: 내용 있는 책 전부를 100,000잼에 팔고 각각 읽기 페이지에 연결", () => {
   const readable = BOOKS.filter((book) => !book.sample && hasChapters(book));
-  assert.equal(BOOK_FURNITURE.length, 7);
+  assert.equal(BOOK_FURNITURE.length, 8);
   assert.deepEqual(BOOK_FURNITURE.map((f) => f.reading?.href).sort(), readable.map((book) => `/books/${book.slug}`).sort());
   assert.equal(new Set([...BOOK_PALETTES.values()].map((p) => p.cover)).size, BOOK_FURNITURE.length);
   for (const f of BOOK_FURNITURE) {

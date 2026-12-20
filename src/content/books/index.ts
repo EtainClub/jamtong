@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { DEMOCRACY_BOOK } from "./2014_democracy";
 import { HE_DOES_BOOK } from "./2017-he-does";
 import { BENT_ARM_BOOK } from "./2017_bended_arm";
 import { CITIZEN_BOOK } from "./2025_citizen";
@@ -13,9 +14,9 @@ import { bookSchema, type Book } from "./schema";
 /**
  * 자서전 목록.
  *
- * ★ 여기 raw에 있는 책은 서지 정보만 있다. 챕터는 비어 있다.
- *   장을 채운 책(HOPE_BOOK, REVOLUTION_BOOK, BENT_ARM_BOOK, HE_DOES_BOOK, TOGETHER_BOOK,
- *   CITIZEN_BOOK, AUTOBIOGRAPHY_BOOK)은 제 폴더에서 온다.
+ * ★ 서지 정보만 있는 책은 raw에 둔다.
+ *   장을 채운 책(DEMOCRACY_BOOK, HOPE_BOOK, REVOLUTION_BOOK, BENT_ARM_BOOK, HE_DOES_BOOK,
+ *   TOGETHER_BOOK, CITIZEN_BOOK, AUTOBIOGRAPHY_BOOK)은 제 폴더에서 온다.
  *   책 내용을 추측해서 채우지 않는다. 이 저장소가 막으려는 오염이 바로
  *   그것이고, 자서전은 실존 인물이 쓴 저작물이라 더 그렇다. 챕터는 실제 책을
  *   펴 놓고 한 장씩 넣는다.
@@ -26,25 +27,7 @@ import { bookSchema, type Book } from "./schema";
  *   (위키의 [[concept/sources-and-weight]]가 정한 4층이다.)
  */
 
-const WIKIPEDIA = {
-  title: "이재명 — 저서",
-  publisher: "한국어 위키백과",
-  url: "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%AC%EB%AA%85",
-  verified: false,
-};
-
-const raw: z.input<typeof bookSchema>[] = [
-  {
-    id: "book-democracy",
-    slug: "only-democracy",
-    title: "오직 민주주의, 꼬리를 잡고 몸통을 흔들다",
-    publisher: "리북",
-    year: 2014,
-    tone: "moss",
-    source: WIKIPEDIA,
-    chapters: [],
-  },
-];
+const raw: z.input<typeof bookSchema>[] = [];
 
 /*
  * 샘플을 뒤에 붙인다. 배포본에는 싣지 않는다.
@@ -54,6 +37,7 @@ const raw: z.input<typeof bookSchema>[] = [
  */
 export const BOOKS: Book[] = [
   ...raw.map((book) => bookSchema.parse(book)),
+  DEMOCRACY_BOOK,
   HOPE_BOOK,
   REVOLUTION_BOOK,
   BENT_ARM_BOOK,

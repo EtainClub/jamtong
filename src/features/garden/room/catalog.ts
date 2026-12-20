@@ -130,7 +130,7 @@ export const FURNITURE: Furniture[] = [
   { id: "pot-case", label: "화분 진열장", kind: "floor", size: 1, price: 2_000, art: "pot-case", hint: "전시한 화분을 담는 유리 진열장. 방에 놓으면 보관함의 화분이 모두 이 안에 진열돼요. 누르면 화분마다 품종과 원본 페이지로 갈 수 있어요.", newUntil: "2026-12-26" },
   { id: "book-case", label: "자서전 진열장", kind: "floor", size: 1, price: 10_000, art: "book-case", hint: "특별한 책(자서전)을 세워 두는 유리 책장. 방에 놓으면 보관함의 책이 모두 이 안에 꽂혀요. 누르면 책을 골라 펼쳐 읽고, 진열장 안의 책도 책 씨앗을 받을 수 있어요.", newUntil: "2026-12-26" },
   { id: "lamp-reading", label: "서재 독서등", kind: "floor", size: 1, price: 0, cur: "reward", art: "lamp-reading", hint: "특별한 책을 다섯 권 모은 사람의 금빛 독서등." },
-  { id: "shelf-complete", label: "완전한 서재 책장", kind: "floor", size: 2, price: 0, cur: "reward", art: "shelf-complete", hint: "특별한 책 일곱 권을 모두 모은 사람의 책장. 일곱 권의 색이 꽂혀 있어요." },
+  { id: "shelf-complete", label: "완전한 서재 책장", kind: "floor", size: 2, price: 0, cur: "reward", art: "shelf-complete", hint: "특별한 책 일곱 권을 모은 사람의 책장. 여러 책의 색이 꽂혀 있어요." },
 ];
 
 export const FURNITURE_BY_ID = new Map(FURNITURE.map((f) => [f.id, f]));

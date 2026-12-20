@@ -6,6 +6,7 @@ import type { Furniture } from "./catalog";
  * rules.test.ts가 콘텐츠의 BOOKS와 대조한다.
  */
 export const ROOM_BOOKS = [
+  { slug: "only-democracy", title: "오직 민주주의, 꼬리를 잡고 몸통을 흔들다", publisher: "리북", year: 2014, cover: "#4d6b53", paper: "#eef5eb", ribbon: "#c28f40", chapters: 36 },
   { slug: "hope-through-hardship", title: "고난을 통해 희망을 만들다", publisher: "청동거울", year: 2010, cover: "#8c5139", paper: "#fff0d3", ribbon: "#52744b", chapters: 7 },
   { slug: "revolution", title: "이재명, 대한민국 혁명하라", publisher: "메디치미디어", year: 2017, cover: "#843e44", paper: "#f8e4df", ribbon: "#d49b3b", chapters: 17 },
   { slug: "bent-arm", title: "이재명의 굽은 팔", subtitle: "굽은 세상을 펴는 이재명의 삶과 공부", publisher: "김영사", year: 2017, cover: "#65547f", paper: "#f0e7f8", ribbon: "#bc7b43", chapters: 16 },

@@ -277,7 +277,7 @@ export function Surface({ id, art, transform }: { id: string; art: string; trans
     case "wp-guard":
       return pattern(24, <><rect width="24" height="24" fill="#2b4a2a" /><rect x="3" y="4" width="4" height="4" fill="#ffd85c" /><rect x="15" y="15" width="3" height="3" fill="#ffd85c" /><rect x="10" y="10" width="4" height="2" fill="#86c46d" /><rect x="11" y="9" width="2" height="4" fill="#86c46d" /></>);
     case "wp-library":
-      // 책등이 줄지어 선 서재 — 일곱 권의 책 색을 돌려 쓴다.
+      // 책등이 줄지어 선 서재 — 방의 책 색을 돌려 쓴다.
       return pattern(28, <><rect width="28" height="28" fill="#4a3424" /><rect y="13" width="28" height="2" fill="#2e1f14" /><rect y="27" width="28" height="1" fill="#2e1f14" />{[...BOOK_PALETTES.values()].slice(0, 6).map((b, i) => <rect key={b.cover} x={1 + i * 4.5} y={i % 2 ? 4 : 3} width="3.5" height={i % 2 ? 9 : 10} fill={b.cover} />)}{[...BOOK_PALETTES.values()].slice(1, 7).map((b, i) => <rect key={`l${b.cover}`} x={2 + i * 4.3} y={i % 3 ? 17 : 16} width="3.2" height={i % 3 ? 10 : 11} fill={b.ribbon} />)}</>);
     case "fl-plaza":
       return pattern(16, <><rect width="16" height="16" fill="#cfc6b4" /><rect width="16" height="1" fill="#a39a88" /><rect x="8" width="1" height="8" fill="#a39a88" /><rect y="8" width="16" height="1" fill="#a39a88" /><rect x="0" y="8" width="1" height="8" fill="#a39a88" /></>);
@@ -484,6 +484,7 @@ export function FurnitureArt({ art, w, h, weather, keys }: { art: string; w: num
   const book = BOOK_PALETTES.get(art);
   let body: ReactNode = null;
   switch (art) {
+    case "book-only-democracy":
     case "book-hope-through-hardship":
     case "book-revolution":
     case "book-bent-arm":
