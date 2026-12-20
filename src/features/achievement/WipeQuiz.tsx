@@ -151,7 +151,7 @@ export function WipeQuiz({ item, quiz }: { item: PageQuizItem; quiz: WipeQuizDat
           {choice === null ? (
             <>
               <h3>{quiz.question[0]}<br />{quiz.question[1]}</h3>
-              <div className={styles.options}>
+              <div className={styles.options} data-stacked={choices.some((text) => text.length >= 8)}>
                 {choices.map((text, i) => (
                   <button key={text} onClick={() => select(i)}><b>{quiz.labels[i]}</b>{text}</button>
                 ))}

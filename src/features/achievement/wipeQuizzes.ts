@@ -2,6 +2,15 @@ import type { PageQuizItem } from "@/features/study/build";
 
 // 같은 내용을 묻는 잼공 문항에 풀이 기록과 선물을 연결한다.
 const quizzes = {
+  "a:inbound-tourism/ox4": {
+    title: "비행기 창문 닦기", before: 4, after: 8,
+    bubble: "방한 외국인 관광객 역대 최다!",
+    question: ["2026년 11월 12일 문체부 발표", "연간 방한객이 처음 넘은 숫자는?"],
+    labels: "①②③", choices: ["2,000만 명", "2,300만 명", "3,000만 명"], correct: 0,
+    lead: "1,000만 명 돌파 14년 만에", note: "2026년 11월 12일 · 문체부 추정",
+    answer: "사상 처음 2,000만 명을 넘었어요.",
+    instruction: "비행기 창문을 문질러 방한객 기록을 확인해 보세요!",
+  },
   "a:youth-future-savings/ox1": {
     title: "통장 닦기", before: 5, after: 7,
     bubble: "2027년 청년미래적금 예산",

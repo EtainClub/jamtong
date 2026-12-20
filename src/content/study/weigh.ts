@@ -116,7 +116,7 @@ export const WEIGHT_ITEMS: WeightItem[] = [
   { id: "g19", unit: "p:trial-north-remittance", claimId: "claim-lee-final", statement: "대법원은 2025년 6월 5일 이화영 사건에서 피고인과 검사의 상고를 모두 기각했다.", answer: "judicial", clue: "상고 기각과 확정 여부는 2025도810 판결 기록으로 확인해요. 기사는 기록 내용을 요약해 전하는 자료예요." },
   { id: "g20", unit: "p:trial-suspension", claimId: "claim-remand-assigned", statement: "서울고법은 2025년 5월 2일 선거법 파기환송 사건을 형사7부에 배당했다.", answer: "judicial", clue: "사건을 어느 재판부에 맡겼는지는 법원의 배당 기록으로 확인해요. 기사는 기록 내용을 요약해 전하는 자료예요." },
   { id: "g21", unit: "a:inbound-tourism", claimId: "tr-visa-sea", statement: "동남아 11개국 대상 복수사증 발급 요건은 2026년 3월 30일부터 완화됐다.", answer: "official", clue: "정부가 정한 사증 발급 요건과 적용일은 공식 발표 자료로 확인해요. 기사는 그 발표 내용을 옮기는 자료예요." },
-  { id: "g22", unit: "a:inbound-tourism", claimId: "tr-china-visa", statement: "중국 단체관광객 한시 무비자 시행 기간은 2026년 12월 31일까지 연장됐다.", answer: "official", clue: "시행 기간 연장 내용은 법무부의 공식 안내로 확인해요. 기사는 그 발표 내용을 옮기는 자료예요." },
+  { id: "g22", unit: "a:inbound-tourism", claimId: "tr-china-visa", statement: "2026년 6월 정부는 중국 단체관광객 한시 무비자 시행 기간을 그해 12월 31일까지 연장했다.", answer: "official", clue: "시행 기간 연장 내용은 법무부의 공식 안내로 확인해요. 기사는 그 발표 내용을 옮기는 자료예요." },
   { id: "g23", unit: "a:youth-future-savings", claimId: "ys-launch-fact", statement: "청년미래적금은 2026년 6월 22일 가입 신청을 시작했다.", answer: "official", clue: "상품 신청 시작일은 담당 기관의 공식 안내로 확인해요. 기사는 그 발표 내용을 옮기는 자료예요." },
   { id: "g24", unit: "a:youth-future-savings", claimId: "ys-product", statement: "청년미래적금은 월 최대 50만 원을 자유 납입하는 3년 만기 상품이다.", answer: "official", clue: "상품의 납입 한도와 만기는 담당 기관의 공식 상품 안내로 확인해요. 기사는 그 발표 내용을 옮기는 자료예요." },
 ];

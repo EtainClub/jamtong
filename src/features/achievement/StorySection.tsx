@@ -4,6 +4,7 @@ import { aiTop3Story, type WebtoonPanel } from "@/content/stories/ai-top3";
 import { arcticRouteStory } from "@/content/stories/arctic-route";
 import { exportSurplusStory } from "@/content/stories/export-surplus";
 import { housingStory } from "@/content/stories/housing-stabilization";
+import { inboundTourismStory } from "@/content/stories/inbound-tourism";
 import { nuclearSubmarineStory } from "@/content/stories/nuclear-submarine";
 import { oilSupplyStory } from "@/content/stories/oil-supply";
 import { stockMarketStory } from "@/content/stories/stock-market";
@@ -24,6 +25,7 @@ const stories = new Map<string, {
   ["youth-future-savings", youthFutureSavingsStory],
   ["oil-supply", oilSupplyStory],
   ["housing-stabilization", housingStory],
+  ["inbound-tourism", inboundTourismStory],
   ["stock-market", stockMarketStory],
   ["nuclear-submarine", nuclearSubmarineStory],
 ]);

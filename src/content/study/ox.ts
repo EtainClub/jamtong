@@ -115,7 +115,7 @@ export const ACHIEVEMENT_OX: Record<string, OxItem[]> = {
     { id: "ox1", answer: true, statement: "문화체육관광부는 관광객 증가 배경으로 비자 완화와 K-컬처 확산을 함께 꼽았다.", explain: "문화체육관광부는 항공편 확충과 비자 발급 완화 등 정책뿐 아니라 K-컬처 확산과 국민 환대도 성과의 배경으로 들었어요.", claimIds: ["tr-policy"] },
     { id: "ox2", answer: true, statement: "외국인 관광객 증가는 수도권 밖 공항과 항만으로 들어오는 외국인 증가로도 나타났다.", explain: "비수도권 공항·항만으로 들어온 외국인은 전년 같은 기간보다 늘었어요. 수도권 밖 입국 경로에서도 증가가 나타난 거예요.", claimIds: ["tr-region"] },
     { id: "ox3", answer: false, statement: "한국을 찾는 외국인 관광객 증가는 중화권에만 나타났고 일본과 구미주에서는 줄었다.", explain: "중화권뿐 아니라 일본과 구미주 출신 방한객도 전년 같은 기간보다 늘었어요. 증가가 중화권에만 한정된 것은 아니에요.", claimIds: ["tr-origin-mix"] },
-    { id: "ox4", answer: false, statement: "문화체육관광부는 자료 기준일에 연말 관광객 목표를 이미 달성했다고 발표했다.", explain: "자료 기준일에는 연말 목표를 아직 달성하지 못했어요. 문화체육관광부는 연말까지 목표를 달성할 수 있다고 전망했어요.", claimIds: ["tr-forecast"] },
+    { id: "ox4", answer: false, statement: "문화체육관광부는 자료 기준일에 연말 관광객 목표를 이미 달성했다고 발표했다.", explain: "문체부가 2026년 11월 12일 발표한 첫 돌파 기록은 2,000만 명이에요. 2,300만 명은 그해 연말 목표, 3,000만 명은 2028년 목표예요.", claimIds: ["tr-20m", "tr-forecast", "tr-regional-plan"] },
   ],
   "judicial-reform": [
     { id: "ox1", answer: true, statement: "재판소원은 대법원 판결을 포함한 법원 재판의 위헌 여부를 헌법재판소가 판단하는 제도다.", explain: "재판소원은 법원의 재판을 헌법소원심판 청구 대상에 포함한 제도예요. 헌법재판소가 대법원 판결을 포함한 법원 재판의 위헌 여부를 판단할 수 있어요.", claimIds: ["claim-appeal"] },

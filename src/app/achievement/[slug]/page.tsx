@@ -351,6 +351,7 @@ const LAYOUTS: Record<string, LayoutConfig> = {
     heroHighlights: [
       { claimId: "tr-20m", label: "사상 첫 2,000만 명" },
       { claimId: "tr-oct", label: "1~10월 21.8% 증가" },
+      { claimId: "tr-regional-plan", label: "2028년 지역관광 목표" },
     ],
     askSuggestions: ["외국인 관광객이 정말 역대 최다인가요?", "중국 무비자는 누가 시작했나요?", "연말 목표 2,300만 명은 달성했나요?"],
   },

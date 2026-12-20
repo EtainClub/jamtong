@@ -67,6 +67,7 @@
   cursor: pointer;
 }
 .options b { color: #086455; margin-right: 5px; }
+.options[data-stacked="true"] b { display: block; margin: 0 0 4px; }
 .options button:hover { background: #75f3ce; }
 .link { color: #75f3ce; font-weight: 700; padding: 12px 0; cursor: pointer; }
 .quiz button:focus-visible { outline: 3px solid #ffdf56; outline-offset: 4px; }
