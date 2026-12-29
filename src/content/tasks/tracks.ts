@@ -275,8 +275,8 @@ export const TASK_TRACKS: Record<string, PledgeTrack> = {
   },
   "51:2차 공공기관 이전": {
     status: "underway",
-    ref: "policy:progress-check-2026-12#claim-public-agency-relocation",
-    note: "2026년 9월 국토부가 2차 이전 원칙을 발표했고 선도기관은 2027년부터 이전할 예정이다. 대상 기관은 아직 발표되지 않았다.",
+    ref: "policy:agency-relocation-2026#claim-plan",
+    note: "2026년 12월 23일 정부가 이전 대상 174곳을 발표했다. 2027년 하반기부터 옮길 예정이고, 한국은행의 시기와 범위는 정해지지 않았다.",
   },
   "55:서울대 10개 만들기 실현": {
     status: "underway",

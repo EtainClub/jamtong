@@ -520,7 +520,7 @@ export const PLEDGES_21: PledgeInput[] = [
             track: { status: "underway", ref: "policy:pledge-check-2026#claim-sejong-office", note: "세종집무실은 2029년 8월 입주가 목표다. 세종의사당은 마스터플랜 당선작을 뽑은 단계다." },
           }],
       },
-      { text: "이전 공공기관 정주여건 개선 및 제2차 공공기관 지방이전 추진", track: { status: "underway", ref: "policy:progress-check-2026-12#claim-public-agency-relocation", note: "2026년 9월 국토부가 2차 이전 원칙을 발표했고 선도기관은 2027년부터 이전할 예정이다. 대상 기관은 아직 발표되지 않았다." } },
+      { text: "이전 공공기관 정주여건 개선 및 제2차 공공기관 지방이전 추진", track: { status: "underway", ref: "policy:agency-relocation-2026#claim-plan", note: "2026년 12월 23일 정부가 이전 대상 174곳을 발표했다. 2027년 하반기부터 옮길 예정이고, 한국은행의 시기와 범위는 정해지지 않았다." } },
       {
         text: "5극, 3특 중심 균형발전 기반 마련",
         subs: [
