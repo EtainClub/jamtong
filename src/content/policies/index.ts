@@ -193,6 +193,13 @@ import { PRESIDENT_RESIDENCE } from "./president-residence";
 import { INSURRECTION_SPECIAL_HQ } from "./insurrection-special-hq";
 import { HIGHWAY_REST_AREAS } from "./highway-rest-areas";
 import { APPROVAL_PLEDGES_2026 } from "./approval-pledges-2026";
+import { OVERSEAS_DEPLOYMENT_2027 } from "./overseas-deployment-2027";
+import { AGENCY_RELOCATION_2026 } from "./agency-relocation-2026";
+import { RHEE_PARK_SCHOOL } from "./rhee-park-school";
+import { MARTIAL_LAW_BODY_BAGS } from "./martial-law-body-bags";
+import { PARTY_DISSOLUTION } from "./party-dissolution";
+import { STUDENT_RALLIES_2026 } from "./student-rallies-2026";
+import { HAN_JUNHO_APPOINTMENT } from "./han-junho-appointment";
 import { RECALL_SYSTEM } from "./recall-system";
 import { DECISION_RECORDS } from "./decision-records";
 import { STATE_VIOLENCE_STATUTE } from "./state-violence-statute";
@@ -423,6 +430,13 @@ export const POLICIES: Policy[] = [
   INSURRECTION_SPECIAL_HQ,
   HIGHWAY_REST_AREAS,
   APPROVAL_PLEDGES_2026,
+  OVERSEAS_DEPLOYMENT_2027,
+  AGENCY_RELOCATION_2026,
+  RHEE_PARK_SCHOOL,
+  MARTIAL_LAW_BODY_BAGS,
+  PARTY_DISSOLUTION,
+  STUDENT_RALLIES_2026,
+  HAN_JUNHO_APPOINTMENT,
   // 이재명 대통령 형사재판 다섯 건과 재판 중단 배경 — /trials 허브가 묶어 보인다
   ...TRIAL_POLICIES,
   // 통통(tt.jamtong.kr)에서 가져온 청소년·청년 정책 — pnpm policies:tongtong
