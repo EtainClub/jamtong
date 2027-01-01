@@ -333,6 +333,28 @@ const LAYOUTS: Record<string, LayoutConfig> = {
     ],
     askSuggestions: ["하청 노동자는 원청과 교섭할 수 있나요?", "파업 손해배상은 어떻게 달라졌나요?", "교섭은 실제로 얼마나 타결됐나요?"],
   },
+  "agency-relocation": {
+    Layout: (props) => (
+      <NarrativeLayout
+        {...props}
+        copy={{
+          timelineHeading: "원칙에서 고시까지",
+          timelineLede: "정부 발표와 반대 움직임을 한 줄에 놓았습니다. 2027년 일정은 예정입니다.",
+          numbersHeading: "계획의 숫자",
+          numbersLede: "정부 발표입니다. 아직 옮긴 기관은 없고, 인원은 정부 전망입니다.",
+          relationsHeading: "누가 정하고, 누가 반대하나",
+          relationsLede: "정부, 국회, 한국은행, 이전 대상 기관과 노조가 어떻게 얽혀 있는지 봅니다.",
+          shareWhat: "보고 있는 시점과 열어 둔 근거가 링크에 담깁니다.",
+        }}
+      />
+    ),
+    heroHighlights: [
+      { claimId: "ar-plan", label: "174곳 이전 계획" },
+      { claimId: "ar-gazette", label: "140곳 고시" },
+      { claimId: "ar-bok-law", label: "한국은행은 법 개정 필요" },
+    ],
+    askSuggestions: ["한국은행은 언제 세종으로 가나요?", "우리 지역에는 어떤 기관이 오나요?", "1차 이전은 효과가 있었나요?"],
+  },
   "inbound-tourism": {
     Layout: (props) => (
       <NarrativeLayout

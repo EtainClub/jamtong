@@ -970,6 +970,12 @@ export const Eli5Art = z.enum([
   "br-natural",
   "br-why",
 
+  // 2차 공공기관 지방이전
+  "ar-pick",
+  "ar-where",
+  "ar-gazette",
+  "ar-bok",
+
   // 부동산 안정화 대책
   "hs-loan",
   "hs-tax",

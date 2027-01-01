@@ -111,6 +111,12 @@ export const ACHIEVEMENT_OX: Record<string, OxItem[]> = {
     { id: "ox3", answer: false, statement: "토지거래허가구역에서는 주택을 취득해도 직접 거주할 의무 없이 바로 임대할 수 있다.", explain: "토지거래허가구역에서는 주택 취득 후 실거주 의무가 붙었어요. 거주 의무 없이 임대할 수 있다는 설명은 맞지 않아요.", claimIds: ["hs-1015"] },
     { id: "ox4", answer: false, statement: "강남·서초의 일부 하락과 함께 10·15 대책 직후부터 1년간 서울 전체 아파트값도 내렸다.", explain: "일부 지역의 주간 하락과 서울 전체의 연간 흐름은 달라요. 대책 직후부터 1년간 서울 전체 아파트 매매가격은 올랐어요.", claimIds: ["hs-seoul-price", "hs-district"] },
   ],
+  "agency-relocation": [
+    { id: "ox1", answer: true, statement: "한국은행 본점을 세종으로 옮기려면 국회가 한국은행법을 먼저 고쳐야 한다.", explain: "현행 한국은행법은 주된 사무소를 서울에 두도록 정하고 있어요. 그래서 정부 계획만으로는 본점을 옮길 수 없어요.", claimIds: ["ar-bok-law"] },
+    { id: "ox2", answer: true, statement: "정부는 지역별 기관 수를 맞추기보다 기능이 비슷한 기관을 한곳에 모았다고 설명했다.", explain: "과학기술 기관은 대전, 해양 기관은 부산처럼 비슷한 일을 하는 기관을 모았다고 설명했어요. 그래서 지역마다 기관 수가 달라요.", claimIds: ["ar-cluster", "ar-regions"] },
+    { id: "ox3", answer: false, statement: "연말 정부 고시로 한국은행을 포함한 이전 대상 기관이 모두 정식 지정됐다.", explain: "법령을 고치지 않아도 되는 기관만 먼저 고시했어요. 한국은행처럼 법령 개정이 필요한 기관은 개정 뒤에 차례로 고시할 계획이에요.", claimIds: ["ar-gazette", "ar-pending34"] },
+    { id: "ox4", answer: false, statement: "1차 이전 때 옮긴 기관의 직원은 모두 이전 지역으로 이주했다.", explain: "가족과 함께 이주한 직원이 가장 많았지만, 이주하지 않은 직원도 열 명 가운데 세 명꼴이었어요. 국토연구원은 교통과 의료 인프라를 먼저 늘려야 한다고 했어요.", claimIds: ["ar-first-limit"] },
+  ],
   "inbound-tourism": [
     { id: "ox1", answer: true, statement: "문화체육관광부는 관광객 증가 배경으로 비자 완화와 K-컬처 확산을 함께 꼽았다.", explain: "문화체육관광부는 항공편 확충과 비자 발급 완화 등 정책뿐 아니라 K-컬처 확산과 국민 환대도 성과의 배경으로 들었어요.", claimIds: ["tr-policy"] },
     { id: "ox2", answer: true, statement: "외국인 관광객 증가는 수도권 밖 공항과 항만으로 들어오는 외국인 증가로도 나타났다.", explain: "비수도권 공항·항만으로 들어온 외국인은 전년 같은 기간보다 늘었어요. 수도권 밖 입국 경로에서도 증가가 나타난 거예요.", claimIds: ["tr-region"] },

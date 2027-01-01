@@ -545,3 +545,10 @@ IMF 연간 순위는 전망으로, 연 수출 1조 달러는 달성 전으로 �
 정책브리핑·보도 두 건으로 대조해 더했다(claim-passed-total). [[source/words-budget-speech-2027]]의 정부안 문장 옆에 확정치를
 적었다. 홈의 예산 카드는 「국회 심의 중·정부안」에서 「국회 확정」으로 바꿔 다시 올렸다. 주식시장 히어로 대표 숫자는
 6월 고점(9,000선) 대신 12월 11일 종가(5,064)로 바꿨다 → [[source/stock-market]].
+
+## [2027-01-01] ingest | 2차 공공기관 지방이전
+
+`achievement/agency-relocation`을 소스 페이지로 옮겼다 → [[source/agency-relocation]]. 일어난 일은 174곳 발표(12.23)와
+140곳 고시(12.31)까지이고, 이전은 2027년 하반기 예정이라고 적었다. 한국은행은 한국은행법 제7조 개정 전이라 고시에서 빠졌다.
+[[concept/announced-vs-done]]의 「정해졌지만 아직 오지 않았다」에 더했다. `policy:agency-relocation-2026`과
+`policy:administrative-capital`도 같은 날 기준으로 고쳤다.

@@ -35,6 +35,7 @@ raw source 한 건 = 페이지 한 장. 업적과 대통령 언행만 들어온�
 - [[source/prosecution-reform]] — 검찰개혁. 수사·기소 분리, 2026-10-02 시행. 중수청 66.1% 충원으로 출범, 한 달 송치 3건.
 - [[source/judicial-reform]] — 사법개혁 3법. 법왜곡죄·재판소원·대법관 증원.
 - [[source/stock-market]] — 주식시장 개선. 상법 두 건은 시행, 지수는 되밀렸다(12.11 종가 고점 대비 약 44% 아래).
+- [[source/agency-relocation]] — 2차 공공기관 지방이전. 174곳 발표, 140곳 고시(2026-12-31), 이전은 2027년 하반기 예정. 한국은행은 법 개정 전.
 - [[source/rail-merger]] — KTX·SRT 통합. 2026-09-01 통합 운행.
 - [[source/integrated-care]] — 통합돌봄 전국 시행. 2026-03-27 229개 시군구, 법 제정은 이전 정부.
 - [[source/regional-doctors]] — 지역의사제·비대면진료 법제화. 비대면진료는 2026-12-24 시행 예정.

@@ -8,21 +8,22 @@ import type { PolicyInput } from "./schema";
  * (잼통 Voice). 협의가 있었는지는 정부와 한은·노조의 말이 갈리므로 양쪽을 나란히 적는다.
  *
  * ★ 9월에 나온 이전 원칙은 policy:progress-check-2026-12#claim-public-agency-relocation에 있다.
+ * ★ 2027-01-01 12월 31일 고시(140곳)·여야 한국은행법 개정안·6개 기관 노조 집회를 더했다. 업적은 achievements/agency-relocation.
  * ★ 2026-12-29 처음 등록 — 잼통 Voice 이슈 #338, #340. 모든 claim은 출처 본문과 대조했다.
  */
 export const AGENCY_RELOCATION_2026: PolicyInput = {
   slug: "agency-relocation-2026",
   title: "제2차 공공기관 지방이전: 대상·협의·한국은행·떠난 땅의 쓰임",
   scope:
-    "2026년 12월 23일 발표된 제2차 공공기관 지방이전 계획의 대상과 절차, 사전 협의를 둘러싼 정부와 한국은행·노조의 엇갈린 주장, 한국은행 독립성 논쟁, 종전 부지 활용과 이전 비용",
+    "2026년 12월 23일 발표된 제2차 공공기관 지방이전 계획의 대상과 절차, 사전 협의를 둘러싼 정부와 한국은행·노조의 엇갈린 주장, 한국은행 독립성 논쟁, 종전 부지 활용과 이전 비용, 12월 31일 이전공공기관 고시와 한국은행법 개정안",
   ministries: ["국토교통부", "국무조정실"],
   categories: ["region", "institution"],
-  asOf: "2026-12-29",
+  asOf: "2027-01-01",
   rumors: [
     {
       id: "rumor-no-consult",
       text: "공공기관 이전을 해당 기관과 충분히 협의하거나 토론하지 않고 일방적으로 통보했다",
-      claimIds: ["claim-bok-no-consult", "claim-union", "claim-gov-consult", "claim-procedure"],
+      claimIds: ["claim-bok-no-consult", "claim-union", "claim-gov-consult", "claim-gov-process", "claim-procedure", "claim-rally"],
     },
     {
       id: "rumor-independence",
@@ -81,6 +82,34 @@ export const AGENCY_RELOCATION_2026: PolicyInput = {
       verified: true,
     },
     {
+      id: "claim-gazette",
+      text:
+        "국토교통부는 2026년 12월 31일 법령을 고치지 않아도 되는 140곳과 이전 지역을 관보에 고시했다. 한국은행·예금보험공사·농협중앙회 등 나머지 " +
+        "34곳은 관련 법률이나 시행령을 고친 뒤 차례로 고시할 계획이다.",
+      assertionType: "FACT",
+      sourceIds: ["src-ar-ksw-20261231", "src-ar-herald-20261231"],
+      verified: true,
+    },
+    {
+      id: "claim-bok-bills",
+      text:
+        "한국은행법 개정안은 반대 방향으로 둘이 나왔다. 더불어민주당 강준현 의원 등은 12월 23일 주된 사무소를 세종으로 바꾸는 안을, 국민의힘 의원 " +
+        "14명은 24일 한국은행을 이전 대상에서 빼는 안을 냈다.",
+      assertionType: "FACT",
+      sourceIds: ["src-ar-cctoday-20261228"],
+      verified: true,
+    },
+    {
+      id: "claim-rally",
+      text:
+        "한국은행·예금보험공사·SGI서울보증·한국투자공사·한국교직원공제회·코트라 노조는 12월 31일 광화문에서 집회를 열고 계획 철회와 노조가 참여하는 " +
+        "협의기구 구성을 요구했다. 주최 측은 1만여 명이 모였다고 추산했다.",
+      assertionType: "CLAIM",
+      assertedBy: "한국은행 등 6개 기관 노조",
+      sourceIds: ["src-ar-nocut-20261231"],
+      verified: true,
+    },
+    {
       id: "claim-bok-no-consult",
       text: "이동렬 한국은행 조사국장은 12월 17일 \"한은 측과 한 번도 상의나 협의가 없었다는 점이 가장 큰 문제\"라고 말했다.",
       assertionType: "CLAIM",
@@ -106,6 +135,15 @@ export const AGENCY_RELOCATION_2026: PolicyInput = {
       assertionType: "CLAIM",
       assertedBy: "홍지선 국토교통부 장관",
       sourceIds: ["src-ar-newsis-20261223", "src-ar-ajunews-20261223"],
+      verified: true,
+    },
+    {
+      id: "claim-gov-process",
+      text:
+        "국토교통부 장관은 2025년 10월 대상 기관 전수조사를 시작했고, 지방시대위원회 논의와 국토교통부 주관 노정 협의를 각각 14번 거쳤다고 설명했다.",
+      assertionType: "CLAIM",
+      assertedBy: "홍지선 국토교통부 장관",
+      sourceIds: ["src-ar-brief-20261223"],
       verified: true,
     },
     {
@@ -175,11 +213,13 @@ export const AGENCY_RELOCATION_2026: PolicyInput = {
       verified: true,
     },
   ],
-  critiqueIds: ["claim-bok-no-consult", "claim-union", "claim-bok-governor", "claim-land-critique"],
+  critiqueIds: ["claim-bok-no-consult", "claim-union", "claim-rally", "claim-bok-governor", "claim-land-critique"],
   timeline: [
     { id: "t-governor", date: "2026-12-16", datePrecision: "day", title: "한국은행 총재, 이전 반대 글", summary: "신뢰와 대외신인도 훼손 우려.", claimIds: ["claim-bok-governor"] },
     { id: "t-plan", date: "2026-12-23", datePrecision: "day", title: "제2차 이전 계획 발표", summary: "174곳, 2027년 하반기 시작.", claimIds: ["claim-plan", "claim-bok-plan", "claim-union"] },
     { id: "t-question", date: "2026-12-26", datePrecision: "day", title: "대통령, 국민의힘에 공개 질의", summary: "춘천은 되고 세종은 안 되는 이유.", claimIds: ["claim-president"] },
+    { id: "t-gazette", date: "2026-12-31", datePrecision: "day", title: "140곳 이전 대상 고시", summary: "한국은행 등 34곳은 법령 개정 뒤.", claimIds: ["claim-gazette"] },
+    { id: "t-rally", date: "2026-12-31", datePrecision: "day", title: "6개 기관 노조 광화문 집회", summary: "계획 철회 요구.", claimIds: ["claim-rally"] },
   ],
   gaps: [
     "한국은행이 정부에 낸 의견자료의 내용과 제출일은 공개되지 않아, 협의가 충분했는지는 판단하지 않았다.",
@@ -187,6 +227,11 @@ export const AGENCY_RELOCATION_2026: PolicyInput = {
     "특정인이나 업체가 이전 부지로 이익을 얻는다는 구체적 근거를 제시한 보도는 찾지 못했다. 부지별 처리 방안이 나와야 확인할 수 있다.",
   ],
   sources: [
+    { id: "src-ar-brief-20261223", title: "제2차 공공기관 지방이전 계획 발표(합동브리핑 전문·질의응답)", publisher: "대한민국 정책브리핑 · 관계부처 합동", url: "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156795115", publishedAt: "2026-12-23", type: "official", license: "public" },
+    { id: "src-ar-ksw-20261231", title: "[참고] 제2차 공공기관 지방 이전, 이전공공기관 지정 고시(국토교통부 보도자료 전재)", publisher: "한국사회복지저널", url: "https://www.ksw-news.com/news/articleView.html?idxno=3083352", publishedAt: "2026-12-31", type: "press", license: "link-only" },
+    { id: "src-ar-herald-20261231", title: "마사회·코트라 등 140개 공공기관 이전대상 고시", publisher: "헤럴드경제", url: "https://biz.heraldcorp.com/article/10984877", publishedAt: "2026-12-31", type: "press", license: "link-only" },
+    { id: "src-ar-cctoday-20261228", title: "한국은행 세종 이전법에 '맞불' 여야 입법전쟁 본격화", publisher: "충청투데이", url: "https://www.cctoday.co.kr/news/articleView.html?idxno=2242883", publishedAt: "2026-12-28", type: "press", license: "link-only" },
+    { id: "src-ar-nocut-20261231", title: "눈보라에도 노조 '1만명' 광화문 집결…지방이전 즉각 철회 촉구", publisher: "노컷뉴스", url: "https://nocutnews.co.kr/news/6629621", publishedAt: "2026-12-31", type: "press", license: "link-only" },
     { id: "src-ar-insight-20261223", title: "'공공기관 174곳' 이전 확정에 3만5천명 지방 이동 전망... 지원금 최대 2510만원", publisher: "인사이트", url: "https://www.insight.co.kr/news/587270", publishedAt: "2026-12-23", type: "press", license: "link-only" },
     { id: "src-ar-ajunews-20261223", title: "홍지선 국토부 장관, \"2차 공공기관 이전 비용 24조원 밑돌 전망\"", publisher: "아주경제", url: "https://www.ajunews.com/view/20261223144154558", publishedAt: "2026-12-23", type: "press", license: "link-only" },
     { id: "src-ar-newsis-20261223", title: "국토장관 \"이전 기관 부지, 택지 활용…수도권 주택난 해결\"[일문일답]", publisher: "뉴시스(네이트 전재)", url: "https://news.nate.com/view/20261223n16656", publishedAt: "2026-12-23", type: "press", license: "link-only" },

@@ -46,8 +46,8 @@ const BUDGET_WATCH: WatchCard = {
   ],
 };
 
-/** 히어로 첫 장에 세우는 메인 업적. 2026-12-13 세계 3대 AI 강국 만들기로 바꿨다. */
-const MAIN_HERO = "ai-top3";
+/** 히어로 첫 장에 세우는 메인 업적. 2027-01-01 2차 공공기관 지방이전으로 바꿨다. */
+const MAIN_HERO = "agency-relocation";
 
 /*
  * 제목과 설명은 layout.tsx의 기본값을 그대로 쓴다. 홈에서 한 번 더 적으면
@@ -72,7 +72,7 @@ export default function Home() {
    * 넘기게 할 수 없고, 화면이 임의로 고르면 "왜 이것들인가"에 답할 수 없다.
    * 하나도 표시되지 않은 경우에만 앞에서 다섯을 세운다 — 첫 화면이 비면 안 된다.
    *
-   * 세계 3대 AI 강국 만들기를 메인 업적으로 첫 장에 두고, 나머지는 최근 순으로 보여준다.
+   * 2차 공공기관 지방이전을 메인 업적으로 첫 장에 두고, 나머지는 최근 순으로 보여준다.
    */
   const byNewest = published.slice().sort(byRecency);
   const featured = byNewest.filter((a) => a.featured);

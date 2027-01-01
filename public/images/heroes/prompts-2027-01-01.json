@@ -1,0 +1,10 @@
+{
+  "tool": "Codex CLI image generation (gpt-6.3-astra)",
+  "created": "2027-01-01",
+  "images": [
+    {
+      "file": "agency-relocation.webp",
+      "prompt": "Use case: illustration-story. Asset type: Korean website achievement carousel background. Generate one polished cinematic editorial digital painting, softly textured, detailed semi-realistic illustration, warm golden light with deep navy shadows, coherent sophisticated public-information website style. Landscape 3:2 composition; must work with centered object-cover crop to portrait 4:5 and landscape 16:10. Keep important subjects within central 50% width, mostly middle-to-lower half, leave upper third calm and uncluttered for white heading overlay. Full bleed scene, no border. No text, letters, numbers, charts, logos, flags, watermarks, politicians, or official seals. Symbolic illustration, not documentary evidence. Subject: a national plan to spread public institutions from the crowded capital to regional cities of South Korea. Sunrise view across layered Korean mountains and a wide river valley. In the far hazy distance a dense capital skyline; a softly glowing road and railway line wind from it toward the viewer into a calm, spacious regional Korean city in the middle distance, with a few modern mid-rise office buildings, trees, rice fields and low-rise homes. In the lower centre foreground, a small group of ordinary Korean office workers and one family with a child, seen from behind, stand on a hillside path with a couple of plain cardboard moving boxes and a briefcase, looking toward the city ahead. Generic architecture only; do not depict the Bank of Korea or any identifiable real building. The mood is anticipation before a journey, not arrival or celebration. Believable anatomy."
+    }
+  ]
+}

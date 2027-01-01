@@ -13,6 +13,7 @@ import {
   TrSpend,
   TrVisa,
 } from "./TourismBirthArt";
+import { ArBok, ArGazette, ArPick, ArWhere } from "./AgencyRelocationArt";
 import { HsDistrict, HsGap, HsJeonse, HsLoan, HsSeoul, HsSupply, HsTax } from "./HousingArt";
 
 /**
@@ -3152,6 +3153,10 @@ export const ELI5_ART: Record<Eli5Art, () => React.ReactNode> = {
   "br-cum": BrCum,
   "br-natural": BrNatural,
   "br-why": BrWhy,
+  "ar-pick": ArPick,
+  "ar-where": ArWhere,
+  "ar-gazette": ArGazette,
+  "ar-bok": ArBok,
   "hs-loan": HsLoan,
   "hs-tax": HsTax,
   "hs-supply": HsSupply,

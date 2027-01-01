@@ -1,7 +1,7 @@
 ---
 title: 발표된 것과 일어난 것
 kind: concept
-updated: 2026-11-22
+updated: 2027-01-01
 ---
 
 # 발표된 것과 일어난 것
@@ -36,6 +36,11 @@ updated: 2026-11-22
   ^[judicial-reform#claim-bench]
 - **상장폐지 기준 강화** — 시가총액 기준이 2026년 7월 200억 원, 2027년 1월
   300억 원으로 올라간다. ^[stock-market#claim-delisting]
+
+- **공공기관 지방이전** — 174곳 가운데 140곳이 2026년 12월 31일 이전 대상으로 고시됐다.
+  ^[agency-relocation#ar-gazette] 이전은 2027년 하반기에 시작할 예정이다. ^[agency-relocation#ar-lead]
+  한국은행은 법을 고쳐야 해서 고시에 들지 않았다. ^[agency-relocation#ar-pending34]
+  [[source/agency-relocation]]
 
 ## 계획이다
 

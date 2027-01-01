@@ -32,6 +32,7 @@ const CATEGORY_ICON: Record<AchievementCategory, string> = {
 
 /** 업적마다 기념품의 모양. 없으면 대표 분야의 표시. 그림이 아니라 이모지라 새 업적에 바로 붙는다. */
 const ICONS: Partial<Record<string, string>> = {
+  "agency-relocation": "🏢",
   "export-surplus": "🚢",
   "inbound-tourism": "✈️",
   "birth-rebound": "👶",

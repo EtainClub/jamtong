@@ -273,10 +273,20 @@ export const TASK_TRACKS: Record<string, PledgeTrack> = {
     ref: `${P}claim-apec`,
     note: "2025년 경주 APEC에서 경주선언이 만장일치로 채택됐다. 2028년 G20 의장국은 앞으로의 일이다.",
   },
+  "50:자족기능 확충": {
+    status: "underway",
+    ref: "policy:administrative-capital#claim-agencies-31",
+    note: "중앙행정기관 31곳의 세종 이전계획이 2026년 11월 고시됐고 22곳은 2027년에 먼저 옮긴다. 기업혁신허브 조성은 확인하지 못했다.",
+  },
+  "50:행정수도 제도기반 마련": {
+    status: "underway",
+    ref: "policy:administrative-capital#claim-december",
+    note: "행정수도특별법 제정안 5건이 국회 소위에서 조문별 심사를 마쳤지만 2026년 12월 8일 보류됐다. 국회 통과 전이다.",
+  },
   "51:2차 공공기관 이전": {
     status: "underway",
-    ref: "policy:agency-relocation-2026#claim-plan",
-    note: "2026년 12월 23일 정부가 이전 대상 174곳을 발표했다. 2027년 하반기부터 옮길 예정이고, 한국은행의 시기와 범위는 정해지지 않았다.",
+    ref: "agency-relocation#ar-gazette",
+    note: "이전 대상 174곳 가운데 140곳이 2026년 12월 31일 고시됐다. 이전 TF를 꾸려 기관별 계획을 세우는 단계로, 옮긴 기관은 아직 없다.",
   },
   "55:서울대 10개 만들기 실현": {
     status: "underway",

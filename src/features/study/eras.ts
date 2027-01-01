@@ -35,6 +35,7 @@ export const ACHIEVEMENT_ERA: Readonly<Record<string, EraId>> = {
   "gyeonggi-microloan": "gyeonggi",
   "gyeonggi-ilsan-bridge": "gyeonggi",
   // 이재명 정부(2025–)
+  "agency-relocation": "government",
   "stock-market": "government",
   "housing-stabilization": "government",
   "export-surplus": "government",
